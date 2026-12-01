@@ -189,5 +189,5 @@ registerSeries({
   desc: ['Simplify, rewrite, then compare', '约分、改写后再比较'],
   lesson: LESSON_FRAC2C,
   questions: Q_FRAC2C,
-  next: 'frac3'
+  next: 'frac2d'
 });

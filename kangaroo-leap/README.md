@@ -18,9 +18,13 @@ Higher-grade track for **四年级 / Grade 4**. Companion to `kangaroo-hop` (G3)
 - `series/frac2.html` 分数营 B：等价与比较
 - `series/frac2b.html` 等价分数 · 加练 1（1/2=3/6 等）
 - `series/frac2c.html` 等价分数 · 加练 2（约分后再比）
+- `series/frac2d.html` 等价分数 · 加练 3
+- `series/fracr1.html` 约分与通分
 - `series/frac3.html` 分数营 C：同分母加减
 - `series/frac4.html` 分数营 D：一个数的几分之几
+- `series/frac5easy.html` 分数应用题 · 入门（低难度）
 - `series/frac5.html` 分数营 E：分数应用题
+- `series/frac5b.html` 分数应用题 · 加练
 - `series/mix1.html` 混合运算营 A：顺序与括号
 - `series/mix1b.html` 顺序与括号 · 加练 1
 - `series/mix1c.html` 顺序与括号 · 加练 2
@@ -54,4 +58,5 @@ Leap 专属小游戏（`engine/leap_games.js`）：
 ## 提纲
 
 见 [训练营提纲.md](训练营提纲.md)。  
-各类别开通/更新时间与自检勾选见 [类别时间核对.md](类别时间核对.md)。
+各类别开通/更新时间与自检勾选见 [类别时间核对.md](类别时间核对.md)。  
+薄弱加练 JSON 题库（180 题 / 4 文件）见 [题库/](题库/)。

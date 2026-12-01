@@ -228,5 +228,5 @@ registerSeries({
   desc: ['Find the whole from a part; two-step stories', '已知部分求整体；两步故事'],
   lesson: LESSON_FRAC5,
   questions: Q_FRAC5,
-  next: 'mix1'
+  next: 'frac5b'
 });

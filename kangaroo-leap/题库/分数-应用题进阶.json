@@ -1,0 +1,2252 @@
+[
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q1: 2/5 is 8, find whole",
+      "zh": "分数-应用题进阶 第1题：2/5 是 8，求整体"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/5 of a class is 8 students. How many students in all?",
+      "zh": "全班的 2/5 是 8 人。全班有多少人？"
+    },
+    "choices": [
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "20",
+        "zh": "20"
+      },
+      {
+        "en": "25",
+        "zh": "25"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "One share 4; whole 4×5=20.",
+      "zh": "一份 4；整体 4×5=20。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 1,
+      "points": 3,
+      "answer_letter": "D",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q2: 2/5 is 12, find whole",
+      "zh": "分数-应用题进阶 第2题：2/5 是 12，求整体"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/5 of a class is 12 students. How many students in all?",
+      "zh": "全班的 2/5 是 12 人。全班有多少人？"
+    },
+    "choices": [
+      {
+        "en": "35",
+        "zh": "35"
+      },
+      {
+        "en": "30",
+        "zh": "30"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "18",
+        "zh": "18"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "One share 6; whole 6×5=30.",
+      "zh": "一份 6；整体 6×5=30。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 2,
+      "points": 3,
+      "answer_letter": "B",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q3: 3/4 is 9, find whole",
+      "zh": "分数-应用题进阶 第3题：3/4 是 9，求整体"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "3/4 of a class is 9 students. How many students in all?",
+      "zh": "全班的 3/4 是 9 人。全班有多少人？"
+    },
+    "choices": [
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "16",
+        "zh": "16"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "9",
+        "zh": "9"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "One share 3; whole 3×4=12.",
+      "zh": "一份 3；整体 3×4=12。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 3,
+      "points": 3,
+      "answer_letter": "C",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q4: 3/5 is 9, find whole",
+      "zh": "分数-应用题进阶 第4题：3/5 是 9，求整体"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "3/5 of a class is 9 students. How many students in all?",
+      "zh": "全班的 3/5 是 9 人。全班有多少人？"
+    },
+    "choices": [
+      {
+        "en": "9",
+        "zh": "9"
+      },
+      {
+        "en": "20",
+        "zh": "20"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "15",
+        "zh": "15"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "One share 3; whole 3×5=15.",
+      "zh": "一份 3；整体 3×5=15。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 4,
+      "points": 3,
+      "answer_letter": "D",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q5: 2/3 is 8, find whole",
+      "zh": "分数-应用题进阶 第5题：2/3 是 8，求整体"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/3 of a class is 8 students. How many students in all?",
+      "zh": "全班的 2/3 是 8 人。全班有多少人？"
+    },
+    "choices": [
+      {
+        "en": "15",
+        "zh": "15"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "One share 4; whole 4×3=12.",
+      "zh": "一份 4；整体 4×3=12。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 5,
+      "points": 3,
+      "answer_letter": "B",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q6: 2/3 is 10, find whole",
+      "zh": "分数-应用题进阶 第6题：2/3 是 10，求整体"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/3 of a class is 10 students. How many students in all?",
+      "zh": "全班的 2/3 是 10 人。全班有多少人？"
+    },
+    "choices": [
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "15",
+        "zh": "15"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "18",
+        "zh": "18"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "One share 5; whole 5×3=15.",
+      "zh": "一份 5；整体 5×3=15。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 6,
+      "points": 3,
+      "answer_letter": "B",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q7: 3/4 is 18, find whole",
+      "zh": "分数-应用题进阶 第7题：3/4 是 18，求整体"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "3/4 of a class is 18 students. How many students in all?",
+      "zh": "全班的 3/4 是 18 人。全班有多少人？"
+    },
+    "choices": [
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "24",
+        "zh": "24"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "28",
+        "zh": "28"
+      },
+      {
+        "en": "18",
+        "zh": "18"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "One share 6; whole 6×4=24.",
+      "zh": "一份 6；整体 6×4=24。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 7,
+      "points": 3,
+      "answer_letter": "B",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q8: 2/7 is 8, find whole",
+      "zh": "分数-应用题进阶 第8题：2/7 是 8，求整体"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/7 of a class is 8 students. How many students in all?",
+      "zh": "全班的 2/7 是 8 人。全班有多少人？"
+    },
+    "choices": [
+      {
+        "en": "35",
+        "zh": "35"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "28",
+        "zh": "28"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "One share 4; whole 4×7=28.",
+      "zh": "一份 4；整体 4×7=28。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 8,
+      "points": 3,
+      "answer_letter": "C",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q9: 3/5 is 18, find whole",
+      "zh": "分数-应用题进阶 第9题：3/5 是 18，求整体"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "3/5 of a class is 18 students. How many students in all?",
+      "zh": "全班的 3/5 是 18 人。全班有多少人？"
+    },
+    "choices": [
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "24",
+        "zh": "24"
+      },
+      {
+        "en": "18",
+        "zh": "18"
+      },
+      {
+        "en": "30",
+        "zh": "30"
+      },
+      {
+        "en": "35",
+        "zh": "35"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "One share 6; whole 6×5=30.",
+      "zh": "一份 6；整体 6×5=30。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 9,
+      "points": 3,
+      "answer_letter": "D",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q10: 4/5 is 16, find whole",
+      "zh": "分数-应用题进阶 第10题：4/5 是 16，求整体"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "4/5 of a class is 16 students. How many students in all?",
+      "zh": "全班的 4/5 是 16 人。全班有多少人？"
+    },
+    "choices": [
+      {
+        "en": "25",
+        "zh": "25"
+      },
+      {
+        "en": "20",
+        "zh": "20"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "16",
+        "zh": "16"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "One share 4; whole 4×5=20.",
+      "zh": "一份 4；整体 4×5=20。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 10,
+      "points": 3,
+      "answer_letter": "B",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q11: 2/5 is 16, find whole",
+      "zh": "分数-应用题进阶 第11题：2/5 是 16，求整体"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/5 of a class is 16 students. How many students in all?",
+      "zh": "全班的 2/5 是 16 人。全班有多少人？"
+    },
+    "choices": [
+      {
+        "en": "24",
+        "zh": "24"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "40",
+        "zh": "40"
+      },
+      {
+        "en": "16",
+        "zh": "16"
+      },
+      {
+        "en": "45",
+        "zh": "45"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "One share 8; whole 8×5=40.",
+      "zh": "一份 8；整体 8×5=40。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 11,
+      "points": 3,
+      "answer_letter": "C",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q12: 3/4 is 27, find whole",
+      "zh": "分数-应用题进阶 第12题：3/4 是 27，求整体"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "3/4 of a class is 27 students. How many students in all?",
+      "zh": "全班的 3/4 是 27 人。全班有多少人？"
+    },
+    "choices": [
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "40",
+        "zh": "40"
+      },
+      {
+        "en": "36",
+        "zh": "36"
+      },
+      {
+        "en": "27",
+        "zh": "27"
+      },
+      {
+        "en": "9",
+        "zh": "9"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "One share 9; whole 9×4=36.",
+      "zh": "一份 9；整体 9×4=36。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 12,
+      "points": 3,
+      "answer_letter": "C",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q13: 2/6 is 8, find whole",
+      "zh": "分数-应用题进阶 第13题：2/6 是 8，求整体"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/6 of a class is 8 students. How many students in all?",
+      "zh": "全班的 2/6 是 8 人。全班有多少人？"
+    },
+    "choices": [
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "24",
+        "zh": "24"
+      },
+      {
+        "en": "30",
+        "zh": "30"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "One share 4; whole 4×6=24.",
+      "zh": "一份 4；整体 4×6=24。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 13,
+      "points": 3,
+      "answer_letter": "B",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q14: 3/6 is 15, find whole",
+      "zh": "分数-应用题进阶 第14题：3/6 是 15，求整体"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "3/6 of a class is 15 students. How many students in all?",
+      "zh": "全班的 3/6 是 15 人。全班有多少人？"
+    },
+    "choices": [
+      {
+        "en": "20",
+        "zh": "20"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "36",
+        "zh": "36"
+      },
+      {
+        "en": "15",
+        "zh": "15"
+      },
+      {
+        "en": "30",
+        "zh": "30"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "One share 5; whole 5×6=30.",
+      "zh": "一份 5；整体 5×6=30。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 14,
+      "points": 3,
+      "answer_letter": "E",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q15: 20: eat 1/4 then 3",
+      "zh": "分数-应用题进阶 第15题：20：先吃 1/4 再吃 3"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "20 cookies. Eat 1/4, then eat 3 more. How many left?",
+      "zh": "有 20 块饼干，先吃 1/4，再吃 3 块。还剩几块？"
+    },
+    "choices": [
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "13",
+        "zh": "13"
+      },
+      {
+        "en": "15",
+        "zh": "15"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "Eat 5, then 3; left 12.",
+      "zh": "先吃 5，再吃 3，剩 12。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 15,
+      "points": 3,
+      "answer_letter": "A",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q16: 24: eat 1/4 then 2",
+      "zh": "分数-应用题进阶 第16题：24：先吃 1/4 再吃 2"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "24 cookies. Eat 1/4, then eat 2 more. How many left?",
+      "zh": "有 24 块饼干，先吃 1/4，再吃 2 块。还剩几块？"
+    },
+    "choices": [
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "16",
+        "zh": "16"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "17",
+        "zh": "17"
+      },
+      {
+        "en": "18",
+        "zh": "18"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "Eat 6, then 2; left 16.",
+      "zh": "先吃 6，再吃 2，剩 16。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 16,
+      "points": 3,
+      "answer_letter": "B",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q17: 30: eat 1/5 then 4",
+      "zh": "分数-应用题进阶 第17题：30：先吃 1/5 再吃 4"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "30 cookies. Eat 1/5, then eat 4 more. How many left?",
+      "zh": "有 30 块饼干，先吃 1/5，再吃 4 块。还剩几块？"
+    },
+    "choices": [
+      {
+        "en": "21",
+        "zh": "21"
+      },
+      {
+        "en": "20",
+        "zh": "20"
+      },
+      {
+        "en": "24",
+        "zh": "24"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "Eat 6, then 4; left 20.",
+      "zh": "先吃 6，再吃 4，剩 20。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 17,
+      "points": 3,
+      "answer_letter": "B",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q18: 16: eat 1/4 then 1",
+      "zh": "分数-应用题进阶 第18题：16：先吃 1/4 再吃 1"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "16 cookies. Eat 1/4, then eat 1 more. How many left?",
+      "zh": "有 16 块饼干，先吃 1/4，再吃 1 块。还剩几块？"
+    },
+    "choices": [
+      {
+        "en": "11",
+        "zh": "11"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "Eat 4, then 1; left 11.",
+      "zh": "先吃 4，再吃 1，剩 11。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 18,
+      "points": 3,
+      "answer_letter": "A",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q19: 18: eat 1/3 then 2",
+      "zh": "分数-应用题进阶 第19题：18：先吃 1/3 再吃 2"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "18 cookies. Eat 1/3, then eat 2 more. How many left?",
+      "zh": "有 18 块饼干，先吃 1/3，再吃 2 块。还剩几块？"
+    },
+    "choices": [
+      {
+        "en": "11",
+        "zh": "11"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "Eat 6, then 2; left 10.",
+      "zh": "先吃 6，再吃 2，剩 10。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 19,
+      "points": 3,
+      "answer_letter": "D",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q20: 24: eat 1/3 then 3",
+      "zh": "分数-应用题进阶 第20题：24：先吃 1/3 再吃 3"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "24 cookies. Eat 1/3, then eat 3 more. How many left?",
+      "zh": "有 24 块饼干，先吃 1/3，再吃 3 块。还剩几块？"
+    },
+    "choices": [
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "16",
+        "zh": "16"
+      },
+      {
+        "en": "14",
+        "zh": "14"
+      },
+      {
+        "en": "13",
+        "zh": "13"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "Eat 8, then 3; left 13.",
+      "zh": "先吃 8，再吃 3，剩 13。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 20,
+      "points": 3,
+      "answer_letter": "E",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q21: 40: eat 1/5 then 5",
+      "zh": "分数-应用题进阶 第21题：40：先吃 1/5 再吃 5"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "40 cookies. Eat 1/5, then eat 5 more. How many left?",
+      "zh": "有 40 块饼干，先吃 1/5，再吃 5 块。还剩几块？"
+    },
+    "choices": [
+      {
+        "en": "28",
+        "zh": "28"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "27",
+        "zh": "27"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "32",
+        "zh": "32"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "Eat 8, then 5; left 27.",
+      "zh": "先吃 8，再吃 5，剩 27。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 21,
+      "points": 3,
+      "answer_letter": "C",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q22: 36: eat 1/4 then 4",
+      "zh": "分数-应用题进阶 第22题：36：先吃 1/4 再吃 4"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "36 cookies. Eat 1/4, then eat 4 more. How many left?",
+      "zh": "有 36 块饼干，先吃 1/4，再吃 4 块。还剩几块？"
+    },
+    "choices": [
+      {
+        "en": "9",
+        "zh": "9"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "23",
+        "zh": "23"
+      },
+      {
+        "en": "24",
+        "zh": "24"
+      },
+      {
+        "en": "27",
+        "zh": "27"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "Eat 9, then 4; left 23.",
+      "zh": "先吃 9，再吃 4，剩 23。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 22,
+      "points": 3,
+      "answer_letter": "C",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q23: 3/4 left = 18",
+      "zh": "分数-应用题进阶 第23题：剩下 3/4 = 18"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "3/4 of the paper is left, and that is 18 sheets. How many sheets at the start?",
+      "zh": "还剩纸的 3/4，而且是 18 张。原来有多少张？"
+    },
+    "choices": [
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "18",
+        "zh": "18"
+      },
+      {
+        "en": "24",
+        "zh": "24"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "18÷3=6; ×4=24.",
+      "zh": "18÷3=6；×4=24。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 23,
+      "points": 3,
+      "answer_letter": "E",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "hard"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q24: 3/4 left = 27",
+      "zh": "分数-应用题进阶 第24题：剩下 3/4 = 27"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "3/4 of the paper is left, and that is 27 sheets. How many sheets at the start?",
+      "zh": "还剩纸的 3/4，而且是 27 张。原来有多少张？"
+    },
+    "choices": [
+      {
+        "en": "9",
+        "zh": "9"
+      },
+      {
+        "en": "36",
+        "zh": "36"
+      },
+      {
+        "en": "27",
+        "zh": "27"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "27÷3=9; ×4=36.",
+      "zh": "27÷3=9；×4=36。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 24,
+      "points": 3,
+      "answer_letter": "B",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "hard"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q25: 2/3 left = 16",
+      "zh": "分数-应用题进阶 第25题：剩下 2/3 = 16"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/3 of the paper is left, and that is 16 sheets. How many sheets at the start?",
+      "zh": "还剩纸的 2/3，而且是 16 张。原来有多少张？"
+    },
+    "choices": [
+      {
+        "en": "24",
+        "zh": "24"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "16",
+        "zh": "16"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "16÷2=8; ×3=24.",
+      "zh": "16÷2=8；×3=24。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 25,
+      "points": 3,
+      "answer_letter": "A",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "hard"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q26: 2/3 left = 12",
+      "zh": "分数-应用题进阶 第26题：剩下 2/3 = 12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/3 of the paper is left, and that is 12 sheets. How many sheets at the start?",
+      "zh": "还剩纸的 2/3，而且是 12 张。原来有多少张？"
+    },
+    "choices": [
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "18",
+        "zh": "18"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "12÷2=6; ×3=18.",
+      "zh": "12÷2=6；×3=18。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 26,
+      "points": 3,
+      "answer_letter": "E",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "hard"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q27: 3/5 left = 18",
+      "zh": "分数-应用题进阶 第27题：剩下 3/5 = 18"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "3/5 of the paper is left, and that is 18 sheets. How many sheets at the start?",
+      "zh": "还剩纸的 3/5，而且是 18 张。原来有多少张？"
+    },
+    "choices": [
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "24",
+        "zh": "24"
+      },
+      {
+        "en": "30",
+        "zh": "30"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "18",
+        "zh": "18"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "18÷3=6; ×5=30.",
+      "zh": "18÷3=6；×5=30。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 27,
+      "points": 3,
+      "answer_letter": "C",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "hard"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q28: 4/5 left = 16",
+      "zh": "分数-应用题进阶 第28题：剩下 4/5 = 16"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "4/5 of the paper is left, and that is 16 sheets. How many sheets at the start?",
+      "zh": "还剩纸的 4/5，而且是 16 张。原来有多少张？"
+    },
+    "choices": [
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "20",
+        "zh": "20"
+      },
+      {
+        "en": "16",
+        "zh": "16"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "16÷4=4; ×5=20.",
+      "zh": "16÷4=4；×5=20。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 28,
+      "points": 3,
+      "answer_letter": "C",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "hard"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q29: 2/5 left = 16",
+      "zh": "分数-应用题进阶 第29题：剩下 2/5 = 16"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/5 of the paper is left, and that is 16 sheets. How many sheets at the start?",
+      "zh": "还剩纸的 2/5，而且是 16 张。原来有多少张？"
+    },
+    "choices": [
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "16",
+        "zh": "16"
+      },
+      {
+        "en": "32",
+        "zh": "32"
+      },
+      {
+        "en": "24",
+        "zh": "24"
+      },
+      {
+        "en": "40",
+        "zh": "40"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "16÷2=8; ×5=40.",
+      "zh": "16÷2=8；×5=40。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 29,
+      "points": 3,
+      "answer_letter": "E",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "hard"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q30: 3/4 left = 36",
+      "zh": "分数-应用题进阶 第30题：剩下 3/4 = 36"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "3/4 of the paper is left, and that is 36 sheets. How many sheets at the start?",
+      "zh": "还剩纸的 3/4，而且是 36 张。原来有多少张？"
+    },
+    "choices": [
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "48",
+        "zh": "48"
+      },
+      {
+        "en": "36",
+        "zh": "36"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "36÷3=12; ×4=48.",
+      "zh": "36÷3=12；×4=48。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 30,
+      "points": 3,
+      "answer_letter": "D",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "hard"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q31: 1/3 of 24, then half of that",
+      "zh": "分数-应用题进阶 第31题：24 的 1/3，再取其 1/2"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "A farm has 24 flowers. 1/3 are yellow. Half of the yellow flowers are put in a vase. How many in the vase?",
+      "zh": "花园有 24 朵花，其中 1/3 是黄花。黄花的 1/2 插进花瓶。花瓶里有几朵？"
+    },
+    "choices": [
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "Yellow 8; vase 4.",
+      "zh": "黄花 8；花瓶 4。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 31,
+      "points": 3,
+      "answer_letter": "C",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "hard"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q32: 1/3 of 30, then half of that",
+      "zh": "分数-应用题进阶 第32题：30 的 1/3，再取其 1/2"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "A farm has 30 flowers. 1/3 are yellow. Half of the yellow flowers are put in a vase. How many in the vase?",
+      "zh": "花园有 30 朵花，其中 1/3 是黄花。黄花的 1/2 插进花瓶。花瓶里有几朵？"
+    },
+    "choices": [
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "15",
+        "zh": "15"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "Yellow 10; vase 5.",
+      "zh": "黄花 10；花瓶 5。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 32,
+      "points": 3,
+      "answer_letter": "D",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "hard"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q33: 1/4 of 20, then half of that",
+      "zh": "分数-应用题进阶 第33题：20 的 1/4，再取其 1/2"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "A farm has 20 flowers. 1/4 are yellow. Half of the yellow flowers are put in a vase. How many in the vase?",
+      "zh": "花园有 20 朵花，其中 1/4 是黄花。黄花的 1/2 插进花瓶。花瓶里有几朵？"
+    },
+    "choices": [
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "3.5",
+        "zh": "3.5"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "2.5",
+        "zh": "2.5"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "Yellow 5; vase 2.5.",
+      "zh": "黄花 5；花瓶 2.5。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 33,
+      "points": 3,
+      "answer_letter": "E",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "hard"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q34: 1/3 of 36, then half of that",
+      "zh": "分数-应用题进阶 第34题：36 的 1/3，再取其 1/2"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "A farm has 36 flowers. 1/3 are yellow. Half of the yellow flowers are put in a vase. How many in the vase?",
+      "zh": "花园有 36 朵花，其中 1/3 是黄花。黄花的 1/2 插进花瓶。花瓶里有几朵？"
+    },
+    "choices": [
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "18",
+        "zh": "18"
+      },
+      {
+        "en": "7",
+        "zh": "7"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "Yellow 12; vase 6.",
+      "zh": "黄花 12；花瓶 6。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 34,
+      "points": 3,
+      "answer_letter": "A",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "hard"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q35: 1/4 of 40, then half of that",
+      "zh": "分数-应用题进阶 第35题：40 的 1/4，再取其 1/2"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "A farm has 40 flowers. 1/4 are yellow. Half of the yellow flowers are put in a vase. How many in the vase?",
+      "zh": "花园有 40 朵花，其中 1/4 是黄花。黄花的 1/2 插进花瓶。花瓶里有几朵？"
+    },
+    "choices": [
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "20",
+        "zh": "20"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "Yellow 10; vase 5.",
+      "zh": "黄花 10；花瓶 5。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 35,
+      "points": 3,
+      "answer_letter": "C",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "hard"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q36: 1/3 of 18, then half of that",
+      "zh": "分数-应用题进阶 第36题：18 的 1/3，再取其 1/2"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "A farm has 18 flowers. 1/3 are yellow. Half of the yellow flowers are put in a vase. How many in the vase?",
+      "zh": "花园有 18 朵花，其中 1/3 是黄花。黄花的 1/2 插进花瓶。花瓶里有几朵？"
+    },
+    "choices": [
+      {
+        "en": "9",
+        "zh": "9"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "Yellow 6; vase 3.",
+      "zh": "黄花 6；花瓶 3。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 36,
+      "points": 3,
+      "answer_letter": "D",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "hard"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q37: 1/4 of 24, then half of that",
+      "zh": "分数-应用题进阶 第37题：24 的 1/4，再取其 1/2"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "A farm has 24 flowers. 1/4 are yellow. Half of the yellow flowers are put in a vase. How many in the vase?",
+      "zh": "花园有 24 朵花，其中 1/4 是黄花。黄花的 1/2 插进花瓶。花瓶里有几朵？"
+    },
+    "choices": [
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "Yellow 6; vase 3.",
+      "zh": "黄花 6；花瓶 3。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 37,
+      "points": 3,
+      "answer_letter": "E",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "hard"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q38: 1/4 of 32, then half of that",
+      "zh": "分数-应用题进阶 第38题：32 的 1/4，再取其 1/2"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "A farm has 32 flowers. 1/4 are yellow. Half of the yellow flowers are put in a vase. How many in the vase?",
+      "zh": "花园有 32 朵花，其中 1/4 是黄花。黄花的 1/2 插进花瓶。花瓶里有几朵？"
+    },
+    "choices": [
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "16",
+        "zh": "16"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "Yellow 8; vase 4.",
+      "zh": "黄花 8；花瓶 4。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 38,
+      "points": 3,
+      "answer_letter": "E",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "hard"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q39: 2/5 is 10",
+      "zh": "分数-应用题进阶 第39题：2/5 是 10"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/5 of a bag of apples is 10. How many apples in the bag?",
+      "zh": "一袋苹果的 2/5 是 10 个。这袋一共多少个？"
+    },
+    "choices": [
+      {
+        "en": "25",
+        "zh": "25"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "27",
+        "zh": "27"
+      },
+      {
+        "en": "20",
+        "zh": "20"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "10÷2×5=25.",
+      "zh": "10÷2×5=25。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 39,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q40: 2/5 is 12",
+      "zh": "分数-应用题进阶 第40题：2/5 是 12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/5 of a bag of apples is 12. How many apples in the bag?",
+      "zh": "一袋苹果的 2/5 是 12 个。这袋一共多少个？"
+    },
+    "choices": [
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "32",
+        "zh": "32"
+      },
+      {
+        "en": "24",
+        "zh": "24"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "30",
+        "zh": "30"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "12÷2×5=30.",
+      "zh": "12÷2×5=30。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 40,
+      "points": 2,
+      "answer_letter": "E",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q41: 2/5 is 4",
+      "zh": "分数-应用题进阶 第41题：2/5 是 4"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/5 of a bag of apples is 4. How many apples in the bag?",
+      "zh": "一袋苹果的 2/5 是 4 个。这袋一共多少个？"
+    },
+    "choices": [
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "4÷2×5=10.",
+      "zh": "4÷2×5=10。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 41,
+      "points": 2,
+      "answer_letter": "E",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q42: 2/5 is 6",
+      "zh": "分数-应用题进阶 第42题：2/5 是 6"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/5 of a bag of apples is 6. How many apples in the bag?",
+      "zh": "一袋苹果的 2/5 是 6 个。这袋一共多少个？"
+    },
+    "choices": [
+      {
+        "en": "15",
+        "zh": "15"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "17",
+        "zh": "17"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "6÷2×5=15.",
+      "zh": "6÷2×5=15。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 42,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q43: 2/5 is 8",
+      "zh": "分数-应用题进阶 第43题：2/5 是 8"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/5 of a bag of apples is 8. How many apples in the bag?",
+      "zh": "一袋苹果的 2/5 是 8 个。这袋一共多少个？"
+    },
+    "choices": [
+      {
+        "en": "16",
+        "zh": "16"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "20",
+        "zh": "20"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "22",
+        "zh": "22"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "8÷2×5=20.",
+      "zh": "8÷2×5=20。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 43,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q44: 2/5 is 10",
+      "zh": "分数-应用题进阶 第44题：2/5 是 10"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/5 of a bag of apples is 10. How many apples in the bag?",
+      "zh": "一袋苹果的 2/5 是 10 个。这袋一共多少个？"
+    },
+    "choices": [
+      {
+        "en": "25",
+        "zh": "25"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "27",
+        "zh": "27"
+      },
+      {
+        "en": "20",
+        "zh": "20"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "10÷2×5=25.",
+      "zh": "10÷2×5=25。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 44,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-应用题进阶 Q45: 2/5 is 12",
+      "zh": "分数-应用题进阶 第45题：2/5 是 12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/5 of a bag of apples is 12. How many apples in the bag?",
+      "zh": "一袋苹果的 2/5 是 12 个。这袋一共多少个？"
+    },
+    "choices": [
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "30",
+        "zh": "30"
+      },
+      {
+        "en": "32",
+        "zh": "32"
+      },
+      {
+        "en": "24",
+        "zh": "24"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "12÷2×5=30.",
+      "zh": "12÷2×5=30。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Fraction Word Problems · Advanced",
+      "level_zh": "分数应用题 · 进阶",
+      "question_number": 45,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-应用题进阶",
+      "topic": "word_advanced",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  }
+]

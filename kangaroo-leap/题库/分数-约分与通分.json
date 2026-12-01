@@ -1,0 +1,2252 @@
+[
+  {
+    "title": {
+      "en": "分数-约分与通分 Q1: Simplify 2/4",
+      "zh": "分数-约分与通分 第1题：约分 2/4"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 2/4 to lowest terms.",
+      "zh": "把 2/4 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "2/2",
+        "zh": "2/2"
+      },
+      {
+        "en": "1/4",
+        "zh": "1/4"
+      },
+      {
+        "en": "3/4",
+        "zh": "3/4"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "Divide by 2 → 1/2.",
+      "zh": "上下同除以 2 → 1/2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 1,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q2: Simplify 3/6",
+      "zh": "分数-约分与通分 第2题：约分 3/6"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 3/6 to lowest terms.",
+      "zh": "把 3/6 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "3/2",
+        "zh": "3/2"
+      },
+      {
+        "en": "2/2",
+        "zh": "2/2"
+      },
+      {
+        "en": "1/6",
+        "zh": "1/6"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "Divide by 3 → 1/2.",
+      "zh": "上下同除以 3 → 1/2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 2,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q3: Simplify 4/8",
+      "zh": "分数-约分与通分 第3题：约分 4/8"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 4/8 to lowest terms.",
+      "zh": "把 4/8 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "1/8",
+        "zh": "1/8"
+      },
+      {
+        "en": "2/2",
+        "zh": "2/2"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "4/2",
+        "zh": "4/2"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "Divide by 4 → 1/2.",
+      "zh": "上下同除以 4 → 1/2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 3,
+      "points": 2,
+      "answer_letter": "E",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q4: Simplify 4/6",
+      "zh": "分数-约分与通分 第4题：约分 4/6"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 4/6 to lowest terms.",
+      "zh": "把 4/6 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "2/6",
+        "zh": "2/6"
+      },
+      {
+        "en": "4/3",
+        "zh": "4/3"
+      },
+      {
+        "en": "3/3",
+        "zh": "3/3"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "Divide by 2 → 2/3.",
+      "zh": "上下同除以 2 → 2/3。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 4,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q5: Simplify 6/8",
+      "zh": "分数-约分与通分 第5题：约分 6/8"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 6/8 to lowest terms.",
+      "zh": "把 6/8 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "3/8",
+        "zh": "3/8"
+      },
+      {
+        "en": "6/4",
+        "zh": "6/4"
+      },
+      {
+        "en": "3/4",
+        "zh": "3/4"
+      },
+      {
+        "en": "4/4",
+        "zh": "4/4"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "Divide by 2 → 3/4.",
+      "zh": "上下同除以 2 → 3/4。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 5,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q6: Simplify 6/9",
+      "zh": "分数-约分与通分 第6题：约分 6/9"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 6/9 to lowest terms.",
+      "zh": "把 6/9 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "2/9",
+        "zh": "2/9"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "6/3",
+        "zh": "6/3"
+      },
+      {
+        "en": "3/3",
+        "zh": "3/3"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "Divide by 3 → 2/3.",
+      "zh": "上下同除以 3 → 2/3。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 6,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q7: Simplify 8/12",
+      "zh": "分数-约分与通分 第7题：约分 8/12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 8/12 to lowest terms.",
+      "zh": "把 8/12 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "3/3",
+        "zh": "3/3"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "2/12",
+        "zh": "2/12"
+      },
+      {
+        "en": "8/3",
+        "zh": "8/3"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "Divide by 4 → 2/3.",
+      "zh": "上下同除以 4 → 2/3。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 7,
+      "points": 2,
+      "answer_letter": "B",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q8: Simplify 9/12",
+      "zh": "分数-约分与通分 第8题：约分 9/12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 9/12 to lowest terms.",
+      "zh": "把 9/12 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "9/4",
+        "zh": "9/4"
+      },
+      {
+        "en": "3/12",
+        "zh": "3/12"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "3/4",
+        "zh": "3/4"
+      },
+      {
+        "en": "4/4",
+        "zh": "4/4"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "Divide by 3 → 3/4.",
+      "zh": "上下同除以 3 → 3/4。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 8,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q9: Simplify 10/15",
+      "zh": "分数-约分与通分 第9题：约分 10/15"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 10/15 to lowest terms.",
+      "zh": "把 10/15 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "10/3",
+        "zh": "10/3"
+      },
+      {
+        "en": "2/15",
+        "zh": "2/15"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "3/3",
+        "zh": "3/3"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "Divide by 5 → 2/3.",
+      "zh": "上下同除以 5 → 2/3。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 9,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q10: Simplify 4/10",
+      "zh": "分数-约分与通分 第10题：约分 4/10"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 4/10 to lowest terms.",
+      "zh": "把 4/10 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "3/5",
+        "zh": "3/5"
+      },
+      {
+        "en": "2/10",
+        "zh": "2/10"
+      },
+      {
+        "en": "4/5",
+        "zh": "4/5"
+      },
+      {
+        "en": "2/5",
+        "zh": "2/5"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "Divide by 2 → 2/5.",
+      "zh": "上下同除以 2 → 2/5。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 10,
+      "points": 2,
+      "answer_letter": "E",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q11: Simplify 6/10",
+      "zh": "分数-约分与通分 第11题：约分 6/10"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 6/10 to lowest terms.",
+      "zh": "把 6/10 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "4/5",
+        "zh": "4/5"
+      },
+      {
+        "en": "6/5",
+        "zh": "6/5"
+      },
+      {
+        "en": "3/5",
+        "zh": "3/5"
+      },
+      {
+        "en": "3/10",
+        "zh": "3/10"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "Divide by 2 → 3/5.",
+      "zh": "上下同除以 2 → 3/5。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 11,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q12: Simplify 8/10",
+      "zh": "分数-约分与通分 第12题：约分 8/10"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 8/10 to lowest terms.",
+      "zh": "把 8/10 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "5/5",
+        "zh": "5/5"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "4/10",
+        "zh": "4/10"
+      },
+      {
+        "en": "8/5",
+        "zh": "8/5"
+      },
+      {
+        "en": "4/5",
+        "zh": "4/5"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "Divide by 2 → 4/5.",
+      "zh": "上下同除以 2 → 4/5。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 12,
+      "points": 2,
+      "answer_letter": "E",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q13: Simplify 2/8",
+      "zh": "分数-约分与通分 第13题：约分 2/8"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 2/8 to lowest terms.",
+      "zh": "把 2/8 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "2/4",
+        "zh": "2/4"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "1/4",
+        "zh": "1/4"
+      },
+      {
+        "en": "1/8",
+        "zh": "1/8"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "Divide by 2 → 1/4.",
+      "zh": "上下同除以 2 → 1/4。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 13,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q14: Simplify 3/9",
+      "zh": "分数-约分与通分 第14题：约分 3/9"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 3/9 to lowest terms.",
+      "zh": "把 3/9 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "1/9",
+        "zh": "1/9"
+      },
+      {
+        "en": "1/3",
+        "zh": "1/3"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "3/3",
+        "zh": "3/3"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "Divide by 3 → 1/3.",
+      "zh": "上下同除以 3 → 1/3。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 14,
+      "points": 2,
+      "answer_letter": "B",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q15: Simplify 5/10",
+      "zh": "分数-约分与通分 第15题：约分 5/10"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 5/10 to lowest terms.",
+      "zh": "把 5/10 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "5/2",
+        "zh": "5/2"
+      },
+      {
+        "en": "2/2",
+        "zh": "2/2"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "1/10",
+        "zh": "1/10"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "Divide by 5 → 1/2.",
+      "zh": "上下同除以 5 → 1/2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 15,
+      "points": 2,
+      "answer_letter": "E",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q16: Simplify 6/12",
+      "zh": "分数-约分与通分 第16题：约分 6/12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 6/12 to lowest terms.",
+      "zh": "把 6/12 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "2/2",
+        "zh": "2/2"
+      },
+      {
+        "en": "1/12",
+        "zh": "1/12"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "6/2",
+        "zh": "6/2"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "Divide by 6 → 1/2.",
+      "zh": "上下同除以 6 → 1/2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 16,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q17: Simplify 8/16",
+      "zh": "分数-约分与通分 第17题：约分 8/16"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 8/16 to lowest terms.",
+      "zh": "把 8/16 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "2/2",
+        "zh": "2/2"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "8/2",
+        "zh": "8/2"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "1/16",
+        "zh": "1/16"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "Divide by 8 → 1/2.",
+      "zh": "上下同除以 8 → 1/2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 17,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q18: Simplify 9/15",
+      "zh": "分数-约分与通分 第18题：约分 9/15"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 9/15 to lowest terms.",
+      "zh": "把 9/15 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "3/5",
+        "zh": "3/5"
+      },
+      {
+        "en": "9/5",
+        "zh": "9/5"
+      },
+      {
+        "en": "4/5",
+        "zh": "4/5"
+      },
+      {
+        "en": "3/15",
+        "zh": "3/15"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "Divide by 3 → 3/5.",
+      "zh": "上下同除以 3 → 3/5。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 18,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q19: Simplify 10/12",
+      "zh": "分数-约分与通分 第19题：约分 10/12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 10/12 to lowest terms.",
+      "zh": "把 10/12 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "5/6",
+        "zh": "5/6"
+      },
+      {
+        "en": "6/6",
+        "zh": "6/6"
+      },
+      {
+        "en": "5/12",
+        "zh": "5/12"
+      },
+      {
+        "en": "10/6",
+        "zh": "10/6"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "Divide by 2 → 5/6.",
+      "zh": "上下同除以 2 → 5/6。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 19,
+      "points": 2,
+      "answer_letter": "B",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q20: Simplify 12/18",
+      "zh": "分数-约分与通分 第20题：约分 12/18"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 12/18 to lowest terms.",
+      "zh": "把 12/18 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "2/18",
+        "zh": "2/18"
+      },
+      {
+        "en": "12/3",
+        "zh": "12/3"
+      },
+      {
+        "en": "3/3",
+        "zh": "3/3"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "Divide by 6 → 2/3.",
+      "zh": "上下同除以 6 → 2/3。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 20,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q21: Simplify 14/21",
+      "zh": "分数-约分与通分 第21题：约分 14/21"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 14/21 to lowest terms.",
+      "zh": "把 14/21 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "14/3",
+        "zh": "14/3"
+      },
+      {
+        "en": "2/21",
+        "zh": "2/21"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "3/3",
+        "zh": "3/3"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "Divide by 7 → 2/3.",
+      "zh": "上下同除以 7 → 2/3。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 21,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q22: Simplify 15/20",
+      "zh": "分数-约分与通分 第22题：约分 15/20"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 15/20 to lowest terms.",
+      "zh": "把 15/20 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "15/4",
+        "zh": "15/4"
+      },
+      {
+        "en": "3/20",
+        "zh": "3/20"
+      },
+      {
+        "en": "3/4",
+        "zh": "3/4"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "4/4",
+        "zh": "4/4"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "Divide by 5 → 3/4.",
+      "zh": "上下同除以 5 → 3/4。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 22,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q23: Simplify 16/24",
+      "zh": "分数-约分与通分 第23题：约分 16/24"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 16/24 to lowest terms.",
+      "zh": "把 16/24 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "3/3",
+        "zh": "3/3"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "16/3",
+        "zh": "16/3"
+      },
+      {
+        "en": "2/24",
+        "zh": "2/24"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "Divide by 8 → 2/3.",
+      "zh": "上下同除以 8 → 2/3。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 23,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q24: Simplify 18/24",
+      "zh": "分数-约分与通分 第24题：约分 18/24"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Simplify 18/24 to lowest terms.",
+      "zh": "把 18/24 约成最简分数。"
+    },
+    "choices": [
+      {
+        "en": "3/4",
+        "zh": "3/4"
+      },
+      {
+        "en": "18/4",
+        "zh": "18/4"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "4/4",
+        "zh": "4/4"
+      },
+      {
+        "en": "3/24",
+        "zh": "3/24"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "Divide by 6 → 3/4.",
+      "zh": "上下同除以 6 → 3/4。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 24,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-约分与通分",
+      "topic": "simplify",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q25: LCD of 1/2 and 1/3",
+      "zh": "分数-约分与通分 第25题：1/2 与 1/3 的公分母"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "What is the least common denominator of 1/2 and 1/3?",
+      "zh": "1/2 和 1/3 通分时，最小公分母是多少？"
+    },
+    "choices": [
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "LCM of 2 and 3 is 6.",
+      "zh": "2 和 3 的最小公倍数是 6。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 25,
+      "points": 2,
+      "answer_letter": "E",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q26: LCD of 1/2 and 1/4",
+      "zh": "分数-约分与通分 第26题：1/2 与 1/4 的公分母"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "What is the least common denominator of 1/2 and 1/4?",
+      "zh": "1/2 和 1/4 通分时，最小公分母是多少？"
+    },
+    "choices": [
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "LCM of 2 and 4 is 4.",
+      "zh": "2 和 4 的最小公倍数是 4。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 26,
+      "points": 2,
+      "answer_letter": "E",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q27: LCD of 1/3 and 1/4",
+      "zh": "分数-约分与通分 第27题：1/3 与 1/4 的公分母"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "What is the least common denominator of 1/3 and 1/4?",
+      "zh": "1/3 和 1/4 通分时，最小公分母是多少？"
+    },
+    "choices": [
+      {
+        "en": "7",
+        "zh": "7"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "15",
+        "zh": "15"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "LCM of 3 and 4 is 12.",
+      "zh": "3 和 4 的最小公倍数是 12。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 27,
+      "points": 2,
+      "answer_letter": "B",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q28: LCD of 1/2 and 1/5",
+      "zh": "分数-约分与通分 第28题：1/2 与 1/5 的公分母"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "What is the least common denominator of 1/2 and 1/5?",
+      "zh": "1/2 和 1/5 通分时，最小公分母是多少？"
+    },
+    "choices": [
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "7",
+        "zh": "7"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "LCM of 2 and 5 is 10.",
+      "zh": "2 和 5 的最小公倍数是 10。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 28,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q29: LCD of 1/3 and 1/6",
+      "zh": "分数-约分与通分 第29题：1/3 与 1/6 的公分母"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "What is the least common denominator of 1/3 and 1/6?",
+      "zh": "1/3 和 1/6 通分时，最小公分母是多少？"
+    },
+    "choices": [
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "18",
+        "zh": "18"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "9",
+        "zh": "9"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "LCM of 3 and 6 is 6.",
+      "zh": "3 和 6 的最小公倍数是 6。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 29,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q30: LCD of 1/4 and 1/6",
+      "zh": "分数-约分与通分 第30题：1/4 与 1/6 的公分母"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "What is the least common denominator of 1/4 and 1/6?",
+      "zh": "1/4 和 1/6 通分时，最小公分母是多少？"
+    },
+    "choices": [
+      {
+        "en": "24",
+        "zh": "24"
+      },
+      {
+        "en": "16",
+        "zh": "16"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "LCM of 4 and 6 is 12.",
+      "zh": "4 和 6 的最小公倍数是 12。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 30,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q31: LCD of 2/3 and 1/2",
+      "zh": "分数-约分与通分 第31题：2/3 与 1/2 的公分母"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "What is the least common denominator of 2/3 and 1/2?",
+      "zh": "2/3 和 1/2 通分时，最小公分母是多少？"
+    },
+    "choices": [
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "9",
+        "zh": "9"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "LCM of 3 and 2 is 6.",
+      "zh": "3 和 2 的最小公倍数是 6。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 31,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q32: LCD of 1/4 and 1/3",
+      "zh": "分数-约分与通分 第32题：1/4 与 1/3 的公分母"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "What is the least common denominator of 1/4 and 1/3?",
+      "zh": "1/4 和 1/3 通分时，最小公分母是多少？"
+    },
+    "choices": [
+      {
+        "en": "16",
+        "zh": "16"
+      },
+      {
+        "en": "7",
+        "zh": "7"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "LCM of 4 and 3 is 12.",
+      "zh": "4 和 3 的最小公倍数是 12。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 32,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q33: LCD of 2/5 and 1/2",
+      "zh": "分数-约分与通分 第33题：2/5 与 1/2 的公分母"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "What is the least common denominator of 2/5 and 1/2?",
+      "zh": "2/5 和 1/2 通分时，最小公分母是多少？"
+    },
+    "choices": [
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "7",
+        "zh": "7"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "15",
+        "zh": "15"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "LCM of 5 and 2 is 10.",
+      "zh": "5 和 2 的最小公倍数是 10。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 33,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q34: LCD of 1/6 and 1/4",
+      "zh": "分数-约分与通分 第34题：1/6 与 1/4 的公分母"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "What is the least common denominator of 1/6 and 1/4?",
+      "zh": "1/6 和 1/4 通分时，最小公分母是多少？"
+    },
+    "choices": [
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "18",
+        "zh": "18"
+      },
+      {
+        "en": "24",
+        "zh": "24"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "LCM of 6 and 4 is 12.",
+      "zh": "6 和 4 的最小公倍数是 12。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 34,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q35: LCD of 3/4 and 1/2",
+      "zh": "分数-约分与通分 第35题：3/4 与 1/2 的公分母"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "What is the least common denominator of 3/4 and 1/2?",
+      "zh": "3/4 和 1/2 通分时，最小公分母是多少？"
+    },
+    "choices": [
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "LCM of 4 and 2 is 4.",
+      "zh": "4 和 2 的最小公倍数是 4。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 35,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q36: LCD of 2/3 and 1/4",
+      "zh": "分数-约分与通分 第36题：2/3 与 1/4 的公分母"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "What is the least common denominator of 2/3 and 1/4?",
+      "zh": "2/3 和 1/4 通分时，最小公分母是多少？"
+    },
+    "choices": [
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "7",
+        "zh": "7"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "15",
+        "zh": "15"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "LCM of 3 and 4 is 12.",
+      "zh": "3 和 4 的最小公倍数是 12。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 36,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q37: LCD of 1/5 and 1/10",
+      "zh": "分数-约分与通分 第37题：1/5 与 1/10 的公分母"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "What is the least common denominator of 1/5 and 1/10?",
+      "zh": "1/5 和 1/10 通分时，最小公分母是多少？"
+    },
+    "choices": [
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "50",
+        "zh": "50"
+      },
+      {
+        "en": "15",
+        "zh": "15"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "LCM of 5 and 10 is 10.",
+      "zh": "5 和 10 的最小公倍数是 10。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 37,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q38: LCD of 3/5 and 1/2",
+      "zh": "分数-约分与通分 第38题：3/5 与 1/2 的公分母"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "What is the least common denominator of 3/5 and 1/2?",
+      "zh": "3/5 和 1/2 通分时，最小公分母是多少？"
+    },
+    "choices": [
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "7",
+        "zh": "7"
+      },
+      {
+        "en": "15",
+        "zh": "15"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "LCM of 5 and 2 is 10.",
+      "zh": "5 和 2 的最小公倍数是 10。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 38,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q39: LCD of 1/3 and 2/5",
+      "zh": "分数-约分与通分 第39题：1/3 与 2/5 的公分母"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "What is the least common denominator of 1/3 and 2/5?",
+      "zh": "1/3 和 2/5 通分时，最小公分母是多少？"
+    },
+    "choices": [
+      {
+        "en": "15",
+        "zh": "15"
+      },
+      {
+        "en": "18",
+        "zh": "18"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "LCM of 3 and 5 is 15.",
+      "zh": "3 和 5 的最小公倍数是 15。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 39,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q40: 1/2 with denominator 12",
+      "zh": "分数-约分与通分 第40题：1/2 通分为分母 12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Rewrite 1/2 with denominator 12.",
+      "zh": "把 1/2 写成分母是 12 的分数。"
+    },
+    "choices": [
+      {
+        "en": "1/12",
+        "zh": "1/12"
+      },
+      {
+        "en": "7/12",
+        "zh": "7/12"
+      },
+      {
+        "en": "6/2",
+        "zh": "6/2"
+      },
+      {
+        "en": "6/12",
+        "zh": "6/12"
+      },
+      {
+        "en": "12/12",
+        "zh": "12/12"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "×6: 6/12.",
+      "zh": "上下同乘 6：6/12。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 40,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q41: 1/3 with denominator 12",
+      "zh": "分数-约分与通分 第41题：1/3 通分为分母 12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Rewrite 1/3 with denominator 12.",
+      "zh": "把 1/3 写成分母是 12 的分数。"
+    },
+    "choices": [
+      {
+        "en": "12/12",
+        "zh": "12/12"
+      },
+      {
+        "en": "4/3",
+        "zh": "4/3"
+      },
+      {
+        "en": "5/12",
+        "zh": "5/12"
+      },
+      {
+        "en": "4/12",
+        "zh": "4/12"
+      },
+      {
+        "en": "1/12",
+        "zh": "1/12"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "×4: 4/12.",
+      "zh": "上下同乘 4：4/12。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 41,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q42: 1/4 with denominator 12",
+      "zh": "分数-约分与通分 第42题：1/4 通分为分母 12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Rewrite 1/4 with denominator 12.",
+      "zh": "把 1/4 写成分母是 12 的分数。"
+    },
+    "choices": [
+      {
+        "en": "3/12",
+        "zh": "3/12"
+      },
+      {
+        "en": "12/12",
+        "zh": "12/12"
+      },
+      {
+        "en": "4/12",
+        "zh": "4/12"
+      },
+      {
+        "en": "3/4",
+        "zh": "3/4"
+      },
+      {
+        "en": "1/12",
+        "zh": "1/12"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "×3: 3/12.",
+      "zh": "上下同乘 3：3/12。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 42,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q43: 2/3 with denominator 12",
+      "zh": "分数-约分与通分 第43题：2/3 通分为分母 12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Rewrite 2/3 with denominator 12.",
+      "zh": "把 2/3 写成分母是 12 的分数。"
+    },
+    "choices": [
+      {
+        "en": "8/12",
+        "zh": "8/12"
+      },
+      {
+        "en": "8/3",
+        "zh": "8/3"
+      },
+      {
+        "en": "9/12",
+        "zh": "9/12"
+      },
+      {
+        "en": "24/12",
+        "zh": "24/12"
+      },
+      {
+        "en": "2/12",
+        "zh": "2/12"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "×4: 8/12.",
+      "zh": "上下同乘 4：8/12。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 43,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q44: 3/4 with denominator 12",
+      "zh": "分数-约分与通分 第44题：3/4 通分为分母 12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Rewrite 3/4 with denominator 12.",
+      "zh": "把 3/4 写成分母是 12 的分数。"
+    },
+    "choices": [
+      {
+        "en": "3/12",
+        "zh": "3/12"
+      },
+      {
+        "en": "9/4",
+        "zh": "9/4"
+      },
+      {
+        "en": "9/12",
+        "zh": "9/12"
+      },
+      {
+        "en": "36/12",
+        "zh": "36/12"
+      },
+      {
+        "en": "10/12",
+        "zh": "10/12"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "×3: 9/12.",
+      "zh": "上下同乘 3：9/12。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 44,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-约分与通分 Q45: 1/5 with denominator 10",
+      "zh": "分数-约分与通分 第45题：1/5 通分为分母 10"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Rewrite 1/5 with denominator 10.",
+      "zh": "把 1/5 写成分母是 10 的分数。"
+    },
+    "choices": [
+      {
+        "en": "2/10",
+        "zh": "2/10"
+      },
+      {
+        "en": "10/10",
+        "zh": "10/10"
+      },
+      {
+        "en": "1/10",
+        "zh": "1/10"
+      },
+      {
+        "en": "3/10",
+        "zh": "3/10"
+      },
+      {
+        "en": "2/5",
+        "zh": "2/5"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "×2: 2/10.",
+      "zh": "上下同乘 2：2/10。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Simplify & Common Denominator",
+      "level_zh": "约分与通分",
+      "question_number": 45,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-约分与通分",
+      "topic": "common_denominator",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  }
+]

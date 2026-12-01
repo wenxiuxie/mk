@@ -1,0 +1,2252 @@
+[
+  {
+    "title": {
+      "en": "分数-等价分数 Q1: 2/4 equals half?",
+      "zh": "分数-等价分数 第1题：2/4 等于一半吗"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Which fraction equals 2/4?",
+      "zh": "哪个分数等于 2/4？"
+    },
+    "choices": [
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "1/4",
+        "zh": "1/4"
+      },
+      {
+        "en": "2/5",
+        "zh": "2/5"
+      },
+      {
+        "en": "1/3",
+        "zh": "1/3"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "2/4 = 1/2.",
+      "zh": "2/4 = 1/2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 1,
+      "points": 1,
+      "answer_letter": "B",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q2: 3/6 equals half?",
+      "zh": "分数-等价分数 第2题：3/6 等于一半吗"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Which fraction equals 3/6?",
+      "zh": "哪个分数等于 3/6？"
+    },
+    "choices": [
+      {
+        "en": "1/3",
+        "zh": "1/3"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "1/4",
+        "zh": "1/4"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "3/7",
+        "zh": "3/7"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "3/6 = 1/2.",
+      "zh": "3/6 = 1/2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 2,
+      "points": 1,
+      "answer_letter": "D",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q3: 4/8 equals half?",
+      "zh": "分数-等价分数 第3题：4/8 等于一半吗"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Which fraction equals 4/8?",
+      "zh": "哪个分数等于 4/8？"
+    },
+    "choices": [
+      {
+        "en": "1/3",
+        "zh": "1/3"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "1/4",
+        "zh": "1/4"
+      },
+      {
+        "en": "4/9",
+        "zh": "4/9"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "4/8 = 1/2.",
+      "zh": "4/8 = 1/2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 3,
+      "points": 1,
+      "answer_letter": "B",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q4: 5/10 equals half?",
+      "zh": "分数-等价分数 第4题：5/10 等于一半吗"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Which fraction equals 5/10?",
+      "zh": "哪个分数等于 5/10？"
+    },
+    "choices": [
+      {
+        "en": "1/4",
+        "zh": "1/4"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "1/3",
+        "zh": "1/3"
+      },
+      {
+        "en": "5/11",
+        "zh": "5/11"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "5/10 = 1/2.",
+      "zh": "5/10 = 1/2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 4,
+      "points": 1,
+      "answer_letter": "C",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q5: 6/12 equals half?",
+      "zh": "分数-等价分数 第5题：6/12 等于一半吗"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Which fraction equals 6/12?",
+      "zh": "哪个分数等于 6/12？"
+    },
+    "choices": [
+      {
+        "en": "6/13",
+        "zh": "6/13"
+      },
+      {
+        "en": "2/3",
+        "zh": "2/3"
+      },
+      {
+        "en": "1/4",
+        "zh": "1/4"
+      },
+      {
+        "en": "1/3",
+        "zh": "1/3"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "6/12 = 1/2.",
+      "zh": "6/12 = 1/2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 5,
+      "points": 1,
+      "answer_letter": "E",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q6: 1/3 = □/6",
+      "zh": "分数-等价分数 第6题：1/3 = □/6"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "1/3 = □/6. What is □?",
+      "zh": "1/3 = □/6，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "Multiply top and bottom by 2: □ = 2.",
+      "zh": "上下同乘 2，□ = 2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 6,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q7: 1/3 = □/9",
+      "zh": "分数-等价分数 第7题：1/3 = □/9"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "1/3 = □/9. What is □?",
+      "zh": "1/3 = □/9，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "9",
+        "zh": "9"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "Multiply top and bottom by 3: □ = 3.",
+      "zh": "上下同乘 3，□ = 3。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 7,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q8: 1/4 = □/8",
+      "zh": "分数-等价分数 第8题：1/4 = □/8"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "1/4 = □/8. What is □?",
+      "zh": "1/4 = □/8，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "Multiply top and bottom by 2: □ = 2.",
+      "zh": "上下同乘 2，□ = 2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 8,
+      "points": 2,
+      "answer_letter": "E",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q9: 1/4 = □/12",
+      "zh": "分数-等价分数 第9题：1/4 = □/12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "1/4 = □/12. What is □?",
+      "zh": "1/4 = □/12，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "Multiply top and bottom by 3: □ = 3.",
+      "zh": "上下同乘 3，□ = 3。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 9,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q10: 2/3 = □/6",
+      "zh": "分数-等价分数 第10题：2/3 = □/6"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/3 = □/6. What is □?",
+      "zh": "2/3 = □/6，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "Multiply top and bottom by 2: □ = 4.",
+      "zh": "上下同乘 2，□ = 4。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 10,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q11: 2/3 = □/9",
+      "zh": "分数-等价分数 第11题：2/3 = □/9"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/3 = □/9. What is □?",
+      "zh": "2/3 = □/9，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "9",
+        "zh": "9"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "7",
+        "zh": "7"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "Multiply top and bottom by 3: □ = 6.",
+      "zh": "上下同乘 3，□ = 6。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 11,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q12: 3/4 = □/8",
+      "zh": "分数-等价分数 第12题：3/4 = □/8"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "3/4 = □/8. What is □?",
+      "zh": "3/4 = □/8，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "7",
+        "zh": "7"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "Multiply top and bottom by 2: □ = 6.",
+      "zh": "上下同乘 2，□ = 6。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 12,
+      "points": 2,
+      "answer_letter": "B",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q13: 3/4 = □/12",
+      "zh": "分数-等价分数 第13题：3/4 = □/12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "3/4 = □/12. What is □?",
+      "zh": "3/4 = □/12，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "9",
+        "zh": "9"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "Multiply top and bottom by 3: □ = 9.",
+      "zh": "上下同乘 3，□ = 9。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 13,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q14: 1/5 = □/10",
+      "zh": "分数-等价分数 第14题：1/5 = □/10"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "1/5 = □/10. What is □?",
+      "zh": "1/5 = □/10，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "1",
+        "zh": "1"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "Multiply top and bottom by 2: □ = 2.",
+      "zh": "上下同乘 2，□ = 2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 14,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q15: 2/5 = □/10",
+      "zh": "分数-等价分数 第15题：2/5 = □/10"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/5 = □/10. What is □?",
+      "zh": "2/5 = □/10，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "Multiply top and bottom by 2: □ = 4.",
+      "zh": "上下同乘 2，□ = 4。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 15,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q16: 1/6 = □/12",
+      "zh": "分数-等价分数 第16题：1/6 = □/12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "1/6 = □/12. What is □?",
+      "zh": "1/6 = □/12，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "Multiply top and bottom by 2: □ = 2.",
+      "zh": "上下同乘 2，□ = 2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 16,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q17: 5/6 = □/12",
+      "zh": "分数-等价分数 第17题：5/6 = □/12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "5/6 = □/12. What is □?",
+      "zh": "5/6 = □/12，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "11",
+        "zh": "11"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "9",
+        "zh": "9"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "Multiply top and bottom by 2: □ = 10.",
+      "zh": "上下同乘 2，□ = 10。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 17,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q18: 1/2 = □/8",
+      "zh": "分数-等价分数 第18题：1/2 = □/8"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "1/2 = □/8. What is □?",
+      "zh": "1/2 = □/8，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "Multiply top and bottom by 4: □ = 4.",
+      "zh": "上下同乘 4，□ = 4。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 18,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q19: 1/2 = □/10",
+      "zh": "分数-等价分数 第19题：1/2 = □/10"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "1/2 = □/10. What is □?",
+      "zh": "1/2 = □/10，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "10",
+        "zh": "10"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "1",
+        "zh": "1"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "Multiply top and bottom by 5: □ = 5.",
+      "zh": "上下同乘 5，□ = 5。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 19,
+      "points": 2,
+      "answer_letter": "B",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q20: 2/4 = □/6",
+      "zh": "分数-等价分数 第20题：2/4 = □/6"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/4 = □/6. What is □?",
+      "zh": "2/4 = □/6，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "2",
+        "zh": "2"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "Multiply top and bottom by 1.5: □ = 3.",
+      "zh": "上下同乘 1.5，□ = 3。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 20,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q21: Compare 2/4 and 1/2",
+      "zh": "分数-等价分数 第21题：比较 2/4 和 1/2"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Are 2/4 and 1/2 equal? If not, which is larger?",
+      "zh": "2/4 和 1/2 相等吗？若不等，谁更大？"
+    },
+    "choices": [
+      {
+        "en": "1/2 larger / 更大",
+        "zh": "1/2 larger / 更大"
+      },
+      {
+        "en": "2/4 larger / 更大",
+        "zh": "2/4 larger / 更大"
+      },
+      {
+        "en": "Cannot tell / 无法比较",
+        "zh": "Cannot tell / 无法比较"
+      },
+      {
+        "en": "Equal / 相等",
+        "zh": "Equal / 相等"
+      },
+      {
+        "en": "Both = 1 / 都等于1",
+        "zh": "Both = 1 / 都等于1"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "2/4 = 1/2.",
+      "zh": "2/4 = 1/2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 21,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q22: Compare 3/6 and 1/2",
+      "zh": "分数-等价分数 第22题：比较 3/6 和 1/2"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Are 3/6 and 1/2 equal? If not, which is larger?",
+      "zh": "3/6 和 1/2 相等吗？若不等，谁更大？"
+    },
+    "choices": [
+      {
+        "en": "Both = 1 / 都等于1",
+        "zh": "Both = 1 / 都等于1"
+      },
+      {
+        "en": "3/6 larger / 更大",
+        "zh": "3/6 larger / 更大"
+      },
+      {
+        "en": "1/2 larger / 更大",
+        "zh": "1/2 larger / 更大"
+      },
+      {
+        "en": "Cannot tell / 无法比较",
+        "zh": "Cannot tell / 无法比较"
+      },
+      {
+        "en": "Equal / 相等",
+        "zh": "Equal / 相等"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "3/6 = 1/2.",
+      "zh": "3/6 = 1/2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 22,
+      "points": 2,
+      "answer_letter": "E",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q23: Compare 2/6 and 1/3",
+      "zh": "分数-等价分数 第23题：比较 2/6 和 1/3"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Are 2/6 and 1/3 equal? If not, which is larger?",
+      "zh": "2/6 和 1/3 相等吗？若不等，谁更大？"
+    },
+    "choices": [
+      {
+        "en": "Cannot tell / 无法比较",
+        "zh": "Cannot tell / 无法比较"
+      },
+      {
+        "en": "Equal / 相等",
+        "zh": "Equal / 相等"
+      },
+      {
+        "en": "2/6 larger / 更大",
+        "zh": "2/6 larger / 更大"
+      },
+      {
+        "en": "1/3 larger / 更大",
+        "zh": "1/3 larger / 更大"
+      },
+      {
+        "en": "Both = 1 / 都等于1",
+        "zh": "Both = 1 / 都等于1"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "2/6 = 1/3.",
+      "zh": "2/6 = 1/3。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 23,
+      "points": 2,
+      "answer_letter": "B",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q24: Compare 4/8 and 1/2",
+      "zh": "分数-等价分数 第24题：比较 4/8 和 1/2"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Are 4/8 and 1/2 equal? If not, which is larger?",
+      "zh": "4/8 和 1/2 相等吗？若不等，谁更大？"
+    },
+    "choices": [
+      {
+        "en": "1/2 larger / 更大",
+        "zh": "1/2 larger / 更大"
+      },
+      {
+        "en": "Cannot tell / 无法比较",
+        "zh": "Cannot tell / 无法比较"
+      },
+      {
+        "en": "Both = 1 / 都等于1",
+        "zh": "Both = 1 / 都等于1"
+      },
+      {
+        "en": "Equal / 相等",
+        "zh": "Equal / 相等"
+      },
+      {
+        "en": "4/8 larger / 更大",
+        "zh": "4/8 larger / 更大"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "4/8 = 1/2.",
+      "zh": "4/8 = 1/2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 24,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q25: Compare 2/4 and 2/6",
+      "zh": "分数-等价分数 第25题：比较 2/4 和 2/6"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Are 2/4 and 2/6 equal? If not, which is larger?",
+      "zh": "2/4 和 2/6 相等吗？若不等，谁更大？"
+    },
+    "choices": [
+      {
+        "en": "Both = 0 / 都等于0",
+        "zh": "Both = 0 / 都等于0"
+      },
+      {
+        "en": "Cannot tell / 无法比较",
+        "zh": "Cannot tell / 无法比较"
+      },
+      {
+        "en": "2/4 = 1",
+        "zh": "2/4 = 1"
+      },
+      {
+        "en": "2/4 larger / 更大",
+        "zh": "2/4 larger / 更大"
+      },
+      {
+        "en": "Equal / 相等",
+        "zh": "Equal / 相等"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "2/4 and 2/6 are not equal.",
+      "zh": "2/4 与 2/6 不相等。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 25,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q26: Compare 3/6 and 2/4",
+      "zh": "分数-等价分数 第26题：比较 3/6 和 2/4"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Are 3/6 and 2/4 equal? If not, which is larger?",
+      "zh": "3/6 和 2/4 相等吗？若不等，谁更大？"
+    },
+    "choices": [
+      {
+        "en": "Cannot tell / 无法比较",
+        "zh": "Cannot tell / 无法比较"
+      },
+      {
+        "en": "3/6 larger / 更大",
+        "zh": "3/6 larger / 更大"
+      },
+      {
+        "en": "Equal / 相等",
+        "zh": "Equal / 相等"
+      },
+      {
+        "en": "Both = 1 / 都等于1",
+        "zh": "Both = 1 / 都等于1"
+      },
+      {
+        "en": "2/4 larger / 更大",
+        "zh": "2/4 larger / 更大"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "3/6 = 2/4.",
+      "zh": "3/6 = 2/4。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 26,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q27: Compare 1/3 and 1/4",
+      "zh": "分数-等价分数 第27题：比较 1/3 和 1/4"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Are 1/3 and 1/4 equal? If not, which is larger?",
+      "zh": "1/3 和 1/4 相等吗？若不等，谁更大？"
+    },
+    "choices": [
+      {
+        "en": "1/3 = 1",
+        "zh": "1/3 = 1"
+      },
+      {
+        "en": "Cannot tell / 无法比较",
+        "zh": "Cannot tell / 无法比较"
+      },
+      {
+        "en": "Equal / 相等",
+        "zh": "Equal / 相等"
+      },
+      {
+        "en": "1/3 larger / 更大",
+        "zh": "1/3 larger / 更大"
+      },
+      {
+        "en": "Both = 0 / 都等于0",
+        "zh": "Both = 0 / 都等于0"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "1/3 and 1/4 are not equal.",
+      "zh": "1/3 与 1/4 不相等。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 27,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q28: Compare 4/6 and 2/3",
+      "zh": "分数-等价分数 第28题：比较 4/6 和 2/3"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Are 4/6 and 2/3 equal? If not, which is larger?",
+      "zh": "4/6 和 2/3 相等吗？若不等，谁更大？"
+    },
+    "choices": [
+      {
+        "en": "Cannot tell / 无法比较",
+        "zh": "Cannot tell / 无法比较"
+      },
+      {
+        "en": "Equal / 相等",
+        "zh": "Equal / 相等"
+      },
+      {
+        "en": "4/6 larger / 更大",
+        "zh": "4/6 larger / 更大"
+      },
+      {
+        "en": "Both = 1 / 都等于1",
+        "zh": "Both = 1 / 都等于1"
+      },
+      {
+        "en": "2/3 larger / 更大",
+        "zh": "2/3 larger / 更大"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "4/6 = 2/3.",
+      "zh": "4/6 = 2/3。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 28,
+      "points": 2,
+      "answer_letter": "B",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q29: Compare 5/10 and 1/2",
+      "zh": "分数-等价分数 第29题：比较 5/10 和 1/2"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Are 5/10 and 1/2 equal? If not, which is larger?",
+      "zh": "5/10 和 1/2 相等吗？若不等，谁更大？"
+    },
+    "choices": [
+      {
+        "en": "1/2 larger / 更大",
+        "zh": "1/2 larger / 更大"
+      },
+      {
+        "en": "Equal / 相等",
+        "zh": "Equal / 相等"
+      },
+      {
+        "en": "Cannot tell / 无法比较",
+        "zh": "Cannot tell / 无法比较"
+      },
+      {
+        "en": "Both = 1 / 都等于1",
+        "zh": "Both = 1 / 都等于1"
+      },
+      {
+        "en": "5/10 larger / 更大",
+        "zh": "5/10 larger / 更大"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "5/10 = 1/2.",
+      "zh": "5/10 = 1/2。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 29,
+      "points": 2,
+      "answer_letter": "B",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q30: Compare 3/9 and 1/2",
+      "zh": "分数-等价分数 第30题：比较 3/9 和 1/2"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Are 3/9 and 1/2 equal? If not, which is larger?",
+      "zh": "3/9 和 1/2 相等吗？若不等，谁更大？"
+    },
+    "choices": [
+      {
+        "en": "Cannot tell / 无法比较",
+        "zh": "Cannot tell / 无法比较"
+      },
+      {
+        "en": "3/9 = 1",
+        "zh": "3/9 = 1"
+      },
+      {
+        "en": "Both = 0 / 都等于0",
+        "zh": "Both = 0 / 都等于0"
+      },
+      {
+        "en": "Equal / 相等",
+        "zh": "Equal / 相等"
+      },
+      {
+        "en": "1/2 larger / 更大",
+        "zh": "1/2 larger / 更大"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "3/9 and 1/2 are not equal.",
+      "zh": "3/9 与 1/2 不相等。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 30,
+      "points": 2,
+      "answer_letter": "E",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q31: Compare 6/8 and 3/4",
+      "zh": "分数-等价分数 第31题：比较 6/8 和 3/4"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Are 6/8 and 3/4 equal? If not, which is larger?",
+      "zh": "6/8 和 3/4 相等吗？若不等，谁更大？"
+    },
+    "choices": [
+      {
+        "en": "Equal / 相等",
+        "zh": "Equal / 相等"
+      },
+      {
+        "en": "3/4 larger / 更大",
+        "zh": "3/4 larger / 更大"
+      },
+      {
+        "en": "6/8 larger / 更大",
+        "zh": "6/8 larger / 更大"
+      },
+      {
+        "en": "Cannot tell / 无法比较",
+        "zh": "Cannot tell / 无法比较"
+      },
+      {
+        "en": "Both = 1 / 都等于1",
+        "zh": "Both = 1 / 都等于1"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "6/8 = 3/4.",
+      "zh": "6/8 = 3/4。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 31,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q32: Compare 2/8 and 1/3",
+      "zh": "分数-等价分数 第32题：比较 2/8 和 1/3"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "Are 2/8 and 1/3 equal? If not, which is larger?",
+      "zh": "2/8 和 1/3 相等吗？若不等，谁更大？"
+    },
+    "choices": [
+      {
+        "en": "1/3 larger / 更大",
+        "zh": "1/3 larger / 更大"
+      },
+      {
+        "en": "Equal / 相等",
+        "zh": "Equal / 相等"
+      },
+      {
+        "en": "2/8 = 1",
+        "zh": "2/8 = 1"
+      },
+      {
+        "en": "Both = 0 / 都等于0",
+        "zh": "Both = 0 / 都等于0"
+      },
+      {
+        "en": "Cannot tell / 无法比较",
+        "zh": "Cannot tell / 无法比较"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "2/8 and 1/3 are not equal.",
+      "zh": "2/8 与 1/3 不相等。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 32,
+      "points": 2,
+      "answer_letter": "A",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q33: Write 1/2 with denominator 12",
+      "zh": "分数-等价分数 第33题：把 1/2 写成分母 12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "1/2 = ?/12",
+      "zh": "1/2 = ?/12"
+    },
+    "choices": [
+      {
+        "en": "7/12",
+        "zh": "7/12"
+      },
+      {
+        "en": "6/12",
+        "zh": "6/12"
+      },
+      {
+        "en": "6/2",
+        "zh": "6/2"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "1/12",
+        "zh": "1/12"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "×6: 1/2 = 6/12.",
+      "zh": "上下同乘 6：1/2 = 6/12。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 33,
+      "points": 2,
+      "answer_letter": "B",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q34: Write 1/3 with denominator 12",
+      "zh": "分数-等价分数 第34题：把 1/3 写成分母 12"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "1/3 = ?/12",
+      "zh": "1/3 = ?/12"
+    },
+    "choices": [
+      {
+        "en": "4/3",
+        "zh": "4/3"
+      },
+      {
+        "en": "4/12",
+        "zh": "4/12"
+      },
+      {
+        "en": "5/12",
+        "zh": "5/12"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "1/12",
+        "zh": "1/12"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "×4: 1/3 = 4/12.",
+      "zh": "上下同乘 4：1/3 = 4/12。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 34,
+      "points": 2,
+      "answer_letter": "B",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q35: Write 1/4 with denominator 20",
+      "zh": "分数-等价分数 第35题：把 1/4 写成分母 20"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "1/4 = ?/20",
+      "zh": "1/4 = ?/20"
+    },
+    "choices": [
+      {
+        "en": "5/4",
+        "zh": "5/4"
+      },
+      {
+        "en": "5/20",
+        "zh": "5/20"
+      },
+      {
+        "en": "1/20",
+        "zh": "1/20"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "6/20",
+        "zh": "6/20"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "×5: 1/4 = 5/20.",
+      "zh": "上下同乘 5：1/4 = 5/20。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 35,
+      "points": 2,
+      "answer_letter": "B",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q36: Write 2/5 with denominator 15",
+      "zh": "分数-等价分数 第36题：把 2/5 写成分母 15"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/5 = ?/15",
+      "zh": "2/5 = ?/15"
+    },
+    "choices": [
+      {
+        "en": "2/15",
+        "zh": "2/15"
+      },
+      {
+        "en": "6/15",
+        "zh": "6/15"
+      },
+      {
+        "en": "7/15",
+        "zh": "7/15"
+      },
+      {
+        "en": "8/15",
+        "zh": "8/15"
+      },
+      {
+        "en": "6/5",
+        "zh": "6/5"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "×3: 2/5 = 6/15.",
+      "zh": "上下同乘 3：2/5 = 6/15。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 36,
+      "points": 2,
+      "answer_letter": "B",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q37: Write 3/5 with denominator 10",
+      "zh": "分数-等价分数 第37题：把 3/5 写成分母 10"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "3/5 = ?/10",
+      "zh": "3/5 = ?/10"
+    },
+    "choices": [
+      {
+        "en": "9/10",
+        "zh": "9/10"
+      },
+      {
+        "en": "3/10",
+        "zh": "3/10"
+      },
+      {
+        "en": "6/5",
+        "zh": "6/5"
+      },
+      {
+        "en": "6/10",
+        "zh": "6/10"
+      },
+      {
+        "en": "7/10",
+        "zh": "7/10"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "×2: 3/5 = 6/10.",
+      "zh": "上下同乘 2：3/5 = 6/10。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 37,
+      "points": 2,
+      "answer_letter": "D",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q38: Write 1/5 with denominator 20",
+      "zh": "分数-等价分数 第38题：把 1/5 写成分母 20"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "1/5 = ?/20",
+      "zh": "1/5 = ?/20"
+    },
+    "choices": [
+      {
+        "en": "1/20",
+        "zh": "1/20"
+      },
+      {
+        "en": "4/5",
+        "zh": "4/5"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "5/20",
+        "zh": "5/20"
+      },
+      {
+        "en": "4/20",
+        "zh": "4/20"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "×4: 1/5 = 4/20.",
+      "zh": "上下同乘 4：1/5 = 4/20。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 38,
+      "points": 2,
+      "answer_letter": "E",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q39: Write 2/3 with denominator 15",
+      "zh": "分数-等价分数 第39题：把 2/3 写成分母 15"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/3 = ?/15",
+      "zh": "2/3 = ?/15"
+    },
+    "choices": [
+      {
+        "en": "10/3",
+        "zh": "10/3"
+      },
+      {
+        "en": "2/15",
+        "zh": "2/15"
+      },
+      {
+        "en": "10/15",
+        "zh": "10/15"
+      },
+      {
+        "en": "11/15",
+        "zh": "11/15"
+      },
+      {
+        "en": "12/15",
+        "zh": "12/15"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "×5: 2/3 = 10/15.",
+      "zh": "上下同乘 5：2/3 = 10/15。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 39,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q40: Write 3/4 with denominator 8",
+      "zh": "分数-等价分数 第40题：把 3/4 写成分母 8"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "3/4 = ?/8",
+      "zh": "3/4 = ?/8"
+    },
+    "choices": [
+      {
+        "en": "9/8",
+        "zh": "9/8"
+      },
+      {
+        "en": "3/8",
+        "zh": "3/8"
+      },
+      {
+        "en": "6/8",
+        "zh": "6/8"
+      },
+      {
+        "en": "7/8",
+        "zh": "7/8"
+      },
+      {
+        "en": "6/4",
+        "zh": "6/4"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "×2: 3/4 = 6/8.",
+      "zh": "上下同乘 2：3/4 = 6/8。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 40,
+      "points": 2,
+      "answer_letter": "C",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "medium"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q41: 1/3 = 3/□",
+      "zh": "分数-等价分数 第41题：1/3 = 3/□"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "1/3 = 3/□. What is □?",
+      "zh": "1/3 = 3/□，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "9",
+        "zh": "9"
+      },
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "3",
+        "zh": "3"
+      },
+      {
+        "en": "10",
+        "zh": "10"
+      }
+    ],
+    "correct_answer": 2,
+    "explanation": {
+      "en": "□ = 9.",
+      "zh": "□ = 9。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 41,
+      "points": 1,
+      "answer_letter": "B",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q42: 2/5 = 8/□",
+      "zh": "分数-等价分数 第42题：2/5 = 8/□"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "2/5 = 8/□. What is □?",
+      "zh": "2/5 = 8/□，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "20",
+        "zh": "20"
+      },
+      {
+        "en": "19",
+        "zh": "19"
+      },
+      {
+        "en": "5",
+        "zh": "5"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      },
+      {
+        "en": "21",
+        "zh": "21"
+      }
+    ],
+    "correct_answer": 1,
+    "explanation": {
+      "en": "□ = 20.",
+      "zh": "□ = 20。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 42,
+      "points": 1,
+      "answer_letter": "A",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q43: 3/4 = 6/□",
+      "zh": "分数-等价分数 第43题：3/4 = 6/□"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "3/4 = 6/□. What is □?",
+      "zh": "3/4 = 6/□，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      },
+      {
+        "en": "9",
+        "zh": "9"
+      },
+      {
+        "en": "7",
+        "zh": "7"
+      },
+      {
+        "en": "8",
+        "zh": "8"
+      }
+    ],
+    "correct_answer": 5,
+    "explanation": {
+      "en": "□ = 8.",
+      "zh": "□ = 8。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 43,
+      "points": 1,
+      "answer_letter": "E",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q44: 4/6 = 12/□",
+      "zh": "分数-等价分数 第44题：4/6 = 12/□"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "4/6 = 12/□. What is □?",
+      "zh": "4/6 = 12/□，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "12",
+        "zh": "12"
+      },
+      {
+        "en": "19",
+        "zh": "19"
+      },
+      {
+        "en": "18",
+        "zh": "18"
+      },
+      {
+        "en": "17",
+        "zh": "17"
+      },
+      {
+        "en": "6",
+        "zh": "6"
+      }
+    ],
+    "correct_answer": 3,
+    "explanation": {
+      "en": "□ = 18.",
+      "zh": "□ = 18。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 44,
+      "points": 1,
+      "answer_letter": "C",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  },
+  {
+    "title": {
+      "en": "分数-等价分数 Q45: 1/4 = 4/□",
+      "zh": "分数-等价分数 第45题：1/4 = 4/□"
+    },
+    "type": "single_choice",
+    "content": {
+      "en": "1/4 = 4/□. What is □?",
+      "zh": "1/4 = 4/□，□ 是多少？"
+    },
+    "choices": [
+      {
+        "en": "1/2",
+        "zh": "1/2"
+      },
+      {
+        "en": "4",
+        "zh": "4"
+      },
+      {
+        "en": "15",
+        "zh": "15"
+      },
+      {
+        "en": "16",
+        "zh": "16"
+      },
+      {
+        "en": "17",
+        "zh": "17"
+      }
+    ],
+    "correct_answer": 4,
+    "explanation": {
+      "en": "□ = 16.",
+      "zh": "□ = 16。"
+    },
+    "meta": {
+      "contest": "袋鼠跃级薄弱加练",
+      "level_en": "Equivalent Fractions",
+      "level_zh": "等价分数",
+      "question_number": 45,
+      "points": 1,
+      "answer_letter": "D",
+      "set_title": "分数-等价分数",
+      "topic": "equivalent",
+      "difficulty": "easy"
+    },
+    "is_published": true
+  }
+]
