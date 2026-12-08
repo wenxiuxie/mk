@@ -381,7 +381,7 @@ function showQ() {
         pad.classList.remove('wrong'); void pad.offsetWidth; pad.classList.add('wrong');
         typed = ''; show(); wrong(); return;
       }
-      else if (typed.length < 4) typed = (typed === '0' ? '' : typed) + k;
+      else if (typed.length < 6) typed = (typed === '0' ? '' : typed) + k;
       tick(); show();
     };
     pad.onclick = e => { const b = e.target.closest('.key'); if (b) press(b.dataset.k); };
