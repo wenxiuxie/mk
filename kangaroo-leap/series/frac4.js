@@ -112,8 +112,8 @@ const Q_FRAC4 = [
   () => {
     const N = pick([16, 24, 32, 40]);
     const first = `${N} ÷ 8`;
-    const choices = shuffle([first, `${N} ÷ 3`, `${N} × 8`, `3 + 8`, `8 ÷ 3`]);
-    return cq({ pts: 4, choices, answer: choices.indexOf(first),
+    const { choices, answer } = strChoices(first, [`${N} ÷ 3`, `${N} × 8`, `3 + 8`, `8 ÷ 3`, `${N} ÷ 4`], 5, i => `${N} ÷ ${8 + i}`);
+    return cq({ pts: 4, choices, answer,
       q: [`To find 3/8 of ${N}, what should you compute first?`, `求 ${N} 的 3/8，应先算哪一步？`],
       hints: [['Divide by the denominator first.', '先除以分母。']],
       explain: [`First ${first} = ${N / 8}, then × 3.`, `先 ${first} = ${N / 8}，再乘 3。`] });

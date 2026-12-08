@@ -66,12 +66,11 @@ const Q_FRAC1 = [
   },
   () => {
     const d = pick([3, 4, 5, 6, 8]), n = ri(1, d - 1);
-    const { choices, answer } = (() => {
-      const good = `${n}/${d}`;
-      const wrong = [`${d}/${n}`, `${n}/${d + 1}`, `${n + 1}/${d}`, `1/${d}`, `${n}/${n}`].filter(x => x !== good);
-      const set = shuffle([good, ...shuffle(wrong).slice(0, 4)]);
-      return { choices: set, answer: set.indexOf(good) };
-    })();
+    const good = `${n}/${d}`;
+    const { choices, answer } = strChoices(good, [
+      `${d}/${n}`, `${n}/${d + 1}`, `${n + 1}/${d}`, `1/${d}`, `${n}/${n}`,
+      `${n}/${d + 2}`, `2/${d}`, `${d + 1}/${n}`
+    ], 5, i => `${n + i}/${d + i}`);
     return cq({ pts: 3, choices, answer,
       q: [`What fraction is shaded?`, `涂色部分是几分之几？`],
       fig: fBar(d, n),
@@ -80,7 +79,9 @@ const Q_FRAC1 = [
   },
   () => {
     const d = pick([3, 4, 5, 6]);
-    return cq({ pts: 3, choices: ['1/2', `1/${d}`, `1/${d + 1}`, `${d}/1`, '1'], answer: 1,
+    const good = `1/${d}`;
+    const { choices, answer } = strChoices(good, ['1/2', `1/${d + 1}`, `${d}/1`, '1', `2/${d}`, `1/${d + 2}`], 5, i => `1/${d + 2 + i}`);
+    return cq({ pts: 3, choices, answer,
       q: [`A pizza is shared equally among ${d} friends. What fraction does each friend get?`, `一个披萨平均分给 ${d} 个朋友。每人得到几分之几？`],
       fig: fPie(d, 1),
       hints: [[`Equal share → unit fraction.`, '平均分 → 单位分数。'], [`Each gets 1/${d}.`, `每人得到 1/${d}。`]],
@@ -89,9 +90,11 @@ const Q_FRAC1 = [
   () => {
     const total = pick([6, 8, 9, 10, 12]), part = pick([1, 2, 3, 4].filter(x => x < total));
     const good = `${part}/${total}`;
-    const wrong = [`${part}/${total - 1}`, `${part + 1}/${total}`, `1/${total}`, `${total}/${part}`, `${part}/${part}`];
-    const choices = shuffle([good, ...shuffle(wrong).slice(0, 4)]);
-    return cq({ pts: 3, choices, answer: choices.indexOf(good),
+    const { choices, answer } = strChoices(good, [
+      `${part}/${total - 1}`, `${part + 1}/${total}`, `1/${total}`, `${total}/${part}`, `${part}/${part}`,
+      `${part}/${total + 1}`, `2/${total}`
+    ], 5, i => `${part + i}/${total + i}`);
+    return cq({ pts: 3, choices, answer,
       q: [`There are ${total} stars; ${part} are gold. What fraction are gold?`, `有 ${total} 颗星，其中 ${part} 颗是金色。金色占几分之几？`],
       fig: fDots(total, part),
       hints: [[`Whole set = ${total}.`, `整体是 ${total}。`], [`Gold = ${part}, so ${part}/${total}.`, `金色 ${part}，所以是 ${part}/${total}。`]],

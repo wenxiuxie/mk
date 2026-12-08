@@ -101,8 +101,10 @@ const Q_MIX4 = [
     let km = ri(2, 9);
     while (km === packs || km === each) km = ri(2, 12);
     const good = `${packs} × ${each}`;
-    const choices = shuffle([good, `${packs} + ${each}`, `${packs} × ${km}`, `${each} + ${km}`, `${packs} + ${each} + ${km}`]);
-    return cq({ pts: 4, choices, answer: choices.indexOf(good),
+    const { choices, answer } = strChoices(good, [
+      `${packs} + ${each}`, `${packs} × ${km}`, `${each} + ${km}`, `${packs} + ${each} + ${km}`, `${packs} − ${each}`
+    ], 5, i => `${packs + i} + ${each}`);
+    return cq({ pts: 4, choices, answer,
       q: [`${packs} bags, ${each} in each, and the shop is ${km} km away. Which calculation finds the number of items?`,
         `${packs} 袋，每袋 ${each} 个，商店在 ${km} 千米外。哪个算式能求出物品个数？`],
       hints: [['Multiply bags by how many are in each bag.', '袋数乘每袋的个数。']],
@@ -218,8 +220,10 @@ const Q_MIX4 = [
     let colors = ri(2, 9);
     while ([q, N, ans, 2, 5].includes(colors)) colors = ri(2, 12);
     const good = `${N} ÷ 5 × 2`;
-    const choices = shuffle([good, `${N} − ${colors}`, `${N} × ${colors}`, `${N} + ${colors}`, `${colors} × 2`]);
-    return cq({ pts: 4, choices, answer: choices.indexOf(good),
+    const { choices, answer } = strChoices(good, [
+      `${N} − ${colors}`, `${N} × ${colors}`, `${N} + ${colors}`, `${colors} × 2`, `${N} ÷ 2 × 5`
+    ], 5, i => `${N} + ${colors + i}`);
+    return cq({ pts: 4, choices, answer,
       q: [`A ${N} cm ribbon. A bow uses 2/5 of it and has ${colors} colors. Which calculation finds the centimeters used?`,
         `丝带 ${N} 厘米，蝴蝶结用掉 2/5，有 ${colors} 种颜色。哪个算式能求出用了多少厘米？`],
       hints: [['Find 2/5 of the length. Ignore the colors.', '求长度的 2/5。颜色不用管。']],

@@ -175,12 +175,10 @@ const Q_FACT1 = [
   () => {
     const a = pick([3, 4, 5]), list = [a, a * 2, a * 3, a * 4];
     const good = String(a * 5);
-    const choices = shuffle([good, String(a * 5 + 1), String(a * 4 + 1), String(a * 6), String(list[3] + a - 1)]);
-    const uniq = [];
-    choices.forEach(v => { if (!uniq.includes(v)) uniq.push(v); });
-    if (!uniq.includes(good)) uniq.unshift(good);
-    const five = uniq.slice(0, 5);
-    return cq({ pts: 4, choices: five, answer: five.indexOf(good),
+    const { choices, answer } = strChoices(good, [
+      String(a * 5 + 1), String(a * 4 + 1), String(a * 6), String(list[3] + a - 1), String(a * 7)
+    ], 5, i => String(a * 5 + 2 + i));
+    return cq({ pts: 4, choices, answer,
       q: [`${list.join(', ')}, … What is the next multiple of ${a}?`, `${list.join('、')}…… ${a} 的下一个倍数是多少？`],
       hints: [[`Add ${a} each time.`, `每次加 ${a}。`]],
       explain: [`${good}.`, `${good}。`] });

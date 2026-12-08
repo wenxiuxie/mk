@@ -554,3 +554,15 @@ function numChoices(ans, wrongs) {
 function digitChoices(ans, wrongs) {
   return numChoices(ans, [...wrongs, ...shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])].filter(d => d >= 0 && d <= 9));
 }
+// five unique string/label choices (e.g. "3 × 4", "2/5"); pads with filler if needed
+function strChoices(correct, wrongs, n = 5, filler) {
+  const set = [String(correct)];
+  [...new Set(wrongs.map(String))].forEach(w => { if (w !== set[0] && set.length < n) set.push(w); });
+  const pad = filler || (i => `?${i}`);
+  for (let i = 1; set.length < n; i++) {
+    const w = String(pad(i));
+    if (!set.includes(w)) set.push(w);
+  }
+  const choices = shuffle(set);
+  return { choices, answer: choices.indexOf(String(correct)) };
+}

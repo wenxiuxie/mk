@@ -55,9 +55,8 @@ const Q_DEC1 = [
   () => {
     const n = ri(1, 9);
     const good = `0.${n}`;
-    const choices = shuffle([good, `0.0${n}`, `${n}.0`, `0.${n}${n}`, `${n}/10`].filter((v, i, a) => a.indexOf(v) === i)).slice(0, 5);
-    const five = choices.includes(good) ? choices : [good, ...choices].slice(0, 5);
-    return cq({ pts: 3, choices: five, answer: five.indexOf(good),
+    const { choices, answer } = strChoices(good, [`0.0${n}`, `${n}.0`, `0.${n}${n}`, `${n}/10`, `1.${n}`], 5, i => `${i}.${n}`);
+    return cq({ pts: 3, choices, answer,
       q: [`Which decimal equals ${n}/10?`, `${n}/10 等于哪个小数？`],
       hints: [[`Put ${n} in the tenths place.`, `把 ${n} 写在十分位。`]],
       explain: [`${good}.`, `${good}。`] });
@@ -131,23 +130,21 @@ const Q_DEC1 = [
   () => {
     const n = ri(1, 9);
     const good = `0.${n}`;
-    const choices = shuffle([good, `${n}`, `0.0${n}`, `${n}.0`, `1.${n}`]);
-    return cq({ pts: 3, choices, answer: choices.indexOf(good),
+    const { choices, answer } = strChoices(good, [`${n}`, `0.0${n}`, `${n}.0`, `1.${n}`, `0.${n}${n}`], 5, i => `${i}.${n}`);
+    return cq({ pts: 3, choices, answer,
       q: [`Which shows ${n} tenths?`, `哪个表示 ${n} 个十分之一？`],
       hints: [[`Write 0.${n}.`, `写成 0.${n}。`]],
       explain: [`${good}.`, `${good}。`] });
   },
   () => {
     const n = ri(11, 99);
-    const good = `0.${n}`;
-    const choices = shuffle([good, `0.0${n % 10}`, `${n / 100}`, `0.${Math.floor(n / 10)}`, `${n}.00`].map(String));
-    const uniq = [];
-    choices.forEach(v => { if (!uniq.includes(v)) uniq.push(v); });
-    if (!uniq.includes(good)) uniq.unshift(good);
-    const five = uniq.slice(0, 5);
-    return cq({ pts: 3, choices: five, answer: five.indexOf(good),
+    const good = `0.${String(n).padStart(2, '0')}`;
+    const { choices, answer } = strChoices(good, [
+      `0.0${n % 10}`, `0.${Math.floor(n / 10)}`, `${n}.00`, `0.${n % 10}${Math.floor(n / 10)}`, `${n}/10`
+    ], 5, i => `0.${String(n + i).padStart(2, '0')}`);
+    return cq({ pts: 3, choices, answer,
       q: [`Which decimal equals ${n}/100?`, `${n}/100 等于哪个小数？`],
-      hints: [[`Two digits after the point: 0.${n}.`, `小数点后写两位：0.${n}。`]],
+      hints: [[`Two digits after the point: ${good}.`, `小数点后写两位：${good}。`]],
       explain: [`${good}.`, `${good}。`] });
   },
   () => {
@@ -190,20 +187,20 @@ const Q_DEC1 = [
   },
   () => {
     const n = ri(1, 9);
-    const good = `0.${n}0`;
-    // ask equal to 0.n - pick which equals 0.n among options that include 0.n0
-    const choices = shuffle([`0.${n}`, good, `0.0${n}`, `${n}.0`, `0.${n}${n}`]);
-    // question: which equals n/10 - prefer 0.n
-    return cq({ pts: 3, choices, answer: choices.indexOf(`0.${n}`),
+    const good = `0.${n}`;
+    const { choices, answer } = strChoices(good, [`0.${n}0`, `0.0${n}`, `${n}.0`, `0.${n}${n}`, `${n}`], 5, i => `1.0${n + i}`);
+    return cq({ pts: 3, choices, answer,
       q: [`Which equals ${n}/10?`, `哪个等于 ${n}/10？`],
-      hints: [[`0.${n} or 0.${n}0.`, `0.${n} 或 0.${n}0 都行；选项里点 0.${n}。`]],
+      hints: [[`Write 0.${n}.`, `写成 0.${n}。`]],
       explain: [`0.${n}.`, `0.${n}。`] });
   },
   () => {
     const whole = ri(2, 6), tenths = ri(1, 9);
     const good = `${whole}.${tenths}`;
-    const choices = shuffle([good, `0.${whole}${tenths}`, `${whole}${tenths}`, `${whole}.0${tenths}`, `0.${tenths}`]);
-    return cq({ pts: 4, choices, answer: choices.indexOf(good),
+    const { choices, answer } = strChoices(good, [
+      `0.${whole}${tenths}`, `${whole}${tenths}`, `${whole}.0${tenths}`, `0.${tenths}`, `${tenths}.${whole}`
+    ], 5, i => `${whole + i}.${tenths}`);
+    return cq({ pts: 4, choices, answer,
       q: [`Which decimal is ${whole} and ${tenths} tenths?`, `哪个小数表示 ${whole} 又 ${tenths} 个十分之一？`],
       hints: [[`Ones place ${whole}, tenths place ${tenths}.`, `个位写 ${whole}，十分位写 ${tenths}。`]],
       explain: [`${good}.`, `${good}。`] });
@@ -232,9 +229,8 @@ const Q_DEC1 = [
   () => {
     const n = ri(1, 9);
     const good = `0.${n}`;
-    const choices = shuffle([good, `${n}/100`, `0.0${n}`, `${n}.10`, `1.${n}`]);
-    // wait - choices mix decimals and fractions as strings OK for display
-    return cq({ pts: 4, choices, answer: choices.indexOf(good),
+    const { choices, answer } = strChoices(good, [`${n}/100`, `0.0${n}`, `${n}.10`, `1.${n}`, `0.${n}${n}`], 5, i => `${n}.${i}`);
+    return cq({ pts: 4, choices, answer,
       q: [`A bar is cut into 10 equal parts; ${n} parts are shaded. Which decimal is shaded?`,
         `一条带子平均分成 10 份，涂色 ${n} 份。涂色部分写成小数是？`],
       fig: typeof fBar === 'function' ? fBar(10, n) : undefined,

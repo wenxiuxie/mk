@@ -71,9 +71,10 @@ const Q_MIX1 = [
   () => {
     const a = ri(2, 8), b = ri(2, 8), c = ri(2, 6);
     const first = `${b} × ${c}`;
-    const wrong = [`${a} + ${b}`, `${a} × ${c}`, `${a} + ${b} × ${c}`, `${a} × ${b}`];
-    const choices = shuffle([first, ...shuffle(wrong).slice(0, 4)]);
-    return cq({ pts: 3, choices, answer: choices.indexOf(first),
+    const { choices, answer } = strChoices(first, [
+      `${a} + ${b}`, `${a} × ${c}`, `${a} + ${b} × ${c}`, `${a} × ${b}`, `${b} + ${c}`, `${a} − ${c}`
+    ], 5, i => `${a + i} + ${b}`);
+    return cq({ pts: 3, choices, answer,
       q: [`In ${a} + ${b} × ${c}, which part should you compute first?`, `${a} + ${b} × ${c} 应先算哪一部分？`],
       hints: [['Multiply before add.', '先乘后加。']],
       explain: [`First ${b} × ${c}.`, `先算 ${b} × ${c}。`] });
@@ -137,14 +138,13 @@ const Q_MIX1 = [
   },
   () => {
     const a = ri(2, 9), b = ri(2, 9), c = ri(2, 9);
-    const wrong = a + b * c;
-    const right = (a + b) * c;
-    return cq({ pts: 3, choices: [String(wrong), String(right), String(a * b * c), String(a + b + c), String(a * b + c)],
-      answer: 0,
-      q: [`A student computed (${a} + ${b}) × ${c} but forgot the parentheses and did left-to-right with × first on a different problem… Wait: What is the CORRECT value of ${a} + ${b} × ${c}?`,
-          `${a} + ${b} × ${c} 的正确得数是？`],
-      hints: [[`No parentheses: multiply first.`, '没括号：先乘。'], [`${a} + ${b * c} = ${wrong}.`, `${a} + ${b * c} = ${wrong}。`]],
-      explain: [`${wrong}.`, `${wrong}。`] });
+    const ans = a + b * c;
+    const parenTrap = (a + b) * c;
+    const { choices, answer } = numChoices(ans, [parenTrap, a * b * c, a + b + c, a * b + c]);
+    return cq({ pts: 3, choices, answer,
+      q: [`What is the CORRECT value of ${a} + ${b} × ${c}?`, `${a} + ${b} × ${c} 的正确得数是？`],
+      hints: [[`No parentheses: multiply first.`, '没括号：先乘。'], [`${a} + ${b * c} = ${ans}.`, `${a} + ${b * c} = ${ans}。`]],
+      explain: [`${ans}.`, `${ans}。`] });
   },
   () => {
     // Fix Q9 - make cleaner
@@ -166,12 +166,12 @@ const Q_MIX1 = [
       explain: [`${ans}.`, `${ans}。`] });
   },
   () => {
-    const a = ri(3, 9), b = ri(2, 8), c = ri(2, 5);
-    const first = `(${a} − ${b})`;
-    // actually expression (a-b)*c — ask first step
+    const b = ri(2, 5), a = b + ri(2, 5), c = ri(2, 5);
     const step = `${a} − ${b}`;
-    const choices = shuffle([step, `${b} × ${c}`, `${a} × ${c}`, `${a} − ${b} × ${c}`, `${a} + ${b}`]);
-    return cq({ pts: 4, choices, answer: choices.indexOf(step),
+    const { choices, answer } = strChoices(step, [
+      `${b} × ${c}`, `${a} × ${c}`, `${a} − ${b} × ${c}`, `${a} + ${b}`, `${a} × ${b}`, `${b} + ${c}`
+    ], 5, i => `${a} + ${b + i}`);
+    return cq({ pts: 4, choices, answer,
       q: [`In (${a} − ${b}) × ${c}, what do you compute first?`, `(${a} − ${b}) × ${c} 应先算什么？`],
       hints: [['Parentheses first.', '先算括号。']],
       explain: [`First ${a} − ${b}.`, `先算 ${a} − ${b}。`] });
@@ -249,8 +249,10 @@ const Q_MIX1 = [
   () => {
     const a = ri(2, 9), b = ri(2, 9), c = ri(2, 9);
     const step = `${b} × ${c}`;
-    const choices = shuffle([step, `${a} + ${b}`, `${a} × ${b}`, `${a} − ${c}`, `${b} + ${c}`]);
-    return cq({ pts: 4, choices, answer: choices.indexOf(step),
+    const { choices, answer } = strChoices(step, [
+      `${a} + ${b}`, `${a} × ${b}`, `${a} − ${c}`, `${b} + ${c}`, `${a} × ${c}`, `${a} + ${b} × ${c}`
+    ], 5, i => `${a + i} − ${c}`);
+    return cq({ pts: 4, choices, answer,
       q: [`To evaluate ${a} + ${b} × ${c}, tap the first product.`, `计算 ${a} + ${b} × ${c} 时，先点出第一步乘法。`],
       hints: [['The product is the × part.', '乘法就是带 × 的那一段。']],
       explain: [`First ${b} × ${c}.`, `先算 ${b} × ${c}。`] });
