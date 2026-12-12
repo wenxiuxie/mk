@@ -73,8 +73,10 @@ body[data-lang="both"] :is(.btn.next,.btn.vid,.go,.key) .zh{color:inherit;opacit
 .island.play .tag{color:var(--gum)}
 .island h3{margin:0;font-family:var(--font-display);font-size:21px;line-height:1.2}
 .meta{font-size:14px;color:var(--muted)}
-.go{align-self:flex-start;margin-top:4px;background:var(--roo);color:#fff;border:0;border-radius:999px;padding:6px 16px;font-family:var(--font-display);font-weight:700;font-size:17px}
+.island-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.go{align-self:flex-start;background:var(--roo);color:#fff;border:0;border-radius:999px;padding:6px 16px;font-family:var(--font-display);font-weight:700;font-size:17px}
 .island.play .go{background:var(--gum)}
+.made{font-size:10px;line-height:1;color:#b7c0c8;font-variant-numeric:tabular-nums;letter-spacing:.02em;user-select:none;white-space:nowrap}
 .note{font-size:13px;color:var(--muted);margin:0}
 .note a{color:var(--roo)}
 

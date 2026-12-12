@@ -155,13 +155,43 @@ const hush = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); 
 const SERIES = [];
 function registerSeries(s) { SERIES.push(s); }
 
+// Quiet “made on” dates for map cards (YYYY-MM-DD). Override per series with s.made.
+const SERIES_MADE = {
+  frac1: '2026-11-15', frac2: '2026-11-15', mix1: '2026-11-15',
+  frac3: '2026-11-19', frac4: '2026-11-19', frac5: '2026-11-19',
+  mix2: '2026-11-19', mix3: '2026-11-19', mix4: '2026-11-19',
+  big1: '2026-11-24', dec1: '2026-11-24', fact1: '2026-11-24',
+  geom1: '2026-11-24', time1: '2026-11-24', think1: '2026-11-24',
+  mix1b: '2026-11-25', mix1c: '2026-11-25', mix2b: '2026-11-25', mix2c: '2026-11-25',
+  frac2b: '2026-11-25', frac2c: '2026-11-25',
+  frac2d: '2026-12-01', fracr1: '2026-12-01', frac5easy: '2026-12-01', frac5b: '2026-12-01',
+  frac2e: '2026-12-12', fracr2: '2026-12-12'
+};
+const GAMES_MADE = {
+  sudoku: '2026-12-12', game2048: '2026-12-12',
+  pizzarush: '2026-11-19', frachop: '2026-11-19', bowlshare: '2026-11-19', opmachine: '2026-11-19',
+  jarwhole: '2026-11-19', twostep: '2026-11-19', blankdial: '2026-11-19',
+  fracchain: '2026-11-19', extraout: '2026-11-19',
+  rounddash: '2026-11-24', tenthmatch: '2026-11-24',
+  factorpop: '2026-11-24', fencefill: '2026-11-24', changechase: '2026-11-24', patternpick: '2026-11-24',
+  fracmatch: '2026-11-15', piepop: '2026-11-15', barshade: '2026-11-15', fracdrop: '2026-11-15',
+  fracraft: '2026-11-15', fracmem: '2026-11-15', orderops: '2026-11-15', opsprint: '2026-11-15',
+  parenfix: '2026-11-15', opcombo: '2026-11-15'
+};
+const madeStamp = d => d
+  ? `<span class="made" title="${TI('Added', '做成日期')} ${d}">${d}</span>`
+  : '';
+
 // ---------- map page ----------
-const islandCard = s => `<a class="island open${s.camp ? ' camp' : ''}" href="series/${s.id}.html">
+const islandCard = s => {
+  const made = s.made || SERIES_MADE[s.id];
+  return `<a class="island open${s.camp ? ' camp' : ''}" href="series/${s.id}.html">
         <span class="tag">${TI(s.tag[0], s.tag[1])}</span>
         <h3>${T(s.name[0], s.name[1])}</h3>
         <span class="meta">${T(s.desc[0], s.desc[1])}</span>
         <span class="meta">${TI(`${s.perRound || s.questions.length} questions`, `${s.perRound || s.questions.length} 道题`)}${s.lesson ? ' · ' + TI('mini-lesson', '趣味小课') : ''}${s.video ? ' · ' + TI('with video', '有视频讲解') : ''}</span>
-        <span class="go">${TI('Start', '开始')} →</span></a>`;
+        <span class="island-foot"><span class="go">${TI('Start', '开始')} →</span>${madeStamp(made)}</span></a>`;
+};
 const lockedCard = (tag, name, desc) => `<div class="island locked"><span class="tag">${TI(...tag)}</span><h3>${T(...name)}</h3><span class="meta">${T(...desc)}</span><span class="meta">${TI('Coming soon', '即将开放')}</span></div>`;
 function renderMap() {
   renderHeader();
@@ -188,7 +218,7 @@ function renderMap() {
           : TI('Mini game · 60 seconds', '小游戏 · 60 秒')}</span>
         <h3>${T(g.title[0], g.title[1])}</h3>
         <span class="meta">${T(g.rule[0], g.rule[1])}</span>
-        <span class="go">${TI('Play', '开始玩')} →</span></a>`).join('')}
+        <span class="island-foot"><span class="go">${TI('Play', '开始玩')} →</span>${madeStamp(g.made || GAMES_MADE[k])}</span></a>`).join('')}
     </div>
     <p class="note">袋鼠跃级（Kangaroo Leap）面向四年级（G4）。本目录引擎与题库独立，不与 kangaroo-hop 共用数据。训练营题目数字可不一样。本网站暂不保存学习记录。</p>`;
 }
