@@ -433,7 +433,13 @@ const GAMES = {
 // opts: { cont: button label after the game, onEnd(), again() optional, skip: false to hide Skip }
 function runGame(el, key, opts) {
   if (stopGame) stopGame();
-  const G = GAMES[key];
+  const G = GAMES[key] || GAMES[Object.keys(GAMES)[0]];
+  if (!G) {
+    el.innerHTML = `<section class="game"><div class="gameover"><p class="big">${TI('Game missing. Skip to continue.', '小游戏加载失败，请跳过继续。')}</p>
+      <div class="row"><button class="btn next" id="gnext">${(opts && opts.cont) || TI('Continue', '继续')} →</button></div></div></section>`;
+    const btn = $('#gnext', el); if (btn) btn.onclick = opts && opts.onEnd;
+    return;
+  }
   el.innerHTML = `<section class="game"><div class="ghead"><h2>${T(G.title[0], G.title[1])}</h2><span class="gscore" id="gs">0</span></div>
     <div class="timer"><i id="gt"></i></div><div id="gbody"></div></section>`;
   const body = $('#gbody', el);

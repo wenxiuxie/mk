@@ -1153,7 +1153,8 @@ const LEAP_GAMES = {
       };
       deal();
     }
-  }
+  },
+
   // Full-board freeplay games (open their own page; also usable as a short 4×4 break).
   sudoku: {
     title: ['Sudoku', '数独'],
