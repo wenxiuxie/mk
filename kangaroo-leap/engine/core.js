@@ -178,9 +178,12 @@ const GAMES_MADE = {
   fracraft: '2026-11-15', fracmem: '2026-11-15', orderops: '2026-11-15', opsprint: '2026-11-15',
   parenfix: '2026-11-15', opcombo: '2026-11-15'
 };
-const madeStamp = d => d
-  ? `<span class="made" title="${TI('Added', '做成日期')} ${d}">${d}</span>`
-  : '';
+const madeStamp = d => {
+  if (!d) return '';
+  const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const short = m ? `${m[2]}${m[3]}` : d; // 2026-11-15 → 1115
+  return `<span class="made">${short}</span>`;
+};
 
 // ---------- map page ----------
 const islandCard = s => {
