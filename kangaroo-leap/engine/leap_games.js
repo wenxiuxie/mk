@@ -1154,6 +1154,81 @@ const LEAP_GAMES = {
       deal();
     }
   }
+  // Full-board freeplay games (open their own page; also usable as a short 4×4 break).
+  sudoku: {
+    title: ['Sudoku', '数独'],
+    rule: ['Fill the grid: no repeats in a row, column, or box. 4×4 / 6×6 / 9×9.',
+      '填满格子：同行、同列、同宫不重复。可选 4×4 / 6×6 / 9×9。'],
+    freeplay: true,
+    setup(g) {
+      // 60-second break mode: pick the correct digit for one empty cell on a tiny 4×4.
+      const size = 4, box = 2;
+      const ok = (grid, r, c, v) => {
+        for (let i = 0; i < size; i++) if (grid[r][i] === v || grid[i][c] === v) return false;
+        const br = Math.floor(r / box) * box, bc = Math.floor(c / box) * box;
+        for (let i = 0; i < box; i++) for (let j = 0; j < box; j++) if (grid[br + i][bc + j] === v) return false;
+        return true;
+      };
+      const shuffle = a => { const x = a.slice(); for (let i = x.length - 1; i > 0; i--) { const j = rnd(i + 1); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+      const fill = grid => {
+        for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {
+          if (grid[r][c]) continue;
+          for (const v of shuffle([1, 2, 3, 4])) {
+            if (!ok(grid, r, c, v)) continue;
+            grid[r][c] = v;
+            if (fill(grid)) return true;
+            grid[r][c] = 0;
+          }
+          return false;
+        }
+        return true;
+      };
+      const cols = ['#3a76b8', '#2f8f6b', '#c8742c', '#c8435a'];
+      g.body.innerHTML = `<div class="prompt" id="sdq"></div>
+        <div id="sdgrid" style="display:grid;grid-template-columns:repeat(4,44px);gap:4px;justify-content:center;margin:8px auto"></div>
+        <div class="bubbles opts" id="sdop"></div>
+        <p class="note" style="text-align:center;margin-top:8px"><a href="${ROOT}games/sudoku.html">${TI('Open full Sudoku', '打开完整数独')}</a></p>`;
+      let ans = 0;
+      const deal = () => {
+        const sol = Array.from({ length: size }, () => Array(size).fill(0));
+        fill(sol);
+        const holes = shuffle([...Array(16)].map((_, i) => i)).slice(0, 5);
+        const show = sol.map(row => row.slice());
+        holes.forEach(i => { show[Math.floor(i / 4)][i % 4] = 0; });
+        const hi = holes[0], hr = Math.floor(hi / 4), hc = hi % 4;
+        ans = sol[hr][hc];
+        $('#sdq', g.body).innerHTML = TI(`What goes in the highlighted cell?`, `高亮格子里该填几？`);
+        $('#sdgrid', g.body).innerHTML = show.map((row, r) => row.map((v, c) => {
+          const on = r === hr && c === hc;
+          return `<div style="width:44px;height:44px;border-radius:8px;display:grid;place-items:center;font-weight:800;background:${on ? '#d7ebe4' : '#fff8e8'};border:2px solid ${on ? '#2f6f5e' : '#1f2b3a'}">${v || ''}</div>`;
+        }).join('')).join('');
+        const opts = new Set([ans]);
+        while (opts.size < 3) opts.add(ri(1, 4));
+        $('#sdop', g.body).innerHTML = shuffle([...opts]).map(v =>
+          `<button class="bub" data-n="${v}" style="--bc:${pick(cols)}">${v}</button>`).join('');
+      };
+      g.body.onclick = e => {
+        const b = e.target.closest('#sdop .bub'); if (!b || g.over) return;
+        if (+b.dataset.n === ans) { g.add(); pop(); gBurst(b); deal(); }
+        else gBad(b);
+      };
+      deal();
+    }
+  },
+
+  game2048: {
+    title: ['2048', '2048'],
+    rule: ['Slide tiles to merge equal numbers until you reach 2048.',
+      '滑动合并相同数字，凑出 2048。'],
+    freeplay: true,
+    setup(g) {
+      g.body.innerHTML = `<div class="prompt">${TI('Open the full 2048 board', '打开完整 2048 棋盘')}</div>
+        <div class="row" style="justify-content:center;margin-top:16px">
+          <a class="btn next" href="${ROOT}games/game2048.html">${TI('Play 2048', '去玩 2048')}</a>
+        </div>
+        <p class="note" style="text-align:center;margin-top:12px">${TI('This is a longer puzzle game (not a 60-second sprint).', '这是较长的趣味局，不是 60 秒冲刺。')}</p>`;
+    }
+  }
 };
 
 // Replace Hop game catalog with Leap games only (this folder stays independent).

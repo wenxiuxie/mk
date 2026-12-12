@@ -183,7 +183,9 @@ function renderMap() {
     <h2 class="sect">${TI('Game corner', '小游戏乐园')}</h2>
     <div class="islands">
       ${Object.entries(GAMES).map(([k, g]) => `<a class="island play" href="games/${k}.html">
-        <span class="tag">${TI('Mini game · 60 seconds', '小游戏 · 60 秒')}</span>
+        <span class="tag">${g.freeplay
+          ? TI('Puzzle game', '趣味长局')
+          : TI('Mini game · 60 seconds', '小游戏 · 60 秒')}</span>
         <h3>${T(g.title[0], g.title[1])}</h3>
         <span class="meta">${T(g.rule[0], g.rule[1])}</span>
         <span class="go">${TI('Play', '开始玩')} →</span></a>`).join('')}

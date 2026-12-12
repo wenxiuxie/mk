@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>数独 · 袋鼠跃级</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f2ebe0;
+    --bg2: #e7ddd0;
+    --ink: #1f1a14;
+    --muted: #6e6458;
+    --paper: #fffaf2;
+    --line: #c9bba8;
+    --line-strong: #1f1a14;
+    --box: #8b5e3c;
+    --pick: #2f6f5e;
+    --pick-soft: #d7ebe4;
+    --warn: #b44a3a;
+    --ok: #2f6f5e;
+    --shadow: 0 16px 40px rgba(31, 26, 20, 0.12);
+    --cell: min(9.2vw, 48px);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    background:
+      radial-gradient(900px 500px at 0% 0%, #fff8ee, transparent 55%),
+      linear-gradient(160deg, var(--bg), var(--bg2));
+    display: grid;
+    place-items: center;
+    padding: 20px 14px 36px;
+  }
+
+  .app {
+    width: min(100%, 480px);
+    display: grid;
+    gap: 14px;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: end;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: Literata, Georgia, serif;
+    font-size: clamp(2rem, 7vw, 2.6rem);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .sub {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .meta {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meta strong {
+    display: block;
+    font-size: 1.35rem;
+  }
+
+  .meta span {
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+
+  .toolbar, .modes, .diffs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  button, .chip {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 9px 14px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .12s ease, background .12s ease, border-color .12s ease;
+  }
+
+  button:hover, .chip:hover { transform: translateY(-1px); }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+  button.primary {
+    background: var(--ink);
+    color: #fffaf2;
+    border-color: var(--ink);
+  }
+  button:focus-visible, .chip:focus-visible, .cell:focus-visible, .num:focus-visible {
+    outline: 3px solid var(--pick);
+    outline-offset: 2px;
+  }
+
+  .chip.active {
+    background: var(--pick-soft);
+    border-color: var(--pick);
+    color: var(--pick);
+  }
+
+  .board-wrap {
+    background: var(--paper);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+  }
+
+  .board {
+    display: grid;
+    gap: 0;
+    width: max-content;
+    margin: 0 auto;
+    border: 2px solid var(--line-strong);
+    background: var(--line-strong);
+  }
+
+  .cell {
+    width: var(--cell);
+    height: var(--cell);
+    border: 1px solid var(--line);
+    background: #fffaf2;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: clamp(1rem, 4.4vw, 1.35rem);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+
+  .cell.given {
+    background: #f3ebe0;
+    color: #1f1a14;
+    cursor: default;
+  }
+
+  .cell.selected { background: var(--pick-soft); }
+  .cell.peer { background: #f7f1e8; }
+  .cell.same { color: var(--pick); }
+  .cell.error { color: var(--warn); background: #f8e6e2; }
+  .cell.ok-flash { animation: okFlash .35s ease; }
+
+  @keyframes okFlash {
+    0% { background: #dff0ea; }
+    100% { background: #fffaf2; }
+  }
+
+  .pad {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+    gap: 8px;
+  }
+
+  .num {
+    height: 48px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font: inherit;
+    font-weight: 700;
+    font-size: 1.15rem;
+    cursor: pointer;
+  }
+
+  .num:hover { border-color: var(--pick); }
+  .num.done { opacity: .35; }
+
+  .status {
+    min-height: 1.4em;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .status.win { color: var(--ok); font-weight: 700; }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(31, 26, 20, 0.45);
+    display: none;
+    place-items: center;
+    padding: 20px;
+    z-index: 20;
+  }
+  .overlay.show { display: grid; }
+  .card {
+    width: min(100%, 340px);
+    background: var(--paper);
+    border-radius: 18px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 8px;
+    font-family: Literata, Georgia, serif;
+  }
+  .card p { margin: 0 0 16px; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cell.ok-flash, button, .chip { animation: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <p style="margin:0"><a href="../index.html" style="color:var(--pick);font-weight:600;text-decoration:none">← 回到 Leap 地图</a></p>
+    <header>
+      <div>
+        <h1>数独</h1>
+        <p class="sub">同行、同列、同宫不重复 · 袋鼠跃级小游戏</p>
+      </div>
+      <div class="meta">
+        <strong id="timer">00:00</strong>
+        <span>用时</span>
+      </div>
+    </header>
+
+    <div class="modes" id="modes" aria-label="棋盘大小"></div>
+    <div class="diffs" id="diffs" aria-label="难度"></div>
+
+    <div class="toolbar">
+      <button type="button" class="primary" id="newGame">新题</button>
+      <button type="button" id="undo" disabled>撤销</button>
+      <button type="button" id="erase">擦除</button>
+      <button type="button" id="hint">提示</button>
+      <button type="button" id="check">检查</button>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board" id="board" role="grid" aria-label="数独棋盘"></div>
+    </div>
+
+    <div class="pad" id="pad" aria-label="数字键盘"></div>
+    <p class="status" id="status">点格子，再选数字；也可直接按键盘 1–9</p>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="card">
+      <h2>完成了！</h2>
+      <p id="winText">这道数独解完了。</p>
+      <button type="button" class="primary" id="again">再来一题</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const MODES = [
+    { id: '4', label: '4×4 入门', size: 4, boxR: 2, boxC: 2 },
+    { id: '6', label: '6×6 进阶', size: 6, boxR: 2, boxC: 3 },
+    { id: '9', label: '9×9 经典', size: 9, boxR: 3, boxC: 3 }
+  ];
+  const DIFFS = [
+    { id: 'easy', label: '简单', keep: { 4: 10, 6: 22, 9: 40 } },
+    { id: 'mid', label: '中等', keep: { 4: 8, 6: 18, 9: 32 } },
+    { id: 'hard', label: '挑战', keep: { 4: 6, 6: 14, 9: 26 } }
+  ];
+
+  const boardEl = document.getElementById('board');
+  const padEl = document.getElementById('pad');
+  const modesEl = document.getElementById('modes');
+  const diffsEl = document.getElementById('diffs');
+  const statusEl = document.getElementById('status');
+  const timerEl = document.getElementById('timer');
+  const undoBtn = document.getElementById('undo');
+  const overlay = document.getElementById('overlay');
+  const winText = document.getElementById('winText');
+
+  let mode = MODES[0];
+  let diff = DIFFS[0];
+  let solution = [];
+  let puzzle = [];
+  let given = [];
+  let selected = null;
+  let history = [];
+  let startedAt = 0;
+  let timerId = null;
+  let finished = false;
+  let cellEls = [];
+
+  function shuffle(a) {
+    const x = a.slice();
+    for (let i = x.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [x[i], x[j]] = [x[j], x[i]];
+    }
+    return x;
+  }
+
+  function empty(n) {
+    return Array.from({ length: n }, () => Array(n).fill(0));
+  }
+
+  function clone(g) {
+    return g.map(r => r.slice());
+  }
+
+  function boxOf(r, c, m = mode) {
+    return [Math.floor(r / m.boxR), Math.floor(c / m.boxC)];
+  }
+
+  function ok(grid, r, c, v, m = mode) {
+    const n = m.size;
+    for (let i = 0; i < n; i++) {
+      if (grid[r][i] === v || grid[i][c] === v) return false;
+    }
+    const br = Math.floor(r / m.boxR) * m.boxR;
+    const bc = Math.floor(c / m.boxC) * m.boxC;
+    for (let i = 0; i < m.boxR; i++) {
+      for (let j = 0; j < m.boxC; j++) {
+        if (grid[br + i][bc + j] === v) return false;
+      }
+    }
+    return true;
+  }
+
+  function fill(grid, m = mode) {
+    const n = m.size;
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (grid[r][c]) continue;
+        for (const v of shuffle([...Array(n)].map((_, i) => i + 1))) {
+          if (!ok(grid, r, c, v, m)) continue;
+          grid[r][c] = v;
+          if (fill(grid, m)) return true;
+          grid[r][c] = 0;
+        }
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function countSolutions(grid, m = mode, limit = 2) {
+    const n = m.size;
+    let count = 0;
+    function dfs() {
+      if (count >= limit) return;
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (grid[r][c]) continue;
+          for (let v = 1; v <= n; v++) {
+            if (!ok(grid, r, c, v, m)) continue;
+            grid[r][c] = v;
+            dfs();
+            grid[r][c] = 0;
+            if (count >= limit) return;
+          }
+          return;
+        }
+      }
+      count++;
+    }
+    dfs();
+    return count;
+  }
+
+  function dig(full, keepCount, m = mode, unique = true) {
+    const n = m.size;
+    const g = clone(full);
+    const cells = shuffle([...Array(n * n)].map((_, i) => [Math.floor(i / n), i % n]));
+    let filled = n * n;
+    for (const [r, c] of cells) {
+      if (filled <= keepCount) break;
+      const bak = g[r][c];
+      g[r][c] = 0;
+      if (unique) {
+        const trial = clone(g);
+        if (countSolutions(trial, m, 2) !== 1) {
+          g[r][c] = bak;
+          continue;
+        }
+      }
+      filled--;
+    }
+    return g;
+  }
+
+  function makePuzzle() {
+    const m = mode;
+    const full = empty(m.size);
+    fill(full, m);
+    const keep = diff.keep[m.size];
+    // 4×4 / 6×6: enforce unique solution. 9×9: skip uniqueness dig (keeps UI snappy for kids).
+    const puz = dig(full, keep, m, m.size < 9);
+    return { solution: full, puzzle: puz };
+  }
+
+  function formatTime(ms) {
+    const s = Math.floor(ms / 1000);
+    const mm = String(Math.floor(s / 60)).padStart(2, '0');
+    const ss = String(s % 60).padStart(2, '0');
+    return `${mm}:${ss}`;
+  }
+
+  function startTimer() {
+    clearInterval(timerId);
+    startedAt = Date.now();
+    timerEl.textContent = '00:00';
+    timerId = setInterval(() => {
+      timerEl.textContent = formatTime(Date.now() - startedAt);
+    }, 250);
+  }
+
+  function stopTimer() {
+    clearInterval(timerId);
+  }
+
+  function thickBorders(el, r, c) {
+    const m = mode;
+    if (c % m.boxC === 0) el.style.borderLeft = '2px solid var(--line-strong)';
+    if (r % m.boxR === 0) el.style.borderTop = '2px solid var(--line-strong)';
+    if (c === m.size - 1) el.style.borderRight = '2px solid var(--line-strong)';
+    if (r === m.size - 1) el.style.borderBottom = '2px solid var(--line-strong)';
+  }
+
+  function buildPad() {
+    padEl.innerHTML = '';
+    for (let v = 1; v <= mode.size; v++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'num';
+      b.textContent = String(v);
+      b.dataset.v = String(v);
+      b.addEventListener('click', () => place(v));
+      padEl.appendChild(b);
+    }
+  }
+
+  function buildBoard() {
+    const n = mode.size;
+    boardEl.innerHTML = '';
+    boardEl.style.gridTemplateColumns = `repeat(${n}, var(--cell))`;
+    document.documentElement.style.setProperty('--cell', n === 4 ? 'min(18vw, 72px)' : n === 6 ? 'min(12vw, 56px)' : 'min(9.2vw, 48px)');
+    cellEls = empty(n);
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'cell';
+        el.setAttribute('role', 'gridcell');
+        thickBorders(el, r, c);
+        el.addEventListener('click', () => select(r, c));
+        boardEl.appendChild(el);
+        cellEls[r][c] = el;
+      }
+    }
+  }
+
+  function conflicts(g) {
+    const n = mode.size;
+    const bad = new Set();
+    const mark = (r, c) => bad.add(r + ',' + c);
+    for (let r = 0; r < n; r++) {
+      const map = new Map();
+      for (let c = 0; c < n; c++) {
+        const v = g[r][c];
+        if (!v) continue;
+        if (!map.has(v)) map.set(v, []);
+        map.get(v).push([r, c]);
+      }
+      for (const list of map.values()) if (list.length > 1) list.forEach(([rr, cc]) => mark(rr, cc));
+    }
+    for (let c = 0; c < n; c++) {
+      const map = new Map();
+      for (let r = 0; r < n; r++) {
+        const v = g[r][c];
+        if (!v) continue;
+        if (!map.has(v)) map.set(v, []);
+        map.get(v).push([r, c]);
+      }
+      for (const list of map.values()) if (list.length > 1) list.forEach(([rr, cc]) => mark(rr, cc));
+    }
+    for (let br = 0; br < n; br += mode.boxR) {
+      for (let bc = 0; bc < n; bc += mode.boxC) {
+        const map = new Map();
+        for (let i = 0; i < mode.boxR; i++) {
+          for (let j = 0; j < mode.boxC; j++) {
+            const r = br + i, c = bc + j, v = g[r][c];
+            if (!v) continue;
+            if (!map.has(v)) map.set(v, []);
+            map.get(v).push([r, c]);
+          }
+        }
+        for (const list of map.values()) if (list.length > 1) list.forEach(([rr, cc]) => mark(rr, cc));
+      }
+    }
+    return bad;
+  }
+
+  function render() {
+    const n = mode.size;
+    const bad = conflicts(puzzle);
+    const counts = Array(n + 1).fill(0);
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const v = puzzle[r][c];
+        const el = cellEls[r][c];
+        el.textContent = v ? String(v) : '';
+        el.className = 'cell';
+        thickBorders(el, r, c);
+        if (given[r][c]) el.classList.add('given');
+        if (selected && selected[0] === r && selected[1] === c) el.classList.add('selected');
+        else if (selected) {
+          const [sr, sc] = selected;
+          const [b1r, b1c] = boxOf(sr, sc);
+          const [b2r, b2c] = boxOf(r, c);
+          if (sr === r || sc === c || (b1r === b2r && b1c === b2c)) el.classList.add('peer');
+          if (v && v === puzzle[sr][sc]) el.classList.add('same');
+        }
+        if (bad.has(r + ',' + c)) el.classList.add('error');
+        if (v) counts[v]++;
+      }
+    }
+    [...padEl.children].forEach(btn => {
+      const v = +btn.dataset.v;
+      btn.classList.toggle('done', counts[v] >= n);
+    });
+    undoBtn.disabled = !history.length || finished;
+  }
+
+  function select(r, c) {
+    if (finished) return;
+    selected = [r, c];
+    render();
+  }
+
+  function place(v) {
+    if (finished || !selected) return;
+    const [r, c] = selected;
+    if (given[r][c]) {
+      statusEl.textContent = '这格是题目自带的，不能改';
+      statusEl.className = 'status';
+      return;
+    }
+    history.push({ r, c, prev: puzzle[r][c] });
+    puzzle[r][c] = v;
+    statusEl.textContent = '';
+    statusEl.className = 'status';
+    render();
+    if (isComplete()) win();
+  }
+
+  function erase() {
+    place(0);
+  }
+
+  function undo() {
+    if (!history.length || finished) return;
+    const last = history.pop();
+    puzzle[last.r][last.c] = last.prev;
+    selected = [last.r, last.c];
+    statusEl.textContent = '';
+    statusEl.className = 'status';
+    render();
+  }
+
+  function isComplete() {
+    const n = mode.size;
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (puzzle[r][c] !== solution[r][c]) return false;
+      }
+    }
+    return true;
+  }
+
+  function check() {
+    if (finished) return;
+    let wrong = 0, empty = 0;
+    const n = mode.size;
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (!puzzle[r][c]) empty++;
+        else if (puzzle[r][c] !== solution[r][c]) wrong++;
+      }
+    }
+    if (!wrong && !empty) {
+      win();
+      return;
+    }
+    statusEl.className = 'status';
+    statusEl.textContent = wrong
+      ? `有 ${wrong} 格填错了，空着 ${empty} 格`
+      : `目前没有发现错误，还空着 ${empty} 格`;
+    render();
+  }
+
+  function hint() {
+    if (finished) return;
+    const holes = [];
+    const n = mode.size;
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (!given[r][c] && puzzle[r][c] !== solution[r][c]) holes.push([r, c]);
+      }
+    }
+    if (!holes.length) {
+      statusEl.textContent = '没有需要提示的格子了';
+      return;
+    }
+    const [r, c] = holes[Math.floor(Math.random() * holes.length)];
+    history.push({ r, c, prev: puzzle[r][c] });
+    puzzle[r][c] = solution[r][c];
+    selected = [r, c];
+    statusEl.textContent = `提示：第 ${r + 1} 行第 ${c + 1} 列是 ${solution[r][c]}`;
+    statusEl.className = 'status';
+    render();
+    cellEls[r][c].classList.add('ok-flash');
+    if (isComplete()) win();
+  }
+
+  function win() {
+    finished = true;
+    stopTimer();
+    const t = timerEl.textContent;
+    winText.textContent = `${mode.label} · ${diff.label}，用时 ${t}`;
+    overlay.classList.add('show');
+    statusEl.textContent = '全部填对了！';
+    statusEl.className = 'status win';
+    undoBtn.disabled = true;
+  }
+
+  function newGame() {
+    overlay.classList.remove('show');
+    finished = false;
+    history = [];
+    selected = null;
+    statusEl.textContent = '生成题目中…';
+    statusEl.className = 'status';
+    // Yield so UI can paint before heavier generate
+    setTimeout(() => {
+      const { solution: sol, puzzle: puz } = makePuzzle();
+      solution = sol;
+      puzzle = clone(puz);
+      given = puz.map(row => row.map(v => v !== 0));
+      buildBoard();
+      buildPad();
+      startTimer();
+      statusEl.textContent = '点格子，再选数字；也可直接按键盘';
+      render();
+      // auto-select first empty
+      outer: for (let r = 0; r < mode.size; r++) {
+        for (let c = 0; c < mode.size; c++) {
+          if (!given[r][c]) { selected = [r, c]; break outer; }
+        }
+      }
+      render();
+    }, 20);
+  }
+
+  function paintChips() {
+    modesEl.innerHTML = '';
+    MODES.forEach(m => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (m.id === mode.id ? ' active' : '');
+      b.textContent = m.label;
+      b.addEventListener('click', () => {
+        mode = m;
+        paintChips();
+        newGame();
+      });
+      modesEl.appendChild(b);
+    });
+    diffsEl.innerHTML = '';
+    DIFFS.forEach(d => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (d.id === diff.id ? ' active' : '');
+      b.textContent = d.label;
+      b.addEventListener('click', () => {
+        diff = d;
+        paintChips();
+        newGame();
+      });
+      diffsEl.appendChild(b);
+    });
+  }
+
+  document.getElementById('newGame').addEventListener('click', newGame);
+  document.getElementById('undo').addEventListener('click', undo);
+  document.getElementById('erase').addEventListener('click', erase);
+  document.getElementById('hint').addEventListener('click', hint);
+  document.getElementById('check').addEventListener('click', check);
+  document.getElementById('again').addEventListener('click', newGame);
+
+  window.addEventListener('keydown', (e) => {
+    if (finished) return;
+    if (e.key >= '1' && e.key <= String(mode.size)) {
+      place(+e.key);
+      e.preventDefault();
+      return;
+    }
+    if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') {
+      erase();
+      e.preventDefault();
+      return;
+    }
+    if (!selected) return;
+    let [r, c] = selected;
+    if (e.key === 'ArrowUp') r = Math.max(0, r - 1);
+    else if (e.key === 'ArrowDown') r = Math.min(mode.size - 1, r + 1);
+    else if (e.key === 'ArrowLeft') c = Math.max(0, c - 1);
+    else if (e.key === 'ArrowRight') c = Math.min(mode.size - 1, c + 1);
+    else return;
+    selected = [r, c];
+    render();
+    e.preventDefault();
+  });
+
+  paintChips();
+  newGame();
+})();
+</script>
+</body>
+</html>
