@@ -132,5 +132,5 @@ registerSeries({
   tag: ['Reduce & Tongfen · G4', '约分通分 · 四年级'],
   name: ['Simplify & Common Denominator', '约分与通分'],
   desc: ['Reduce fractions; rewrite with LCD', '约分；通分找公分母'],
-  lesson: LESSON_FRACR1, questions: Q_FRACR1, next: 'frac3'
+  lesson: LESSON_FRACR1, questions: Q_FRACR1, next: 'fracr2'
 });

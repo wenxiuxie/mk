@@ -131,5 +131,5 @@ registerSeries({
   tag: ['Fraction Camp B4 · G4', '分数营 B4 · 四年级'],
   name: ['Equivalent · Extra 3', '等价分数 · 加练 3'],
   desc: ['More 1/2=3/6 style drills', '继续专练等价分数'],
-  lesson: LESSON_FRAC2D, questions: Q_FRAC2D, next: 'fracr1'
+  lesson: LESSON_FRAC2D, questions: Q_FRAC2D, next: 'frac2e'
 });
