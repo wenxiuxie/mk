@@ -39,6 +39,9 @@ Higher-grade track for **四年级 / Grade 4**. Companion to `kangaroo-hop` (G3)
 - `series/geom1.html` 周长面积：长方形与正方形
 - `series/time1.html` 时间钱币：经过时间与找零
 - `series/think1.html` 竞赛思维：规律与逻辑
+- `series/div1.html` 除法营 1：平均分与表内除法
+- `series/div1b.html` 除法营 2：有余数的除法
+- `series/div1c.html` 除法营 3：两位数除以一位数
 
 在线：https://wenxiuxie.github.io/mk/kangaroo-leap/
 
@@ -47,6 +50,7 @@ Leap 专属小游戏（`engine/leap_games.js`）：
 - 混合运算：先算谁 · 运算冲刺 · 括号修理工 · 运算三连击 · 算式机器 · 缺数转盘 · 多余的数
 - 大数：四舍五入冲刺
 - 因数 / 几何 / 时间 / 思维：因数泡泡 · 篱笆与地板 · 找零追击 · 找规律
+- 除法：除法冲刺
 
 ## 独立原则（请保持）
 

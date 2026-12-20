@@ -198,5 +198,5 @@ registerSeries({
   desc: ['Sequences and odd-one-out (Leap-only)', '找规律、找异类（Leap 独立题）'],
   lesson: LESSON_THINK1,
   questions: Q_THINK1,
-  next: null
+  next: 'div1'
 });

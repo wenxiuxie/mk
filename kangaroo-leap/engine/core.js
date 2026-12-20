@@ -165,7 +165,8 @@ const SERIES_MADE = {
   mix1b: '2026-11-25', mix1c: '2026-11-25', mix2b: '2026-11-25', mix2c: '2026-11-25',
   frac2b: '2026-11-25', frac2c: '2026-11-25',
   frac2d: '2026-12-01', fracr1: '2026-12-01', frac5easy: '2026-12-01', frac5b: '2026-12-01',
-  frac2e: '2026-12-12', fracr2: '2026-12-12'
+  frac2e: '2026-12-12', fracr2: '2026-12-12',
+  div1: '2026-12-20', div1b: '2026-12-20', div1c: '2026-12-20'
 };
 const GAMES_MADE = {
   sudoku: '2026-12-12', game2048: '2026-12-12',
@@ -176,7 +177,8 @@ const GAMES_MADE = {
   factorpop: '2026-11-24', fencefill: '2026-11-24', changechase: '2026-11-24', patternpick: '2026-11-24',
   fracmatch: '2026-11-15', piepop: '2026-11-15', barshade: '2026-11-15', fracdrop: '2026-11-15',
   fracraft: '2026-11-15', fracmem: '2026-11-15', orderops: '2026-11-15', opsprint: '2026-11-15',
-  parenfix: '2026-11-15', opcombo: '2026-11-15'
+  parenfix: '2026-11-15', opcombo: '2026-11-15',
+  divsprint: '2026-12-20'
 };
 const madeStamp = d => {
   if (!d) return '';

@@ -1155,6 +1155,32 @@ const LEAP_GAMES = {
     }
   },
 
+  divsprint: {
+    title: ['Division Sprint', '除法冲刺'],
+    rule: ['A division fact appears. Tap the correct quotient!',
+      '出现一道除法。点出正确的商！'],
+    setup(g) {
+      const cols = ['#3a76b8', '#2f8f6b', '#c8742c', '#c8435a', '#8a5cc2'];
+      g.body.innerHTML = `<div class="prompt eqbig" id="dvq"></div><div class="bubbles opts" id="dvop"></div>`;
+      let ans = 0;
+      const deal = () => {
+        const d = pick([2, 3, 4, 5, 6, 7, 8, 9]), q = ri(2, 12), n = d * q;
+        ans = q;
+        const opts = new Set([ans]);
+        while (opts.size < 3) opts.add(Math.max(1, ans + pick([-3, -2, -1, 1, 2, 3])));
+        $('#dvq', g.body).textContent = `${n} ÷ ${d} = ?`;
+        $('#dvop', g.body).innerHTML = shuffle([...opts]).map(v =>
+          `<button class="bub" data-n="${v}" style="--bc:${pick(cols)}">${v}</button>`).join('');
+      };
+      $('#dvop', g.body).onclick = e => {
+        const b = e.target.closest('.bub'); if (!b || g.over) return;
+        if (+b.dataset.n === ans) { g.add(); pop(); gBurst(b); deal(); }
+        else gBad(b);
+      };
+      deal();
+    }
+  },
+
   // Full-board freeplay games (open their own page; also usable as a short 4×4 break).
   sudoku: {
     title: ['Sudoku', '数独'],
