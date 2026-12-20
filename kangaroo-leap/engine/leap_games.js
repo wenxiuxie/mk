@@ -1164,7 +1164,9 @@ const LEAP_GAMES = {
       g.body.innerHTML = `<div class="prompt eqbig" id="dvq"></div><div class="bubbles opts" id="dvop"></div>`;
       let ans = 0;
       const deal = () => {
-        const d = pick([2, 3, 4, 5, 6, 7, 8, 9]), q = ri(2, 12), n = d * q;
+        const hard = rnd(2) === 0;
+        const d = pick(hard ? [3, 4, 5, 6, 7, 8, 9, 12, 15, 20] : [2, 3, 4, 5, 6, 7, 8, 9]);
+        const q = hard ? ri(8, 24) : ri(2, 12), n = d * q;
         ans = q;
         const opts = new Set([ans]);
         while (opts.size < 3) opts.add(Math.max(1, ans + pick([-3, -2, -1, 1, 2, 3])));

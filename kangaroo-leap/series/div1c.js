@@ -185,5 +185,5 @@ registerSeries({
   tag: ['Division Camp 3 · G4', '除法营 3 · 四年级'],
   name: ['2-digit ÷ 1-digit', '两位数除以一位数'],
   desc: ['Divide tens then ones; stories and missing numbers', '先分十再分一；应用与缺数'],
-  lesson: LESSON_DIV1C, questions: Q_DIV1C, next: null
+  lesson: LESSON_DIV1C, questions: Q_DIV1C, next: 'div2'
 });

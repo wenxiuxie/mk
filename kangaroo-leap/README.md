@@ -42,6 +42,9 @@ Higher-grade track for **四年级 / Grade 4**. Companion to `kangaroo-hop` (G3)
 - `series/div1.html` 除法营 1：平均分与表内除法
 - `series/div1b.html` 除法营 2：有余数的除法
 - `series/div1c.html` 除法营 3：两位数除以一位数
+- `series/div2.html` 除法营 4：三位数除以一位数
+- `series/div2b.html` 除法营 5：更难余数与两步
+- `series/div2c.html` 除法营 6：除以整十与两位数
 
 在线：https://wenxiuxie.github.io/mk/kangaroo-leap/
 
