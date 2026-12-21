@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>笔算乘法讲解：乘以两位数 · 袋鼠跃级</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="engine/style.css">
+<style>
+  .lead { margin: 0; color: var(--muted); max-width: 56ch; }
+  .tools-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px;
+    align-items: end;
+  }
+  @media (max-width: 560px) { .tools-row { grid-template-columns: 1fr 1fr; } }
+  .tools-row label, .voicebar label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .tools-row input {
+    font: inherit; font-size: 22px; font-family: var(--font-display); font-weight: 700;
+    padding: 8px 10px; border: 2px solid var(--line); border-radius: 12px; width: 100%; background: #fff;
+  }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; }
+  .examples button {
+    border: 2px solid var(--line); background: #fff; border-radius: 999px;
+    padding: 6px 12px; font-family: var(--font-display); font-weight: 700;
+  }
+  .examples button[aria-pressed="true"], .examples button:hover { border-color: var(--roo); background: var(--roo-soft); }
+
+  .voicebar {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: end;
+    background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 12px 14px;
+  }
+  .voicebar select {
+    font: inherit; padding: 7px 10px; border: 2px solid var(--line); border-radius: 12px;
+    background: #fff; max-width: 260px;
+  }
+  .voicebar .hint { font-size: 13px; color: var(--muted); align-self: center; }
+  .voicebar .sound-toggle {
+    display: flex; flex-direction: row; align-items: center; gap: 6px;
+    align-self: center; color: var(--ink); font-size: 15px; white-space: nowrap;
+  }
+  .voicebar .sound-toggle input { width: 18px; height: 18px; }
+
+  .lesson-screen {
+    background: var(--sky);
+    border: 2px solid var(--line);
+    border-radius: 22px;
+    padding: 14px 14px 12px;
+  }
+  .screen-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: #fff; border-radius: 16px; padding: 8px 14px; margin-bottom: 12px;
+    border: 2px solid var(--line);
+  }
+  .screen-head strong { font-family: var(--font-display); color: var(--roo); font-size: 22px; }
+  .screen-head span { font-family: var(--font-display); font-weight: 700; color: var(--muted); }
+
+  .screen-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(180px, .85fr);
+    gap: 12px;
+  }
+  @media (max-width: 680px) { .screen-body { grid-template-columns: 1fr; } }
+
+  .lesson-board, .side {
+    background:
+      repeating-linear-gradient(#fffef6, #fffef6 31px, #f3e6c8 32px);
+    border: 3px solid #e4d2b0;
+    border-radius: 20px;
+    min-height: 390px;
+  }
+  .side {
+    background: #fff;
+    border-color: var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+  .side .line { font-family: var(--font-display); font-weight: 800; font-size: clamp(24px, 4vw, 36px); }
+  .side .line.accent { color: var(--roo); }
+
+  .title-card {
+    min-height: 390px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background: #fffef6;
+    border: 3px solid #e4d2b0;
+    border-radius: 20px;
+    padding: 20px;
+  }
+  .title-card h3 { font-family: var(--font-display); font-size: clamp(32px, 6vw, 52px); color: var(--roo); margin: 0 0 18px; }
+  .title-card p { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 5vw, 48px); margin: 0; }
+
+  .calc {
+    display: grid;
+    justify-content: center;
+    align-content: center;
+    min-height: 390px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(34px, 7vw, 56px);
+    line-height: 1;
+    padding: 18px 8px;
+  }
+  .lesson-cell {
+    width: 1.15em; height: 1.2em;
+    display: grid; place-items: center;
+    position: relative;
+  }
+  .lesson-cell.hot { background: #ffe08a; border-radius: 10px; }
+  .lesson-cell.op { color: var(--roo); }
+  .lesson-cell.r1 { color: #8a4d16; }
+  .lesson-cell.r2 { color: #1f6f9a; }
+  .lesson-cell.sum { color: var(--gum); }
+  .lesson-cell.rule { border-top: 4px solid var(--ink); height: .28em; }
+  .lesson-cell.zero { outline: 3px solid var(--berry); border-radius: 10px; }
+  .lesson-cell .carry {
+    position: absolute;
+    top: -.42em;
+    left: .02em;
+    font-size: .42em;
+    color: var(--berry);
+  }
+  .lesson-cell.fresh .digit { animation: pop .35s ease-out; }
+  @keyframes pop {
+    from { transform: scale(.6); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+
+  .summary {
+    min-height: 390px;
+    background: #fffef6;
+    border: 3px solid #e4d2b0;
+    border-radius: 20px;
+    padding: 22px;
+    display: grid;
+    align-content: center;
+    gap: 16px;
+  }
+  .summary-row { display: grid; grid-template-columns: 54px 1fr; gap: 12px; align-items: center; }
+  .summary-row b.num {
+    width: 50px; height: 50px; border-radius: 50%; background: var(--roo); color: #fff;
+    display: grid; place-items: center; font-family: var(--font-display); font-size: 24px;
+  }
+  .summary-row h4 { margin: 0; font-family: var(--font-display); font-size: 26px; }
+  .summary-row p { margin: 2px 0 0; color: var(--muted); }
+
+  .subtitle {
+    margin-top: 12px;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 16px;
+    padding: 12px 16px;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(18px, 3vw, 24px);
+    min-height: 2.6em;
+  }
+  .progress { display: flex; gap: 5px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+  .progress i { width: 12px; height: 12px; border-radius: 50%; background: #c9d8e4; }
+  .progress i.done { background: var(--gum); }
+  .progress i.now { background: var(--roo); transform: scale(1.25); }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+  .controls label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .status { text-align: center; color: var(--muted); font-size: 14px; margin: 0; min-height: 1.4em; }
+  @media (prefers-reduced-motion: reduce) { .lesson-cell.fresh .digit { animation: none; } }
+</style>
+</head>
+<body data-root="">
+<div class="wrap">
+  <header class="top" id="top"></header>
+  <main class="wrap" id="app" style="width:100%">
+    <section class="hero">
+      <div>
+        <h2>笔算乘法讲解：乘以两位数</h2>
+        <p class="lead">网页会像讲解视频一样，一步一步写出竖式，并用中文讲出每一步。可以暂停、回看，也可以换成自己的题目。</p>
+      </div>
+      <svg class="roo-big" viewBox="0 0 64 64" aria-hidden="true"><use href="#roo"/></svg>
+    </section>
+
+    <div class="tools-row">
+      <label>上面的数
+        <input id="topNum" type="number" min="0" max="9999" value="124" inputmode="numeric">
+      </label>
+      <label>两位数乘数
+        <input id="botNum" type="number" min="10" max="99" value="26" inputmode="numeric">
+      </label>
+      <button class="btn next" id="build" type="button">讲解这道题</button>
+    </div>
+    <div class="examples" id="examples"></div>
+
+    <div class="voicebar">
+      <label>讲解声音
+        <select id="voice"></select>
+      </label>
+      <button class="btn ghost" id="tryVoice" type="button">试听声音</button>
+      <label class="sound-toggle"><input id="sound" type="checkbox" checked> 朗读讲解</label>
+      <span class="hint" id="voiceHint"></span>
+    </div>
+
+    <section class="lesson-screen" aria-live="polite">
+      <div class="screen-head">
+        <strong>袋鼠跃级</strong>
+        <span id="stepName">Year 5 · 长乘法</span>
+      </div>
+      <div id="screen"></div>
+      <div class="subtitle" id="subtitle"></div>
+      <div class="progress" id="progress" aria-hidden="true"></div>
+    </section>
+
+    <div class="controls">
+      <button class="btn next" id="play" type="button">▶ 播放讲解</button>
+      <button class="btn ghost" id="back" type="button">上一步</button>
+      <button class="btn ghost" id="next" type="button">下一步</button>
+      <button class="btn ghost" id="reset" type="button">从头开始</button>
+      <label>语速
+        <input id="rate" type="range" min="0.6" max="1.3" step="0.1" value="0.9">
+      </label>
+    </div>
+    <p class="status" id="status"></p>
+
+    <p class="note">
+      <a href="index.html">回到地图</a>
+      · <a href="div-lesson.html">除法讲解</a>
+      · <a href="frac-lesson.html">分数约分讲解</a>
+      · <a href="year5-calc.html">Year 5 笔算练习页</a>
+      · <a href="videos/乘法-乘以两位数-中文.mp4">打开原来的讲解视频</a>
+    </p>
+  </main>
+</div>
+<script src="engine/core.js"></script>
+<script>
+(() => {
+  const EXAMPLES = [[124, 26], [342, 17], [256, 34], [1234, 23], [408, 15]];
+  const PLACE = ['个位', '十位', '百位', '千位', '万位', '十万位'];
+  const DIGIT_CN = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+
+  const screen = document.getElementById('screen');
+  const subtitle = document.getElementById('subtitle');
+  const stepName = document.getElementById('stepName');
+  const playBtn = document.getElementById('play');
+  const voiceSel = document.getElementById('voice');
+  const soundBox = document.getElementById('sound');
+  const status = document.getElementById('status');
+
+  let model = null;
+  let cursor = 0;
+  let playing = false;
+  let timer = null;
+  let speakToken = 0;
+  let voices = [];
+
+  const synth = window.speechSynthesis;
+  const cnDigit = n => DIGIT_CN[n] || String(n);
+
+  function clamp(v, lo, hi, fallback) {
+    let n = Math.trunc(Number(v));
+    if (!Number.isFinite(n)) n = fallback;
+    return Math.max(lo, Math.min(hi, n));
+  }
+
+  function placeName(fromRight) {
+    return PLACE[fromRight] || `第 ${fromRight + 1} 位`;
+  }
+
+  function build(top, bot) {
+    const ones = bot % 10;
+    const tens = Math.floor(bot / 10);
+    const topDigits = String(top).split('').map(Number);
+    const width = Math.max(String(top * bot).length, String(top).length, 2) + 1;
+    const steps = [];
+    const state = {
+      top, bot, width,
+      row1: null, row2: null, sum: null,
+      carries: {}, sumCarry: {},
+      hotTop: [], hotBot: [], hotSum: [],
+      zero: false,
+      side: [],
+      view: 'calc'
+    };
+    const snap = (extra) => {
+      steps.push({
+        ...structuredClone(state),
+        ...extra,
+        carries: { ...state.carries },
+        sumCarry: { ...state.sumCarry }
+      });
+    };
+
+    steps.push({
+      view: 'title',
+      title: '笔算乘法：乘以两位数',
+      big: `例题：${top} × ${bot}`,
+      sub: `今天学习笔算乘法：乘以两位数。算 ${top} × ${bot}。`,
+      say: `今天我们学习笔算乘法：乘以两位数。我们来算${top}乘以${bot}。`,
+      stepName: 'Year 5 · 长乘法'
+    });
+
+    snap({
+      sub: `列竖式，个位对齐。${bot} = ${tens * 10} + ${ones}，分成两次来乘。`,
+      say: `先列竖式。上下两个数的个位要对齐。${bot}等于${tens * 10}加${ones}，所以我们分成两次来乘。`,
+      side: [`${bot} = ${tens * 10} + ${ones}`],
+      stepName: 'Year 5 · 长乘法'
+    });
+
+    function multiplyBy(digit, which) {
+      const out = Array(topDigits.length).fill('');
+      let carry = 0;
+      const rowKey = which === 'ones' ? 'row1' : 'row2';
+      const stepLabel = which === 'ones' ? `第一步：乘个位 ${digit}` : `第二步：乘十位 ${digit}`;
+      for (let i = topDigits.length - 1; i >= 0; i--) {
+        const fromRight = topDigits.length - 1 - i;
+        const d = topDigits[i];
+        const raw = d * digit + carry;
+        const write = raw % 10;
+        const nextCarry = Math.floor(raw / 10);
+        out[i] = String(write);
+        state[rowKey] = out.join('');
+        state.carries = {};
+        // column index in the grid: digits are right aligned
+        const colOf = idx => width - topDigits.length + idx;
+        if (i > 0 && nextCarry) state.carries[colOf(i - 1)] = nextCarry;
+        state.hotTop = [colOf(i)];
+        state.hotBot = [which === 'ones' ? width - 1 : width - 2];
+
+        const carryIn = carry ? `，加上进位${carry}` : '';
+        const carryOut = nextCarry ? `，向${placeName(fromRight + 1)}进${nextCarry}` : '';
+        const first = i === topDigits.length - 1 && which === 'ones'
+          ? `第一步，用${bot}的个位${cnDigit(digit)}，去乘${top}。从个位开始。`
+          : `${placeName(fromRight)}上，`;
+        const say = `${first}${d}乘${digit}${carryIn}，等于${raw}。写${write}${carryOut}。`;
+        const sub = `${which === 'ones' && i === topDigits.length - 1 ? '第一步：用个位 ' + digit + ' 乘 ' + top + '。' : ''}${d} × ${digit}${carry ? ' + ' + carry : ''} = ${raw}，写 ${write}${nextCarry ? '，进 ' + nextCarry : ''}。`;
+        const side = [`${d} × ${digit}${carry ? ' + ' + carry : ''} = ${raw}`, `写 ${write}${nextCarry ? '，进 ' + nextCarry : ''}`];
+        snap({ say, sub, side, stepName: stepLabel, fresh: rowKey });
+        carry = nextCarry;
+      }
+      if (carry) {
+        // leading carry becomes a digit at the front
+        state[rowKey] = String(carry) + out.join('');
+      } else {
+        state[rowKey] = String(top * digit);
+      }
+      state.carries = {};
+      state.hotTop = [];
+      return top * digit;
+    }
+
+    const p1 = multiplyBy(ones, 'ones');
+    state.hotBot = [];
+    snap({
+      say: `所以，${top}乘${ones}等于${p1}。这是第一行。`,
+      sub: `${top} × ${ones} = ${p1}。这是第一行。`,
+      side: [`${top} × ${ones} = ${p1}`, '第一行'],
+      stepName: `第一步：乘个位 ${ones}`
+    });
+
+    state.row2 = '0';
+    state.zero = true;
+    state.hotBot = [width - 2];
+    snap({
+      say: `第二步，用${bot}的十位${cnDigit(tens)}，去乘${top}。十位上的${cnDigit(tens)}表示${tens * 10}，所以第二行的个位要先写一个零，占住个位。`,
+      sub: `第二步：用十位 ${tens} 乘。十位的 ${tens} 表示 ${tens * 10}，第二行个位先写 0。`,
+      side: [`十位 ${tens} 表示 ${tens * 10}`, '个位先写 0'],
+      stepName: `第二步：乘十位 ${tens}`
+    });
+
+    // tens-digit multiplication, column by column, keeping placeholder zero
+    {
+      const out = Array(topDigits.length).fill('');
+      let carry = 0;
+      for (let i = topDigits.length - 1; i >= 0; i--) {
+        const fromRight = topDigits.length - 1 - i;
+        const d = topDigits[i];
+        const raw = d * tens + carry;
+        const write = raw % 10;
+        const nextCarry = Math.floor(raw / 10);
+        out[i] = String(write);
+        let shown = out.join('').replace(/^ +/, '');
+        if (i === 0 && nextCarry) shown = String(nextCarry) + out.join('');
+        state.row2 = shown + '0';
+        state.zero = true;
+        state.carries = {};
+        const colOf = idx => width - topDigits.length + idx;
+        if (i > 0 && nextCarry) state.carries[colOf(i - 1)] = nextCarry;
+        state.hotTop = [colOf(i)];
+        state.hotBot = [width - 2];
+        const carryIn = carry ? `，加上进位${carry}` : '';
+        const carryOut = nextCarry ? `，向${placeName(fromRight + 1)}进${nextCarry}` : '';
+        snap({
+          say: `${fromRight === 0 ? '接着算' + top + '乘' + tens + '。' : placeName(fromRight) + '上，'}${d}乘${tens}${carryIn}，等于${raw}。写${write}${carryOut}。`,
+          sub: `${d} × ${tens}${carry ? ' + ' + carry : ''} = ${raw}，写 ${write}${nextCarry ? '，进 ' + nextCarry : ''}。`,
+          side: [`${d} × ${tens}${carry ? ' + ' + carry : ''} = ${raw}`, `写 ${write}${nextCarry ? '，进 ' + nextCarry : ''}`],
+          stepName: `第二步：乘十位 ${tens}`,
+          fresh: 'row2'
+        });
+        carry = nextCarry;
+      }
+      state.carries = {};
+      state.hotTop = [];
+      state.hotBot = [];
+    }
+    const p2 = top * tens;
+    state.row2 = String(p2 * 10);
+    snap({
+      say: `加上个位的零，第二行就是${p2 * 10}。它等于${top}乘${tens * 10}。`,
+      sub: `第二行是 ${p2 * 10}，也就是 ${top} × ${tens * 10} = ${p2 * 10}。`,
+      side: [`${top} × ${tens * 10} = ${p2 * 10}`],
+      stepName: `第二步：乘十位 ${tens}`
+    });
+
+    // addition
+    const a = String(p1).padStart(width, '0').split('').map(Number);
+    const b = String(p2 * 10).padStart(width, '0').split('').map(Number);
+    const sum = Array(width).fill('');
+    let carry = 0;
+    state.zero = false;
+    const total = top * bot;
+    const lastNeeded = width - String(total).length;
+    for (let i = width - 1; i >= lastNeeded; i--) {
+      const fromRight = width - 1 - i;
+      const raw = a[i] + b[i] + carry;
+      sum[i] = String(raw % 10);
+      const nextCarry = Math.floor(raw / 10);
+      state.sum = sum.join('');
+      state.sumCarry = {};
+      if (i > 0 && nextCarry) state.sumCarry[i - 1] = nextCarry;
+      state.hotSum = [i];
+      const carryIn = carry ? `，再加进位${carry}` : '';
+      const carryOut = nextCarry ? `，向${placeName(fromRight + 1)}进${nextCarry}` : '';
+      const lead = fromRight === 0 ? '第三步，把两行加起来。从个位开始。' : `${placeName(fromRight)}，`;
+      snap({
+        say: `${lead}${a[i]}加${b[i]}${carryIn}，等于${raw}。写${raw % 10}${carryOut}。`,
+        sub: `${fromRight === 0 ? '第三步：两行相加。' : ''}${placeName(fromRight)}：${a[i]} + ${b[i]}${carry ? ' + ' + carry : ''} = ${raw}，写 ${raw % 10}${nextCarry ? '，进 ' + nextCarry : ''}。`,
+        side: [`${a[i]} + ${b[i]}${carry ? ' + ' + carry : ''} = ${raw}`, `写 ${raw % 10}${nextCarry ? '，进 ' + nextCarry : ''}`],
+        stepName: '第三步：两行相加',
+        fresh: 'sum'
+      });
+      carry = nextCarry;
+    }
+    state.sum = String(total);
+    state.sumCarry = {};
+    state.hotSum = [];
+    snap({
+      say: `所以，${top}乘以${bot}等于${total}。`,
+      sub: `${top} × ${bot} = ${total}`,
+      side: [`${top} × ${bot} = ${total}`],
+      sideAccent: true,
+      stepName: '算完了'
+    });
+    snap({
+      say: `我们来检查一下。${top}乘${tens * 10}等于${p2 * 10}，${top}乘${ones}等于${p1}。${p2 * 10}加${p1}，等于${total}。`,
+      sub: `检查：${top} × ${tens * 10} + ${top} × ${ones} = ${p2 * 10} + ${p1} = ${total}。`,
+      side: ['检查', `${p2 * 10} + ${p1} = ${total}`],
+      sideAccent: true,
+      stepName: '检查'
+    });
+    steps.push({
+      view: 'summary',
+      top, bot, ones, tens, p1, p2, total,
+      say: `记住三步。第一，乘个位。第二，乘十位，个位先写零。第三，把两行相加。`,
+      sub: '记住三步：① 乘个位　② 乘十位，个位先写 0　③ 两行相加',
+      stepName: 'Year 5 · 长乘法'
+    });
+
+    return { top, bot, steps };
+  }
+
+  function rightCells(text, width, cls, opts = {}) {
+    const chars = String(text ?? '').padStart(width, ' ').split('');
+    let html = '';
+    for (let i = 0; i < width; i++) {
+      const ch = chars[i] === ' ' ? '' : chars[i];
+      let c = 'lesson-cell ' + cls;
+      if (opts.hot && opts.hot.includes(i) && ch !== '') c += ' hot';
+      if (opts.hot && opts.hot.includes(i) && opts.hotEmpty) c += ' hot';
+      if (opts.zero && i === width - 1 && ch === '0') c += ' zero';
+      if (opts.fresh && ch !== '') c += ' fresh';
+      const carry = opts.carry && opts.carry[i] ? `<span class="carry">${opts.carry[i]}</span>` : '';
+      html += `<div class="${c}">${carry}<span class="digit">${ch}</span></div>`;
+    }
+    return html;
+  }
+
+  function rule(width) {
+    return '<div class="lesson-cell"></div>' + Array.from({ length: width }, () => '<div class="lesson-cell rule"></div>').join('');
+  }
+
+  function render() {
+    const s = model.steps[cursor];
+    stepName.textContent = s.stepName || '';
+    subtitle.textContent = s.sub;
+    document.getElementById('progress').innerHTML = model.steps.map((_, i) =>
+      `<i class="${i < cursor ? 'done' : i === cursor ? 'now' : ''}"></i>`).join('');
+
+    if (s.view === 'title') {
+      screen.innerHTML = `<div class="title-card"><div><h3>${s.title}</h3><p>${s.big}</p></div></div>`;
+      return;
+    }
+    if (s.view === 'summary') {
+      screen.innerHTML = `<div class="summary">
+        <div class="summary-row"><b class="num">①</b><div><h4>乘个位</h4><p>先用 ${s.bot} 的个位 ${s.ones}，乘 ${s.top}，得到 ${s.p1}。</p></div></div>
+        <div class="summary-row"><b class="num">②</b><div><h4>乘十位</h4><p>再用十位 ${s.tens} 乘 ${s.top}。第二行个位先写 0，得到 ${s.p2 * 10}。</p></div></div>
+        <div class="summary-row"><b class="num">③</b><div><h4>两行相加</h4><p>${s.p1} + ${s.p2 * 10} = ${s.total}。</p></div></div>
+      </div>`;
+      return;
+    }
+
+    const w = s.width;
+    let html = `<div class="calc" style="grid-template-columns: repeat(${w + 1}, auto)">`;
+    html += '<div class="lesson-cell"></div>' + rightCells(s.top, w, '', { hot: s.hotTop, hotEmpty: true, carry: s.carries });
+    html += '<div class="lesson-cell op">×</div>' + rightCells(s.bot, w, '', { hot: s.hotBot });
+    html += rule(w);
+    if (s.row1 != null) html += '<div class="lesson-cell"></div>' + rightCells(s.row1, w, 'r1', { fresh: s.fresh === 'row1' });
+    if (s.row2 != null) {
+      html += '<div class="lesson-cell op">+</div>' + rightCells(s.row2, w, 'r2', { zero: s.zero, fresh: s.fresh === 'row2' });
+      html += rule(w);
+    } else if (s.row1 != null) {
+      html += rule(w);
+    }
+    if (s.sum != null) html += '<div class="lesson-cell"></div>' + rightCells(s.sum, w, 'sum', { hot: s.hotSum, carry: s.sumCarry, fresh: s.fresh === 'sum' });
+    html += '</div>';
+
+    const side = (s.side || []).map((line, i) =>
+      `<div class="line${s.sideAccent && i === s.side.length - 1 ? ' accent' : ''}">${line}</div>`).join('');
+    screen.innerHTML = `<div class="screen-body"><div class="lesson-board">${html}</div><div class="side">${side}</div></div>`;
+  }
+
+  function stopSpeech() {
+    speakToken++;
+    clearTimeout(timer);
+    if (synth) synth.cancel();
+  }
+
+  function setPlaying(on) {
+    playing = on;
+    playBtn.textContent = on ? '❚❚ 暂停' : '▶ 播放讲解';
+  }
+
+  function chosenVoice() {
+    return voices.find(v => v.voiceURI === voiceSel.value) || null;
+  }
+
+  function speak(text, onEnd) {
+    const token = ++speakToken;
+    if (!soundBox.checked || !synth || typeof SpeechSynthesisUtterance === 'undefined') {
+      const ms = Math.max(2200, text.length * 230 / Number(document.getElementById('rate').value));
+      timer = setTimeout(() => { if (token === speakToken) onEnd(); }, ms);
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(text);
+    const v = chosenVoice();
+    if (v) u.voice = v;
+    u.lang = v ? v.lang : 'zh-CN';
+    u.rate = Number(document.getElementById('rate').value);
+    let finished = false;
+    const finish = () => {
+      if (finished || token !== speakToken) return;
+      finished = true;
+      clearTimeout(timer);
+      onEnd();
+    };
+    u.onend = finish;
+    u.onerror = finish;
+    // fallback if the browser never reports the end
+    timer = setTimeout(finish, Math.max(4000, text.length * 450) + 3000);
+    synth.speak(u);
+  }
+
+  function playFromHere() {
+    setPlaying(true);
+    const run = () => {
+      if (!playing) return;
+      render();
+      speak(model.steps[cursor].say, () => {
+        if (!playing) return;
+        if (cursor >= model.steps.length - 1) {
+          setPlaying(false);
+          status.textContent = '讲解结束。可以点“从头开始”再听一遍。';
+          return;
+        }
+        timer = setTimeout(() => {
+          cursor++;
+          run();
+        }, 450);
+      });
+    };
+    run();
+  }
+
+  function pause() {
+    stopSpeech();
+    setPlaying(false);
+  }
+
+  function load(autoplay) {
+    pause();
+    const top = clamp(document.getElementById('topNum').value, 0, 9999, 124);
+    const bot = clamp(document.getElementById('botNum').value, 10, 99, 26);
+    document.getElementById('topNum').value = top;
+    document.getElementById('botNum').value = bot;
+    model = build(top, bot);
+    cursor = 0;
+    status.textContent = '';
+    render();
+    document.querySelectorAll('#examples button').forEach(b => {
+      b.setAttribute('aria-pressed', +b.dataset.a === top && +b.dataset.b === bot ? 'true' : 'false');
+    });
+    if (autoplay) playFromHere();
+  }
+
+  function go(delta) {
+    pause();
+    cursor = Math.max(0, Math.min(model.steps.length - 1, cursor + delta));
+    render();
+    if (soundBox.checked) speak(model.steps[cursor].say, () => {});
+  }
+
+  function loadVoices() {
+    if (!synth) {
+      voiceSel.innerHTML = '<option>此浏览器不能朗读</option>';
+      document.getElementById('voiceHint').textContent = '仍可看字幕和步骤。';
+      return;
+    }
+    const all = synth.getVoices();
+    voices = all.filter(v => /^zh/i.test(v.lang) || /Chinese|中文|普通话|Huihui|Yaoyao|Kangkang|Xiaoxiao|Yunxi/i.test(v.name));
+    if (!voices.length) voices = all;
+    const saved = store.get('leap-mul-voice', '');
+    const preferred =
+      voices.find(v => v.voiceURI === saved) ||
+      voices.find(v => /Yaoyao/i.test(v.name)) ||
+      voices.find(v => /Kangkang/i.test(v.name)) ||
+      voices.find(v => /zh-CN/i.test(v.lang)) ||
+      voices[0];
+    voiceSel.innerHTML = voices.map(v =>
+      `<option value="${v.voiceURI.replace(/"/g, '&quot;')}">${v.name}（${v.lang}）</option>`).join('');
+    if (preferred) voiceSel.value = preferred.voiceURI;
+    const zh = all.some(v => /^zh/i.test(v.lang));
+    document.getElementById('voiceHint').textContent = zh
+      ? '可以在这里换讲解声音。'
+      : '这台设备没有找到中文语音，朗读可能不准确。';
+  }
+
+  document.getElementById('examples').innerHTML = EXAMPLES.map(([a, b]) =>
+    `<button type="button" data-a="${a}" data-b="${b}">${a} × ${b}</button>`).join('');
+  document.getElementById('examples').onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    document.getElementById('topNum').value = b.dataset.a;
+    document.getElementById('botNum').value = b.dataset.b;
+    load(true);
+  };
+  document.getElementById('build').onclick = () => load(true);
+  document.getElementById('topNum').addEventListener('keydown', e => { if (e.key === 'Enter') load(true); });
+  document.getElementById('botNum').addEventListener('keydown', e => { if (e.key === 'Enter') load(true); });
+
+  playBtn.onclick = () => {
+    if (playing) { pause(); return; }
+    if (cursor >= model.steps.length - 1) cursor = 0;
+    status.textContent = '';
+    playFromHere();
+  };
+  document.getElementById('next').onclick = () => go(1);
+  document.getElementById('back').onclick = () => go(-1);
+  document.getElementById('reset').onclick = () => load(false);
+  document.getElementById('tryVoice').onclick = () => {
+    pause();
+    const was = soundBox.checked;
+    soundBox.checked = true;
+    speak('你好，我来讲解笔算乘法。', () => { soundBox.checked = was; });
+  };
+  voiceSel.onchange = () => {
+    store.set('leap-mul-voice', voiceSel.value);
+    pause();
+  };
+  soundBox.onchange = () => { if (!soundBox.checked && synth) synth.cancel(); };
+
+  if (synth) {
+    loadVoices();
+    synth.onvoiceschanged = loadVoices;
+  } else {
+    loadVoices();
+  }
+
+  renderHeader();
+  load(false);
+})();
+</script>
+</body>
+</html>

@@ -211,6 +211,34 @@ function renderMap() {
     <div class="islands">
       ${SERIES.filter(s => s.camp).map(islandCard).join('')}
     </div>
+    <h2 class="sect">${TI('See the working', '看演算')}</h2>
+    <div class="islands">
+      <a class="island open" href="div-demo.html">
+        <span class="tag">${TI('Animated demo', '动态演示')}</span>
+        <h3>${T('Long division, step by step', '除法竖式一步一步')}</h3>
+        <span class="meta">${T('Watch divide, multiply, subtract, and bring down on a live board.', '看着黑板做除、乘、减、落下。')}</span>
+        <span class="island-foot"><span class="go">${TI('Watch', '去看')} →</span>${madeStamp('2026-12-20')}</span></a>
+      <a class="island open" href="year5-calc.html">
+        <span class="tag">${TI('Year 5 lesson', 'Year 5 讲解')}</span>
+        <h3>${T('Multiplication, division and trial quotients', '笔算乘法、除法与试商')}</h3>
+        <span class="meta">${T('Long multiplication by two digits, short division up to four digits by one digit, and how to try a quotient.', '笔算乘以两位数，最多四位数除以一位数，以及怎样试商。')}</span>
+        <span class="island-foot"><span class="go">${TI('Learn', '去学')} →</span>${madeStamp('2026-12-21')}</span></a>
+      <a class="island open" href="mul-lesson.html">
+        <span class="tag">${TI('Spoken lesson', '网页讲解')}</span>
+        <h3>${T('Long multiplication, explained aloud', '笔算乘法讲解：乘以两位数')}</h3>
+        <span class="meta">${T('Step-by-step Chinese narration, with pause, replay, and your own problem.', '中文逐步讲解，可以暂停、回看，也可以换成自己的题目。')}</span>
+        <span class="island-foot"><span class="go">${TI('Listen', '去听')} →</span>${madeStamp('2026-12-21')}</span></a>
+      <a class="island open" href="div-lesson.html">
+        <span class="tag">${TI('Spoken lesson', '网页讲解')}</span>
+        <h3>${T('Division, explained aloud', '除法讲解：短除法与试商')}</h3>
+        <span class="meta">${T('Short division step by step, showing how each quotient digit is chosen.', '一步一步做短除法，并讲清每一位商是怎样试出来的。')}</span>
+        <span class="island-foot"><span class="go">${TI('Listen', '去听')} →</span>${madeStamp('2026-12-21')}</span></a>
+      <a class="island open" href="frac-lesson.html">
+        <span class="tag">${TI('Spoken lesson', '网页讲解')}</span>
+        <h3>${T('Simplifying fractions, explained aloud', '分数讲解：上下约分')}</h3>
+        <span class="meta">${T('Divide the numerator and the denominator by the same number until the fraction is in its simplest form.', '分子和分母同时除以同一个数，一直约到最简分数。')}</span>
+        <span class="island-foot"><span class="go">${TI('Listen', '去听')} →</span>${madeStamp('2026-12-21')}</span></a>
+    </div>
     <h2 class="sect">${TI('Practice islands', '练习岛')}</h2>
     <div class="islands">
       ${SERIES.filter(s => !s.camp).map(islandCard).join('')}

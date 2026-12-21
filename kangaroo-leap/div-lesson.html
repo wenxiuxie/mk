@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>除法讲解：短除法与试商 · 袋鼠跃级</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="engine/style.css">
+<style>
+  .lead { margin: 0; color: var(--muted); max-width: 56ch; }
+  .tools-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
+  @media (max-width: 560px) { .tools-row { grid-template-columns: 1fr 1fr; } }
+  .tools-row label, .voicebar label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .tools-row input {
+    font: inherit; font-size: 22px; font-family: var(--font-display); font-weight: 700;
+    padding: 8px 10px; border: 2px solid var(--line); border-radius: 12px; width: 100%; background: #fff;
+  }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; }
+  .examples button {
+    border: 2px solid var(--line); background: #fff; border-radius: 999px;
+    padding: 6px 12px; font-family: var(--font-display); font-weight: 700;
+  }
+  .examples button[aria-pressed="true"], .examples button:hover { border-color: var(--roo); background: var(--roo-soft); }
+  .voicebar {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: end;
+    background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 12px 14px;
+  }
+  .voicebar select {
+    font: inherit; padding: 7px 10px; border: 2px solid var(--line); border-radius: 12px;
+    background: #fff; max-width: 260px;
+  }
+  .voicebar .hint { font-size: 13px; color: var(--muted); align-self: center; }
+  .voicebar .sound-toggle {
+    display: flex; flex-direction: row; align-items: center; gap: 6px;
+    align-self: center; color: var(--ink); font-size: 15px; white-space: nowrap;
+  }
+  .voicebar .sound-toggle input { width: 18px; height: 18px; }
+
+  .lesson-screen { background: var(--sky); border: 2px solid var(--line); border-radius: 22px; padding: 14px 14px 12px; }
+  .screen-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: #fff; border-radius: 16px; padding: 8px 14px; margin-bottom: 12px; border: 2px solid var(--line);
+  }
+  .screen-head strong { font-family: var(--font-display); color: var(--roo); font-size: 22px; }
+  .screen-head span { font-family: var(--font-display); font-weight: 700; color: var(--muted); }
+  .screen-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(220px, 1fr); gap: 12px; }
+  @media (max-width: 680px) { .screen-body { grid-template-columns: 1fr; } }
+  .lesson-board, .side {
+    background: repeating-linear-gradient(#fffef6, #fffef6 31px, #f3e6c8 32px);
+    border: 3px solid #e4d2b0; border-radius: 20px; min-height: 390px;
+  }
+  .side {
+    background: #fff; border-color: var(--line);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    gap: 10px; padding: 16px; text-align: center;
+  }
+  .side .line { font-family: var(--font-display); font-weight: 800; font-size: clamp(22px, 3.4vw, 32px); }
+  .side .line.accent { color: var(--roo); }
+  .mults { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  .mult {
+    border: 2px solid var(--line); border-radius: 10px; padding: 6px 4px;
+    font-family: var(--font-display); font-weight: 700; font-size: 16px; background: #fff;
+  }
+  .mult.fit { border-color: #9fd3bd; background: var(--gum-soft); }
+  .mult.best { border-color: var(--gum); background: var(--gum); color: #fff; }
+  .mult.over { border-color: #efb4bf; background: var(--berry-soft); color: #8d3042; }
+
+  .title-card {
+    min-height: 390px; display: grid; place-items: center; text-align: center;
+    background: #fffef6; border: 3px solid #e4d2b0; border-radius: 20px; padding: 20px;
+  }
+  .title-card h3 { font-family: var(--font-display); font-size: clamp(30px, 5.5vw, 50px); color: var(--roo); margin: 0 0 18px; }
+  .title-card p { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 5vw, 46px); margin: 0; }
+
+  .calc {
+    display: grid; justify-content: center; align-content: center; min-height: 390px;
+    font-family: var(--font-display); font-weight: 800; font-variant-numeric: tabular-nums;
+    font-size: clamp(32px, 6.5vw, 54px); line-height: 1; padding: 18px 8px;
+  }
+  .lesson-cell { min-width: 1.15em; height: 1.35em; display: grid; place-items: center; position: relative; padding: 0 .08em; }
+  .lesson-cell.hot { background: #ffe08a; border-radius: 10px; }
+  .lesson-cell.op { color: var(--roo); }
+  .lesson-cell.q { color: #1f6f9a; }
+  .lesson-cell.hook { border-right: 4px solid var(--ink); border-top: 4px solid var(--ink); min-width: .5em; margin-top: .08em; }
+  .lesson-cell.over { border-top: 4px solid var(--ink); }
+  .lesson-cell .rem {
+    position: absolute; left: -.16em; top: -.02em; font-size: .36em; line-height: 1;
+    color: var(--berry); z-index: 1;
+  }
+  .lesson-cell.over { padding-top: .18em; }
+  .lesson-cell.fresh .digit { animation: pop .35s ease-out; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  .summary {
+    min-height: 390px; background: #fffef6; border: 3px solid #e4d2b0; border-radius: 20px;
+    padding: 22px; display: grid; align-content: center; gap: 16px;
+  }
+  .summary-row { display: grid; grid-template-columns: 54px 1fr; gap: 12px; align-items: center; }
+  .summary-row b.num {
+    width: 50px; height: 50px; border-radius: 50%; background: var(--roo); color: #fff;
+    display: grid; place-items: center; font-family: var(--font-display); font-size: 24px;
+  }
+  .summary-row h4 { margin: 0; font-family: var(--font-display); font-size: 26px; }
+  .summary-row p { margin: 2px 0 0; color: var(--muted); }
+  .subtitle {
+    margin-top: 12px; background: var(--ink); color: #fff; border-radius: 16px; padding: 12px 16px;
+    text-align: center; font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(18px, 3vw, 24px); min-height: 2.6em;
+  }
+  .progress { display: flex; gap: 5px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+  .progress i { width: 12px; height: 12px; border-radius: 50%; background: #c9d8e4; }
+  .progress i.done { background: var(--gum); }
+  .progress i.now { background: var(--roo); transform: scale(1.25); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+  .controls label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .status { text-align: center; color: var(--muted); font-size: 14px; margin: 0; min-height: 1.4em; }
+  @media (prefers-reduced-motion: reduce) { .lesson-cell.fresh .digit { animation: none; } }
+</style>
+</head>
+<body data-root="">
+<div class="wrap">
+  <header class="top" id="top"></header>
+  <main class="wrap" id="app" style="width:100%">
+    <section class="hero">
+      <div>
+        <h2>除法讲解：短除法与试商</h2>
+        <p class="lead">网页一步一步做短除法，并讲清每一位商是怎样试出来的。可以暂停、回看，也可以换成自己的题目。被除数最多四位。</p>
+      </div>
+      <svg class="roo-big" viewBox="0 0 64 64" aria-hidden="true"><use href="#roo"/></svg>
+    </section>
+
+    <div class="tools-row">
+      <label>被除数，最多四位
+        <input id="topNum" type="number" min="0" max="9999" value="8568" inputmode="numeric">
+      </label>
+      <label>除数
+        <input id="botNum" type="number" min="1" max="99" value="6" inputmode="numeric">
+      </label>
+      <button class="btn next" id="build" type="button">讲解这道题</button>
+    </div>
+    <div class="examples" id="examples"></div>
+
+    <div class="voicebar">
+      <label>讲解声音
+        <select id="voice"></select>
+      </label>
+      <button class="btn ghost" id="tryVoice" type="button">试听声音</button>
+      <label class="sound-toggle"><input id="sound" type="checkbox" checked> 朗读讲解</label>
+      <span class="hint" id="voiceHint"></span>
+    </div>
+
+    <section class="lesson-screen" aria-live="polite">
+      <div class="screen-head">
+        <strong>袋鼠跃级</strong>
+        <span id="stepName">短除法 · 试商</span>
+      </div>
+      <div id="screen"></div>
+      <div class="subtitle" id="subtitle"></div>
+      <div class="progress" id="progress" aria-hidden="true"></div>
+    </section>
+
+    <div class="controls">
+      <button class="btn next" id="play" type="button">▶ 播放讲解</button>
+      <button class="btn ghost" id="back" type="button">上一步</button>
+      <button class="btn ghost" id="next" type="button">下一步</button>
+      <button class="btn ghost" id="reset" type="button">从头开始</button>
+      <label>语速
+        <input id="rate" type="range" min="0.6" max="1.3" step="0.1" value="0.9">
+      </label>
+    </div>
+    <p class="status" id="status"></p>
+
+    <p class="note">
+      <a href="index.html">回到地图</a>
+      · <a href="mul-lesson.html">笔算乘法讲解</a>
+      · <a href="frac-lesson.html">分数约分讲解</a>
+      · <a href="year5-calc.html#try">试商练习</a>
+    </p>
+  </main>
+</div>
+<script src="engine/core.js"></script>
+<script>
+(() => {
+  const EXAMPLES = [[8568, 6], [432, 5], [7425, 3], [1024, 4], [485, 6], [999, 13]];
+
+  const screen = document.getElementById('screen');
+  const subtitle = document.getElementById('subtitle');
+  const stepName = document.getElementById('stepName');
+  const playBtn = document.getElementById('play');
+  const voiceSel = document.getElementById('voice');
+  const soundBox = document.getElementById('sound');
+  const status = document.getElementById('status');
+
+  let model = null;
+  let cursor = 0;
+  let playing = false;
+  let timer = null;
+  let speakToken = 0;
+  let voices = [];
+  const synth = window.speechSynthesis;
+
+  function clamp(v, lo, hi, fallback) {
+    let n = Math.trunc(Number(v));
+    if (!Number.isFinite(n)) n = fallback;
+    return Math.max(lo, Math.min(hi, n));
+  }
+
+  function build(dividend, divisor) {
+    const digits = String(dividend).split('').map(Number);
+    const steps = [];
+    const q = Array(digits.length).fill(null);
+    const rems = Array(digits.length).fill(null);
+    const state = { dividend, divisor, digits, q, rems, hot: -1, mult: null, side: [] };
+    const snap = extra => steps.push({
+      ...structuredClone(state),
+      q: q.slice(),
+      rems: rems.slice(),
+      ...extra
+    });
+
+    steps.push({
+      view: 'title',
+      title: '除法讲解：短除法与试商',
+      big: `例题：${dividend} ÷ ${divisor}`,
+      sub: `今天学习短除法，并学习怎样试商。算 ${dividend} ÷ ${divisor}。`,
+      say: `今天我们学习短除法，还要学习怎样试商。我们来算${dividend}除以${divisor}。`,
+      stepName: divisor > 9 ? '除数是两位数 · 试商' : 'Year 5 · 短除法'
+    });
+
+    snap({
+      sub: `除数 ${divisor} 写在外面，被除数 ${dividend} 写在里面。从左边开始除。`,
+      say: `先列式。除数${divisor}写在外面，被除数${dividend}写在里面。我们从左边开始除。`,
+      side: ['从左边开始'],
+      stepName: '列式'
+    });
+
+    let current = 0;
+    let started = false;
+    for (let i = 0; i < digits.length; i++) {
+      current = current * 10 + digits[i];
+      if (!started && current < divisor && i < digits.length - 1) {
+        snap({
+          hot: i,
+          sub: `${current} 比 ${divisor} 小，不够除。把下一位也一起看。`,
+          say: `${current}比${divisor}小，不够除。${divisor}乘一等于${divisor}，已经比${current}大。我们把下一位也一起看。`,
+          side: [`${current} < ${divisor}`, '不够除，再看下一位'],
+          mult: { current, divisor, chosen: null },
+          stepName: '不够除'
+        });
+        continue;
+      }
+      started = true;
+      const qd = Math.floor(current / divisor);
+      const prod = qd * divisor;
+      const rem = current - prod;
+      const nextProd = (qd + 1) * divisor;
+
+      let trialSay, trialSub;
+      if (qd === 0) {
+        trialSay = `试商。${divisor}乘一等于${divisor}，比${current}大。所以这一位商是零。`;
+        trialSub = `试商：${divisor} × 1 = ${divisor}，比 ${current} 大，所以这一位商写 0。`;
+      } else {
+        const nextSay = qd < 9 ? `${divisor}乘${qd + 1}等于${nextProd}，比${current}大。` : '';
+        const nextSub = qd < 9 ? `${divisor} × ${qd + 1} = ${nextProd}，比 ${current} 大。` : '';
+        trialSay = `试商。看${current}里面有几个${divisor}。${divisor}乘${qd}等于${prod}，不超过${current}。${nextSay}剩下${rem}，比${divisor}小。所以这一位商是${qd}。`;
+        trialSub = `试商：${divisor} × ${qd} = ${prod}，不超过 ${current}。${nextSub}剩下 ${rem}，比 ${divisor} 小。这一位商写 ${qd}。`;
+      }
+      snap({
+        hot: i,
+        sub: `看 ${current}：${current} 里面有几个 ${divisor}？${trialSub}`,
+        say: `看${current}，${current}里面有几个${divisor}？${trialSay}`,
+        side: [`${current} 里面有几个 ${divisor}？`, qd === 0 ? `${divisor} × 1 = ${divisor} > ${current}` : `${divisor} × ${qd} = ${prod}`],
+        mult: { current, divisor, chosen: qd },
+        stepName: '试商'
+      });
+
+      q[i] = qd;
+      snap({
+        hot: i,
+        freshQ: i,
+        sub: `把 ${qd} 写在 ${digits[i]} 的上面。`,
+        say: `把${qd}写在商的这一位上。`,
+        side: [`商的这一位：${qd}`, `${qd} × ${divisor} = ${prod}`],
+        mult: { current, divisor, chosen: qd },
+        stepName: '写商'
+      });
+
+      if (i < digits.length - 1) {
+        if (rem > 0) rems[i + 1] = rem;
+        const nextNum = rem * 10 + digits[i + 1];
+        snap({
+          hot: i + 1,
+          sub: rem
+            ? `${current} − ${prod} = ${rem}。余数 ${rem} 写在 ${digits[i + 1]} 前面，接下来除 ${nextNum}。`
+            : `${current} − ${prod} = 0，没有剩余。接下来除 ${digits[i + 1]}。`,
+          say: rem
+            ? `${current}减${prod}等于${rem}。把余数${rem}写成小字，放在${digits[i + 1]}前面。接下来要除的是${nextNum}。`
+            : `${current}减${prod}等于零，没有剩余。接下来除${digits[i + 1]}。`,
+          side: [`${current} − ${prod} = ${rem}`, rem ? `接下来除 ${nextNum}` : `接下来除 ${digits[i + 1]}`],
+          stepName: '余数移到下一位'
+        });
+      } else if (rem > 0) {
+        snap({
+          hot: i,
+          sub: `${current} − ${prod} = ${rem}。最后剩下 ${rem}，这是余数。`,
+          say: `${current}减${prod}等于${rem}。最后剩下${rem}，比${divisor}小，这就是余数。`,
+          side: [`${current} − ${prod} = ${rem}`, `余数 ${rem}`],
+          stepName: '最后的余数'
+        });
+      }
+      current = rem;
+    }
+
+    const quotient = Math.floor(dividend / divisor);
+    const remainder = dividend % divisor;
+    snap({
+      hot: -1,
+      sub: remainder ? `${dividend} ÷ ${divisor} = ${quotient} 余 ${remainder}` : `${dividend} ÷ ${divisor} = ${quotient}`,
+      say: remainder
+        ? `所以，${dividend}除以${divisor}等于${quotient}，余${remainder}。`
+        : `所以，${dividend}除以${divisor}等于${quotient}。`,
+      side: [remainder ? `${dividend} ÷ ${divisor} = ${quotient} 余 ${remainder}` : `${dividend} ÷ ${divisor} = ${quotient}`],
+      sideAccent: true,
+      stepName: '算完了'
+    });
+    snap({
+      hot: -1,
+      sub: remainder
+        ? `检查：${quotient} × ${divisor} + ${remainder} = ${dividend}。`
+        : `检查：${quotient} × ${divisor} = ${dividend}。`,
+      say: remainder
+        ? `我们来检查一下。${quotient}乘${divisor}，再加上余数${remainder}，等于${dividend}。`
+        : `我们来检查一下。${quotient}乘${divisor}等于${dividend}。`,
+      side: ['检查', remainder ? `${quotient} × ${divisor} + ${remainder} = ${dividend}` : `${quotient} × ${divisor} = ${dividend}`],
+      sideAccent: true,
+      stepName: '检查'
+    });
+    steps.push({
+      view: 'summary',
+      say: '记住试商的方法。先看现在要除的数。找除数的倍数里，不超过这个数的最大一个。积太大，商就改小。剩下的数大于或等于除数，商就改大。',
+      sub: '试商：找除数的倍数中，不超过当前这个数的最大一个。',
+      stepName: '试商的方法'
+    });
+    return { dividend, divisor, digits, steps };
+  }
+
+  function multiplesHtml(m) {
+    if (!m) return '';
+    let html = '<div class="mults">';
+    for (let k = 1; k <= 9; k++) {
+      const p = m.divisor * k;
+      let cls = 'mult';
+      if (p > m.current) cls += ' over';
+      else cls += ' fit';
+      if (m.chosen != null && k === m.chosen) cls += ' best';
+      html += `<div class="${cls}">${m.divisor} × ${k} = ${p}</div>`;
+    }
+    return html + '</div>';
+  }
+
+  function render() {
+    const s = model.steps[cursor];
+    stepName.textContent = s.stepName || '';
+    subtitle.textContent = s.sub;
+    document.getElementById('progress').innerHTML = model.steps.map((_, i) =>
+      `<i class="${i < cursor ? 'done' : i === cursor ? 'now' : ''}"></i>`).join('');
+
+    if (s.view === 'title') {
+      screen.innerHTML = `<div class="title-card"><div><h3>${s.title}</h3><p>${s.big}</p></div></div>`;
+      return;
+    }
+    if (s.view === 'summary') {
+      screen.innerHTML = `<div class="summary">
+        <div class="summary-row"><b class="num">①</b><div><h4>看当前要除的数</h4><p>从左边开始，看这一部分里面有几个除数。</p></div></div>
+        <div class="summary-row"><b class="num">②</b><div><h4>试商</h4><p>在除数的倍数里，找不超过这个数的最大一个。</p></div></div>
+        <div class="summary-row"><b class="num">③</b><div><h4>检查并调整</h4><p>积比这个数大，商改小。剩下的数不小于除数，商改大。</p></div></div>
+        <div class="summary-row"><b class="num">④</b><div><h4>余数带到下一位</h4><p>把余数写在下一位前面，继续除。</p></div></div>
+      </div>`;
+      return;
+    }
+
+    const dLen = String(s.divisor).length;
+    const cols = dLen + 1 + s.digits.length;
+    let html = `<div class="calc" style="grid-template-columns: repeat(${cols}, auto)">`;
+    for (let k = 0; k < dLen + 1; k++) html += '<div class="lesson-cell"></div>';
+    s.q.forEach((v, i) => {
+      html += `<div class="lesson-cell q${s.freshQ === i ? ' fresh' : ''}"><span class="digit">${v == null ? '' : v}</span></div>`;
+    });
+    html += `<div class="lesson-cell op" style="grid-column: span ${dLen}">${s.divisor}</div>`;
+    html += '<div class="lesson-cell hook"></div>';
+    s.digits.forEach((d, i) => {
+      const rem = s.rems[i] != null ? `<span class="rem">${s.rems[i]}</span>` : '';
+      html += `<div class="lesson-cell over${s.hot === i ? ' hot' : ''}">${rem}<span class="digit">${d}</span></div>`;
+    });
+    html += '</div>';
+
+    const side = (s.side || []).map((line, i) =>
+      `<div class="line${s.sideAccent && i === s.side.length - 1 ? ' accent' : ''}">${line}</div>`).join('');
+    screen.innerHTML = `<div class="screen-body"><div class="lesson-board">${html}</div><div class="side">${side}${multiplesHtml(s.mult)}</div></div>`;
+  }
+
+  function stopSpeech() {
+    speakToken++;
+    clearTimeout(timer);
+    if (synth) synth.cancel();
+  }
+  function setPlaying(on) {
+    playing = on;
+    playBtn.textContent = on ? '❚❚ 暂停' : '▶ 播放讲解';
+  }
+  function chosenVoice() {
+    return voices.find(v => v.voiceURI === voiceSel.value) || null;
+  }
+  function speak(text, onEnd) {
+    const token = ++speakToken;
+    if (!soundBox.checked || !synth || typeof SpeechSynthesisUtterance === 'undefined') {
+      const ms = Math.max(2200, text.length * 230 / Number(document.getElementById('rate').value));
+      timer = setTimeout(() => { if (token === speakToken) onEnd(); }, ms);
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(text);
+    const v = chosenVoice();
+    if (v) u.voice = v;
+    u.lang = v ? v.lang : 'zh-CN';
+    u.rate = Number(document.getElementById('rate').value);
+    let finished = false;
+    const finish = () => {
+      if (finished || token !== speakToken) return;
+      finished = true;
+      clearTimeout(timer);
+      onEnd();
+    };
+    u.onend = finish;
+    u.onerror = finish;
+    timer = setTimeout(finish, Math.max(4000, text.length * 450) + 3000);
+    synth.speak(u);
+  }
+  function playFromHere() {
+    setPlaying(true);
+    const run = () => {
+      if (!playing) return;
+      render();
+      speak(model.steps[cursor].say, () => {
+        if (!playing) return;
+        if (cursor >= model.steps.length - 1) {
+          setPlaying(false);
+          status.textContent = '讲解结束。可以点“从头开始”再听一遍。';
+          return;
+        }
+        timer = setTimeout(() => { cursor++; run(); }, 450);
+      });
+    };
+    run();
+  }
+  function pause() { stopSpeech(); setPlaying(false); }
+
+  function load(autoplay) {
+    pause();
+    const dividend = clamp(document.getElementById('topNum').value, 0, 9999, 8568);
+    const divisor = clamp(document.getElementById('botNum').value, 1, 99, 6);
+    document.getElementById('topNum').value = dividend;
+    document.getElementById('botNum').value = divisor;
+    model = build(dividend, divisor);
+    cursor = 0;
+    status.textContent = '';
+    render();
+    document.querySelectorAll('#examples button').forEach(b => {
+      b.setAttribute('aria-pressed', +b.dataset.a === dividend && +b.dataset.b === divisor ? 'true' : 'false');
+    });
+    if (autoplay) playFromHere();
+  }
+  function go(delta) {
+    pause();
+    cursor = Math.max(0, Math.min(model.steps.length - 1, cursor + delta));
+    render();
+    if (soundBox.checked) speak(model.steps[cursor].say, () => {});
+  }
+  function loadVoices() {
+    if (!synth) {
+      voiceSel.innerHTML = '<option>此浏览器不能朗读</option>';
+      document.getElementById('voiceHint').textContent = '仍可看字幕和步骤。';
+      return;
+    }
+    const all = synth.getVoices();
+    voices = all.filter(v => /^zh/i.test(v.lang) || /Chinese|中文|普通话|Huihui|Yaoyao|Kangkang|Xiaoxiao|Yunxi/i.test(v.name));
+    if (!voices.length) voices = all;
+    const saved = store.get('leap-mul-voice', '');
+    const preferred =
+      voices.find(v => v.voiceURI === saved) ||
+      voices.find(v => /Yaoyao/i.test(v.name)) ||
+      voices.find(v => /Kangkang/i.test(v.name)) ||
+      voices.find(v => /zh-CN/i.test(v.lang)) ||
+      voices[0];
+    voiceSel.innerHTML = voices.map(v =>
+      `<option value="${v.voiceURI.replace(/"/g, '&quot;')}">${v.name}（${v.lang}）</option>`).join('');
+    if (preferred) voiceSel.value = preferred.voiceURI;
+    document.getElementById('voiceHint').textContent = all.some(v => /^zh/i.test(v.lang))
+      ? '可以在这里换讲解声音。'
+      : '这台设备没有找到中文语音，朗读可能不准确。';
+  }
+
+  document.getElementById('examples').innerHTML = EXAMPLES.map(([a, b]) =>
+    `<button type="button" data-a="${a}" data-b="${b}">${a} ÷ ${b}</button>`).join('');
+  document.getElementById('examples').onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    document.getElementById('topNum').value = b.dataset.a;
+    document.getElementById('botNum').value = b.dataset.b;
+    load(true);
+  };
+  document.getElementById('build').onclick = () => load(true);
+  document.getElementById('topNum').addEventListener('keydown', e => { if (e.key === 'Enter') load(true); });
+  document.getElementById('botNum').addEventListener('keydown', e => { if (e.key === 'Enter') load(true); });
+  playBtn.onclick = () => {
+    if (playing) { pause(); return; }
+    if (cursor >= model.steps.length - 1) cursor = 0;
+    status.textContent = '';
+    playFromHere();
+  };
+  document.getElementById('next').onclick = () => go(1);
+  document.getElementById('back').onclick = () => go(-1);
+  document.getElementById('reset').onclick = () => load(false);
+  document.getElementById('tryVoice').onclick = () => {
+    pause();
+    const was = soundBox.checked;
+    soundBox.checked = true;
+    speak('你好，我来讲解除法和试商。', () => { soundBox.checked = was; });
+  };
+  voiceSel.onchange = () => { store.set('leap-mul-voice', voiceSel.value); pause(); };
+  soundBox.onchange = () => { if (!soundBox.checked && synth) synth.cancel(); };
+  loadVoices();
+  if (synth) synth.onvoiceschanged = loadVoices;
+
+  renderHeader();
+  load(false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>分数讲解：上下约分 · 袋鼠跃级</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="engine/style.css">
+<style>
+  .lead { margin: 0; color: var(--muted); max-width: 56ch; }
+  .tools-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
+  @media (max-width: 560px) { .tools-row { grid-template-columns: 1fr 1fr; } }
+  .tools-row label, .voicebar label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .tools-row input {
+    font: inherit; font-size: 22px; font-family: var(--font-display); font-weight: 700;
+    padding: 8px 10px; border: 2px solid var(--line); border-radius: 12px; width: 100%; background: #fff;
+  }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; }
+  .examples button {
+    border: 2px solid var(--line); background: #fff; border-radius: 999px;
+    padding: 6px 12px; font-family: var(--font-display); font-weight: 700;
+  }
+  .examples button[aria-pressed="true"], .examples button:hover { border-color: var(--roo); background: var(--roo-soft); }
+  .voicebar {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: end;
+    background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 12px 14px;
+  }
+  .voicebar select {
+    font: inherit; padding: 7px 10px; border: 2px solid var(--line); border-radius: 12px;
+    background: #fff; max-width: 260px;
+  }
+  .voicebar .hint { font-size: 13px; color: var(--muted); align-self: center; }
+  .voicebar .sound-toggle {
+    display: flex; flex-direction: row; align-items: center; gap: 6px;
+    align-self: center; color: var(--ink); font-size: 15px; white-space: nowrap;
+  }
+  .voicebar .sound-toggle input { width: 18px; height: 18px; }
+
+  .lesson-screen { background: var(--sky); border: 2px solid var(--line); border-radius: 22px; padding: 14px 14px 12px; }
+  .screen-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: #fff; border-radius: 16px; padding: 8px 14px; margin-bottom: 12px; border: 2px solid var(--line);
+  }
+  .screen-head strong { font-family: var(--font-display); color: var(--roo); font-size: 22px; }
+  .screen-head span { font-family: var(--font-display); font-weight: 700; color: var(--muted); }
+  .screen-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(220px, 1fr); gap: 12px; }
+  @media (max-width: 680px) { .screen-body { grid-template-columns: 1fr; } }
+  .lesson-board, .side {
+    border-radius: 20px; min-height: 390px;
+  }
+  .lesson-board {
+    background: repeating-linear-gradient(#fffef6, #fffef6 31px, #f3e6c8 32px);
+    border: 3px solid #e4d2b0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 16px;
+  }
+  .side {
+    background: #fff; border: 2px solid var(--line);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    gap: 10px; padding: 16px; text-align: center;
+  }
+  .side .line { font-family: var(--font-display); font-weight: 800; font-size: clamp(22px, 3.2vw, 30px); }
+  .side .line.accent { color: var(--roo); }
+  .side .small { font-size: 15px; color: var(--muted); }
+
+  .chain { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+  .frac {
+    display: inline-grid; justify-items: center; font-family: var(--font-display); font-weight: 800;
+    font-size: clamp(36px, 6vw, 56px); line-height: 1; font-variant-numeric: tabular-nums;
+  }
+  .frac .num, .frac .den { padding: 4px 12px; border-radius: 10px; }
+  .frac .den { border-top: 4px solid var(--ink); }
+  .frac.hot .num, .frac.hot .den { background: #ffe08a; }
+  .frac.done .num, .frac.done .den { color: var(--gum); }
+  .frac.done .den { border-top-color: var(--gum); }
+  .frac.fresh { animation: pop .35s ease-out; }
+  @keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+  .arrow {
+    font-family: var(--font-display); font-weight: 700; color: var(--roo); text-align: center; font-size: 15px;
+    display: grid; justify-items: center;
+  }
+  .arrow b { font-size: 30px; line-height: 1; }
+
+  .bars { display: grid; gap: 10px; width: min(100%, 420px); }
+  .bar-row { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: center; }
+  .bar-row span { font-family: var(--font-display); font-weight: 700; text-align: right; }
+  .bar { display: flex; height: 38px; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; background: #fff; }
+  .bar i { flex: 1; border-right: 1px solid #c9b894; }
+  .bar i:last-child { border-right: 0; }
+  .bar i.on { background: #f0a35e; }
+  .bar-row.group .bar i.on { background: #79b8d8; }
+  .bar-note { text-align: center; color: var(--muted); font-size: 14px; }
+
+  .title-card {
+    min-height: 390px; display: grid; place-items: center; text-align: center;
+    background: #fffef6; border: 3px solid #e4d2b0; border-radius: 20px; padding: 20px;
+  }
+  .title-card h3 { font-family: var(--font-display); font-size: clamp(30px, 5.5vw, 50px); color: var(--roo); margin: 0 0 18px; }
+  .title-card p { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 5vw, 46px); margin: 0; }
+
+  .summary {
+    min-height: 390px; background: #fffef6; border: 3px solid #e4d2b0; border-radius: 20px;
+    padding: 22px; display: grid; align-content: center; gap: 16px;
+  }
+  .summary-row { display: grid; grid-template-columns: 54px 1fr; gap: 12px; align-items: center; }
+  .summary-row b.num {
+    width: 50px; height: 50px; border-radius: 50%; background: var(--roo); color: #fff;
+    display: grid; place-items: center; font-family: var(--font-display); font-size: 24px;
+  }
+  .summary-row h4 { margin: 0; font-family: var(--font-display); font-size: 26px; }
+  .summary-row p { margin: 2px 0 0; color: var(--muted); }
+  .subtitle {
+    margin-top: 12px; background: var(--ink); color: #fff; border-radius: 16px; padding: 12px 16px;
+    text-align: center; font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(18px, 3vw, 24px); min-height: 2.6em;
+  }
+  .progress { display: flex; gap: 5px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+  .progress i { width: 12px; height: 12px; border-radius: 50%; background: #c9d8e4; }
+  .progress i.done { background: var(--gum); }
+  .progress i.now { background: var(--roo); transform: scale(1.25); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+  .controls label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .status { text-align: center; color: var(--muted); font-size: 14px; margin: 0; min-height: 1.4em; }
+  @media (prefers-reduced-motion: reduce) { .frac.fresh { animation: none; } }
+</style>
+</head>
+<body data-root="">
+<div class="wrap">
+  <header class="top" id="top"></header>
+  <main class="wrap" id="app" style="width:100%">
+    <section class="hero">
+      <div>
+        <h2>分数讲解：上下约分</h2>
+        <p class="lead">约分就是把分子和分母同时除以同一个数。网页一步一步讲解，并画出分数条。可以暂停、回看，也可以换成自己的分数。</p>
+      </div>
+      <svg class="roo-big" viewBox="0 0 64 64" aria-hidden="true"><use href="#roo"/></svg>
+    </section>
+
+    <div class="tools-row">
+      <label>分子
+        <input id="topNum" type="number" min="0" max="999" value="12" inputmode="numeric">
+      </label>
+      <label>分母
+        <input id="botNum" type="number" min="1" max="999" value="18" inputmode="numeric">
+      </label>
+      <button class="btn next" id="build" type="button">讲解这个分数</button>
+    </div>
+    <div class="examples" id="examples"></div>
+
+    <div class="voicebar">
+      <label>讲解声音
+        <select id="voice"></select>
+      </label>
+      <button class="btn ghost" id="tryVoice" type="button">试听声音</button>
+      <label class="sound-toggle"><input id="sound" type="checkbox" checked> 朗读讲解</label>
+      <span class="hint" id="voiceHint"></span>
+    </div>
+
+    <section class="lesson-screen" aria-live="polite">
+      <div class="screen-head">
+        <strong>袋鼠跃级</strong>
+        <span id="stepName">上下约分</span>
+      </div>
+      <div id="screen"></div>
+      <div class="subtitle" id="subtitle"></div>
+      <div class="progress" id="progress" aria-hidden="true"></div>
+    </section>
+
+    <div class="controls">
+      <button class="btn next" id="play" type="button">▶ 播放讲解</button>
+      <button class="btn ghost" id="back" type="button">上一步</button>
+      <button class="btn ghost" id="next" type="button">下一步</button>
+      <button class="btn ghost" id="reset" type="button">从头开始</button>
+      <label>语速
+        <input id="rate" type="range" min="0.6" max="1.3" step="0.1" value="0.9">
+      </label>
+    </div>
+    <p class="status" id="status"></p>
+
+    <p class="note">
+      <a href="index.html">回到地图</a>
+      · <a href="mul-lesson.html">笔算乘法讲解</a>
+      · <a href="div-lesson.html">除法讲解</a>
+    </p>
+  </main>
+</div>
+<script src="engine/core.js"></script>
+<script>
+(() => {
+  const EXAMPLES = [[12, 18], [6, 8], [15, 25], [24, 36], [9, 12], [7, 10]];
+
+  const screen = document.getElementById('screen');
+  const subtitle = document.getElementById('subtitle');
+  const stepName = document.getElementById('stepName');
+  const playBtn = document.getElementById('play');
+  const voiceSel = document.getElementById('voice');
+  const soundBox = document.getElementById('sound');
+  const status = document.getElementById('status');
+
+  let model = null;
+  let cursor = 0;
+  let playing = false;
+  let timer = null;
+  let speakToken = 0;
+  let voices = [];
+  const synth = window.speechSynthesis;
+
+  function clamp(v, lo, hi, fallback) {
+    let n = Math.trunc(Number(v));
+    if (!Number.isFinite(n)) n = fallback;
+    return Math.max(lo, Math.min(hi, n));
+  }
+  function gcd(a, b) {
+    while (b) [a, b] = [b, a % b];
+    return a;
+  }
+  function factors(n) {
+    const out = [];
+    for (let i = 1; i <= n; i++) if (n % i === 0) out.push(i);
+    return out;
+  }
+  function smallestCommon(a, b) {
+    const g = gcd(a, b);
+    if (g <= 1) return 1;
+    for (let d = 2; d <= g; d++) if (g % d === 0) return d;
+    return g;
+  }
+  function fracName(n, d) {
+    return `${d}分之${n}`;
+  }
+
+  function build(num, den) {
+    const steps = [];
+    const chain = [{ n: num, d: den, by: null }];
+    const g = gcd(num, den);
+    const simpN = num / g;
+    const simpD = den / g;
+
+    steps.push({
+      view: 'title',
+      title: '分数讲解：上下约分',
+      big: `例题：${num}/${den}`,
+      sub: `今天学习约分。把 ${fracName(num, den)} 约成最简分数。`,
+      say: `今天我们学习分数的约分。把${fracName(num, den)}约成最简分数。`,
+      stepName: '上下约分'
+    });
+
+    const base = () => ({ chain: structuredClone(chain), num, den });
+
+    steps.push({
+      ...base(),
+      bars: true,
+      hot: 0,
+      sub: `${num}/${den} 读作${fracName(num, den)}。分母 ${den} 表示平均分成 ${den} 份，分子 ${num} 表示取其中 ${num} 份。`,
+      say: `${fracName(num, den)}。下面的${den}是分母，表示把整体平均分成${den}份。上面的${num}是分子，表示取其中的${num}份。`,
+      side: [`上面：分子 ${num}`, `下面：分母 ${den}`],
+      stepName: '认识这个分数'
+    });
+
+    if (num === 0) {
+      steps.push({
+        ...base(), done: 0,
+        sub: `0/${den} = 0。分子是 0 的分数等于 0。`,
+        say: `分子是零，这个分数等于零。`,
+        side: [`0/${den} = 0`], sideAccent: true,
+        stepName: '分子是 0'
+      });
+    } else {
+      const fn = factors(num);
+      const fd = factors(den);
+      const common = fn.filter(x => fd.includes(x));
+      steps.push({
+        ...base(),
+        hot: 0,
+        sub: `${num} 的因数：${fn.join('、')}。${den} 的因数：${fd.join('、')}。`,
+        say: `先找分子和分母的因数。${num}的因数有${fn.join('、')}。${den}的因数有${fd.join('、')}。`,
+        side: [`${num} 的因数：${fn.join('、')}`, `${den} 的因数：${fd.join('、')}`],
+        stepName: '找因数'
+      });
+      steps.push({
+        ...base(),
+        hot: 0,
+        sub: common.length > 1
+          ? `分子和分母的公因数：${common.join('、')}。1 以外还有公因数，所以可以约分。`
+          : `分子和分母的公因数只有 1，所以 ${num}/${den} 已经是最简分数。`,
+        say: common.length > 1
+          ? `它们共同的因数，也就是公因数，有${common.join('、')}。除了1，还有别的公因数，所以可以约分。`
+          : `它们的公因数只有1。分子和分母不能同时除以比1大的同一个数，所以${fracName(num, den)}已经是最简分数。`,
+        side: [`公因数：${common.join('、')}`],
+        sideAccent: true,
+        stepName: '找公因数'
+      });
+
+      while (true) {
+        const cur = chain[chain.length - 1];
+        const by = smallestCommon(cur.n, cur.d);
+        if (by <= 1) break;
+        const nn = cur.n / by;
+        const nd = cur.d / by;
+        steps.push({
+          ...base(),
+          hot: chain.length - 1,
+          sub: `${cur.n} 和 ${cur.d} 都能被 ${by} 整除。上面和下面同时除以 ${by}。`,
+          say: `${cur.n}和${cur.d}都能被${by}整除。约分时，分子和分母要同时除以同一个数。我们把上面和下面同时除以${by}。`,
+          side: [`上面：${cur.n} ÷ ${by} = ${nn}`, `下面：${cur.d} ÷ ${by} = ${nd}`],
+          stepName: '上下同时除'
+        });
+        chain.push({ n: nn, d: nd, by });
+        const more = smallestCommon(nn, nd) > 1;
+        steps.push({
+          ...base(),
+          hot: chain.length - 1,
+          fresh: chain.length - 1,
+          bars: true,
+          group: { from: chain[0], by: chain[0].n / nn },
+          sub: `${cur.n}/${cur.d} 上下同时除以 ${by}，得到 ${nn}/${nd}。${more ? `${nn} 和 ${nd} 还能同时除以同一个数，继续约分。` : ''}`,
+          say: `${cur.n}除以${by}等于${nn}，${cur.d}除以${by}等于${nd}。所以得到${fracName(nn, nd)}。${more ? `${nn}和${nd}还能同时除以同一个数，我们继续约分。` : ''}`,
+          side: [`${cur.n}/${cur.d} = ${nn}/${nd}`, '上下除以同一个数，分数的大小不变'],
+          sideAccent: true,
+          stepName: '得到约分后的分数'
+        });
+      }
+
+      const simplest = chain.length === 1;
+      steps.push({
+        ...base(),
+        done: chain.length - 1,
+        bars: true,
+        sub: simplest
+          ? `${num}/${den} 已经是最简分数。`
+          : `${num}/${den} 约到最简是 ${simpN}/${simpD}。${simpN} 和 ${simpD} 的公因数只有 1。`,
+        say: simplest
+          ? `${fracName(num, den)}已经是最简分数。`
+          : `现在${simpN}和${simpD}的公因数只有1，不能再约分。所以${fracName(num, den)}约到最简，等于${fracName(simpN, simpD)}。`,
+        side: [simplest ? `${num}/${den} 是最简分数` : `${num}/${den} = ${simpN}/${simpD}`, '最简分数'],
+        sideAccent: true,
+        stepName: '最简分数'
+      });
+
+      if (!simplest) {
+        steps.push({
+          ...base(),
+          done: chain.length - 1,
+          sub: `检查：${simpN} × ${g} = ${num}，${simpD} × ${g} = ${den}。上下同时乘同一个数，又回到 ${num}/${den}。`,
+          say: `我们来检查一下。${simpN}乘${g}等于${num}，${simpD}乘${g}等于${den}。上下同时乘${g}，又回到${fracName(num, den)}。这说明两个分数一样大。`,
+          side: ['检查', `${simpN} × ${g} = ${num}`, `${simpD} × ${g} = ${den}`],
+          sideAccent: true,
+          stepName: '检查'
+        });
+      }
+    }
+
+    steps.push({
+      view: 'summary',
+      say: '记住约分的方法。第一，找分子和分母的公因数。第二，上面和下面同时除以同一个公因数。第三，一直约到公因数只有1，就是最简分数。',
+      sub: '约分：分子和分母同时除以同一个数，分数大小不变。',
+      stepName: '约分的方法'
+    });
+    return { num, den, steps };
+  }
+
+  function fracHtml(f, cls) {
+    return `<div class="frac ${cls}"><span class="num">${f.n}</span><span class="den">${f.d}</span></div>`;
+  }
+
+  function barHtml(n, d, label, group) {
+    if (d > 60 || d < 1) return '';
+    let cells = '';
+    for (let i = 0; i < d; i++) cells += `<i class="${i < n ? 'on' : ''}"></i>`;
+    return `<div class="bar-row${group ? ' group' : ''}"><span>${label}</span><div class="bar">${cells}</div></div>`;
+  }
+
+  function render() {
+    const s = model.steps[cursor];
+    stepName.textContent = s.stepName || '';
+    subtitle.textContent = s.sub;
+    document.getElementById('progress').innerHTML = model.steps.map((_, i) =>
+      `<i class="${i < cursor ? 'done' : i === cursor ? 'now' : ''}"></i>`).join('');
+
+    if (s.view === 'title') {
+      screen.innerHTML = `<div class="title-card"><div><h3>${s.title}</h3><p>${s.big}</p></div></div>`;
+      return;
+    }
+    if (s.view === 'summary') {
+      screen.innerHTML = `<div class="summary">
+        <div class="summary-row"><b class="num">①</b><div><h4>找公因数</h4><p>找出分子和分母都能整除的数。</p></div></div>
+        <div class="summary-row"><b class="num">②</b><div><h4>上下同时除</h4><p>分子和分母同时除以同一个公因数。</p></div></div>
+        <div class="summary-row"><b class="num">③</b><div><h4>约到最简</h4><p>分子和分母的公因数只有 1，就是最简分数。</p></div></div>
+      </div>`;
+      return;
+    }
+
+    let chain = '<div class="chain">';
+    s.chain.forEach((f, i) => {
+      if (i > 0) chain += `<div class="arrow"><span>上下 ÷ ${f.by}</span><b>→</b></div>`;
+      let cls = '';
+      if (s.hot === i) cls += ' hot';
+      if (s.done === i) cls += ' done';
+      if (s.fresh === i) cls += ' fresh';
+      chain += fracHtml(f, cls);
+    });
+    chain += '</div>';
+
+    let bars = '';
+    if (s.bars) {
+      const first = s.chain[0];
+      const last = s.chain[s.chain.length - 1];
+      bars = '<div class="bars">';
+      bars += barHtml(first.n, first.d, `${first.n}/${first.d}`);
+      if (s.chain.length > 1 && (last.n !== first.n || last.d !== first.d)) {
+        bars += barHtml(last.n, last.d, `${last.n}/${last.d}`, true);
+      }
+      bars += '</div>';
+      if (first.d > 60) bars += '<div class="bar-note">分母较大，这里不画分数条。</div>';
+      else if (first.n > first.d) bars += '<div class="bar-note">分子比分母大，分数条只画出分母以内的部分。</div>';
+    }
+
+    const side = (s.side || []).map((line, i) =>
+      `<div class="line${s.sideAccent && i === s.side.length - 1 ? ' accent' : ''}">${line}</div>`).join('');
+    screen.innerHTML = `<div class="screen-body"><div class="lesson-board">${chain}${bars}</div><div class="side">${side}</div></div>`;
+  }
+
+  function stopSpeech() {
+    speakToken++;
+    clearTimeout(timer);
+    if (synth) synth.cancel();
+  }
+  function setPlaying(on) {
+    playing = on;
+    playBtn.textContent = on ? '❚❚ 暂停' : '▶ 播放讲解';
+  }
+  function chosenVoice() {
+    return voices.find(v => v.voiceURI === voiceSel.value) || null;
+  }
+  function speak(text, onEnd) {
+    const token = ++speakToken;
+    if (!soundBox.checked || !synth || typeof SpeechSynthesisUtterance === 'undefined') {
+      const ms = Math.max(2200, text.length * 230 / Number(document.getElementById('rate').value));
+      timer = setTimeout(() => { if (token === speakToken) onEnd(); }, ms);
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(text);
+    const v = chosenVoice();
+    if (v) u.voice = v;
+    u.lang = v ? v.lang : 'zh-CN';
+    u.rate = Number(document.getElementById('rate').value);
+    let finished = false;
+    const finish = () => {
+      if (finished || token !== speakToken) return;
+      finished = true;
+      clearTimeout(timer);
+      onEnd();
+    };
+    u.onend = finish;
+    u.onerror = finish;
+    timer = setTimeout(finish, Math.max(4000, text.length * 450) + 3000);
+    synth.speak(u);
+  }
+  function playFromHere() {
+    setPlaying(true);
+    const run = () => {
+      if (!playing) return;
+      render();
+      speak(model.steps[cursor].say, () => {
+        if (!playing) return;
+        if (cursor >= model.steps.length - 1) {
+          setPlaying(false);
+          status.textContent = '讲解结束。可以点“从头开始”再听一遍。';
+          return;
+        }
+        timer = setTimeout(() => { cursor++; run(); }, 450);
+      });
+    };
+    run();
+  }
+  function pause() { stopSpeech(); setPlaying(false); }
+
+  function load(autoplay) {
+    pause();
+    const num = clamp(document.getElementById('topNum').value, 0, 999, 12);
+    const den = clamp(document.getElementById('botNum').value, 1, 999, 18);
+    document.getElementById('topNum').value = num;
+    document.getElementById('botNum').value = den;
+    model = build(num, den);
+    cursor = 0;
+    status.textContent = '';
+    render();
+    document.querySelectorAll('#examples button').forEach(b => {
+      b.setAttribute('aria-pressed', +b.dataset.a === num && +b.dataset.b === den ? 'true' : 'false');
+    });
+    if (autoplay) playFromHere();
+  }
+  function go(delta) {
+    pause();
+    cursor = Math.max(0, Math.min(model.steps.length - 1, cursor + delta));
+    render();
+    if (soundBox.checked) speak(model.steps[cursor].say, () => {});
+  }
+  function loadVoices() {
+    if (!synth) {
+      voiceSel.innerHTML = '<option>此浏览器不能朗读</option>';
+      document.getElementById('voiceHint').textContent = '仍可看字幕和步骤。';
+      return;
+    }
+    const all = synth.getVoices();
+    voices = all.filter(v => /^zh/i.test(v.lang) || /Chinese|中文|普通话|Huihui|Yaoyao|Kangkang|Xiaoxiao|Yunxi/i.test(v.name));
+    if (!voices.length) voices = all;
+    const saved = store.get('leap-mul-voice', '');
+    const preferred =
+      voices.find(v => v.voiceURI === saved) ||
+      voices.find(v => /Yaoyao/i.test(v.name)) ||
+      voices.find(v => /Kangkang/i.test(v.name)) ||
+      voices.find(v => /zh-CN/i.test(v.lang)) ||
+      voices[0];
+    voiceSel.innerHTML = voices.map(v =>
+      `<option value="${v.voiceURI.replace(/"/g, '&quot;')}">${v.name}（${v.lang}）</option>`).join('');
+    if (preferred) voiceSel.value = preferred.voiceURI;
+    document.getElementById('voiceHint').textContent = all.some(v => /^zh/i.test(v.lang))
+      ? '可以在这里换讲解声音。'
+      : '这台设备没有找到中文语音，朗读可能不准确。';
+  }
+
+  document.getElementById('examples').innerHTML = EXAMPLES.map(([a, b]) =>
+    `<button type="button" data-a="${a}" data-b="${b}">${a}/${b}</button>`).join('');
+  document.getElementById('examples').onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    document.getElementById('topNum').value = b.dataset.a;
+    document.getElementById('botNum').value = b.dataset.b;
+    load(true);
+  };
+  document.getElementById('build').onclick = () => load(true);
+  document.getElementById('topNum').addEventListener('keydown', e => { if (e.key === 'Enter') load(true); });
+  document.getElementById('botNum').addEventListener('keydown', e => { if (e.key === 'Enter') load(true); });
+  playBtn.onclick = () => {
+    if (playing) { pause(); return; }
+    if (cursor >= model.steps.length - 1) cursor = 0;
+    status.textContent = '';
+    playFromHere();
+  };
+  document.getElementById('next').onclick = () => go(1);
+  document.getElementById('back').onclick = () => go(-1);
+  document.getElementById('reset').onclick = () => load(false);
+  document.getElementById('tryVoice').onclick = () => {
+    pause();
+    const was = soundBox.checked;
+    soundBox.checked = true;
+    speak('你好，我来讲解分数的约分。', () => { soundBox.checked = was; });
+  };
+  voiceSel.onchange = () => { store.set('leap-mul-voice', voiceSel.value); pause(); };
+  soundBox.onchange = () => { if (!soundBox.checked && synth) synth.cancel(); };
+  loadVoices();
+  if (synth) synth.onvoiceschanged = loadVoices;
+
+  renderHeader();
+  load(false);
+})();
+</script>
+</body>
+</html>

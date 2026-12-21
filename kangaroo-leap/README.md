@@ -45,6 +45,12 @@ Higher-grade track for **四年级 / Grade 4**. Companion to `kangaroo-hop` (G3)
 - `series/div2.html` 除法营 4：三位数除以一位数
 - `series/div2b.html` 除法营 5：更难余数与两步
 - `series/div2c.html` 除法营 6：除以整十与两位数
+- `div-demo.html` 除法竖式动态演示（除、乘、减、落下，并说明试商）
+- `year5-calc.html` Year 5 笔算：乘以两位数、最多四位数除以一位数、试商
+- `mul-lesson.html` 网页讲解：笔算乘法，乘以两位数（中文朗读，可暂停、回看）
+- `div-lesson.html` 网页讲解：除法，短除法与试商（中文朗读，可暂停、回看）
+- `frac-lesson.html` 网页讲解：分数，上下约分（中文朗读，可暂停、回看）
+- `videos/乘法-乘以两位数-中文.mp4` 中文讲解视频：笔算乘以两位数
 
 在线：https://wenxiuxie.github.io/mk/kangaroo-leap/
 

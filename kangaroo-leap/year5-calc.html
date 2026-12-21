@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Year 5 笔算：乘法、除法与试商 · 袋鼠跃级</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="engine/style.css">
+<style>
+  .demo-lead { margin: 0; color: var(--muted); max-width: 58ch; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tabs button {
+    border: 2px solid var(--line); background: #fff; border-radius: 999px;
+    padding: 8px 14px; font-family: var(--font-display); font-weight: 800;
+  }
+  .tabs button[aria-selected="true"] { background: var(--roo); border-color: var(--roo); color: #fff; }
+  .panel[hidden] { display: none !important; }
+  .panel { display: flex; flex-direction: column; gap: 14px; }
+  .lesson {
+    background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 14px 16px;
+  }
+  .lesson h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 20px; }
+  .lesson p { margin: 4px 0; }
+  .lesson ol { margin: 6px 0 0; padding-left: 1.3em; }
+  .demo-tools {
+    display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end;
+  }
+  @media (max-width: 560px) { .demo-tools { grid-template-columns: 1fr 1fr; } }
+  .demo-tools label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .demo-tools input[type="number"] {
+    font: inherit; font-size: 22px; font-family: var(--font-display); font-weight: 700;
+    padding: 8px 10px; border: 2px solid var(--line); border-radius: 12px; width: 100%; background: #fff;
+  }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; }
+  .examples button, .guesses button {
+    border: 2px solid var(--line); background: #fff; border-radius: 999px;
+    padding: 6px 12px; font-family: var(--font-display); font-weight: 700;
+  }
+  .examples button:hover, .examples button[aria-pressed="true"] { border-color: var(--roo); background: var(--roo-soft); }
+  .stage {
+    background: repeating-linear-gradient(#fffef6, #fffef6 27px, #f3e6c8 28px);
+    border: 2px solid #e4d2b0; border-radius: 22px; padding: 18px 12px 16px;
+    box-shadow: 0 8px 0 #e0c89a; overflow-x: auto;
+  }
+  .gridcalc {
+    display: grid; justify-content: center;
+    font-family: var(--font-display); font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(26px, 6vw, 42px); line-height: 1;
+    min-width: max-content; margin: 8px auto 0;
+  }
+  .c {
+    width: 1.15em; height: 1.25em; display: grid; place-items: center; position: relative;
+  }
+  .c.op { color: var(--roo); }
+  .c.line { border-top: 3px solid var(--ink); height: .3em; margin-top: .08em; }
+  .c.p1 { color: #8a4d16; }
+  .c.p2 { color: #1f6f9a; }
+  .c.shift { color: #1f6f9a; opacity: .75; }
+  .c.sum { color: var(--gum); }
+  .c.hot { background: #ffe08a; border-radius: 8px; }
+  .c.fresh { animation: writeIn .38s ease-out; }
+  .c.carry {
+    position: absolute; top: -.15em; font-size: .42em; color: var(--berry); font-weight: 800;
+  }
+  .c.q { color: #1f6f9a; }
+  .c.hook { border-right: 4px solid var(--ink); border-top: 4px solid var(--ink); width: .5em; margin-top: .08em; }
+  .c.over { border-top: 4px solid var(--ink); }
+  .c .rem {
+    position: absolute; left: -.08em; top: -.28em;
+    font-size: .42em; color: var(--berry); font-weight: 800;
+  }
+  @keyframes writeIn {
+    from { transform: translateY(-10px) scale(.65); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  .caption { margin: 14px 0 0; min-height: 3.6em; font-size: 1.06rem; text-align: center; }
+  .caption strong { color: var(--roo); font-family: var(--font-display); }
+  .why {
+    margin: 8px auto 0; max-width: 46ch; text-align: center;
+    background: #fff; border: 2px dashed #e0c89a; border-radius: 14px; padding: 10px 12px;
+  }
+  .done-box { margin: 6px 0 0; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+  .speed { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+  .mults { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .mult {
+    min-width: 92px; border: 2px solid var(--line); background: #fff; border-radius: 12px;
+    padding: 8px; text-align: center; font-family: var(--font-display); font-weight: 700;
+  }
+  .mult small { display: block; font-family: var(--font-body); font-weight: 500; color: var(--muted); font-size: 12px; }
+  .mult.fit { border-color: var(--gum); background: var(--gum-soft); }
+  .mult.best { border-color: var(--gum); background: var(--gum); color: #fff; box-shadow: 0 4px 0 #1f6b4f; }
+  .mult.best small { color: #fff; }
+  .mult.over { border-color: #efb4bf; background: var(--berry-soft); color: #8d3042; }
+  .guesses { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .guesses button.good { background: var(--gum); color: #fff; border-color: var(--gum); }
+  .guesses button.bad { background: var(--berry-soft); border-color: var(--berry); }
+  .feedback { min-height: 3.2em; text-align: center; font-size: 1.05rem; margin: 4px 0; }
+  .rule {
+    background: var(--roo-soft); border-radius: 14px; padding: 10px 14px;
+    font-family: var(--font-display); font-weight: 700; text-align: center;
+  }
+  @media (prefers-reduced-motion: reduce) { .c.fresh { animation: none; } }
+</style>
+</head>
+<body data-root="">
+<div class="wrap">
+  <header class="top" id="top"></header>
+  <main class="wrap" id="app" style="width:100%">
+    <section class="hero">
+      <div>
+        <h2><span class="en">Year 5 written methods and trial quotients</span><span class="zh">Year 5 笔算：乘法、除法与试商</span></h2>
+        <p class="demo-lead"><span class="en">Watch long multiplication by a two-digit number, short division of up to four digits by one digit, and how to choose each quotient digit.</span><span class="zh">看笔算乘以两位数、最多四位数除以一位数，以及商的每一位是怎样试出来的。</span></p>
+      </div>
+      <svg class="roo-big" viewBox="0 0 64 64" aria-hidden="true"><use href="#roo"/></svg>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-mul" aria-selected="true" data-tab="mul"><span class="en">Multiply by 2 digits</span><span class="zh">笔算乘以两位数</span></button>
+      <button type="button" role="tab" id="tab-div" aria-selected="false" data-tab="div"><span class="en">Divide by 1 digit</span><span class="zh">四位数除以一位数</span></button>
+      <button type="button" role="tab" id="tab-try" aria-selected="false" data-tab="try"><span class="en">Trial quotient</span><span class="zh">试商</span></button>
+    </div>
+
+    <!-- Multiplication -->
+    <section class="panel" id="panel-mul" role="tabpanel">
+      <div class="lesson">
+        <h3><span class="en">Long multiplication by a two-digit number</span><span class="zh">笔算：乘以两位数（长乘法）</span></h3>
+        <ol>
+          <li><span class="en">Multiply the top number by the ones digit of the bottom number.</span><span class="zh">先用下面这个数的个位，去乘上面的数。</span></li>
+          <li><span class="en">Multiply the top number by the tens digit. That digit is worth tens, so put a 0 in the ones place.</span><span class="zh">再用下面这个数的十位去乘。十位表示几个十，所以这一行的个位先写 0。</span></li>
+          <li><span class="en">Add the two rows.</span><span class="zh">把两行加起来。</span></li>
+        </ol>
+      </div>
+      <div class="demo-tools">
+        <label><span class="en">Top number</span><span class="zh">上面的数</span>
+          <input id="m-top" type="number" min="0" max="9999" value="124" inputmode="numeric"></label>
+        <label><span class="en">Two-digit multiplier</span><span class="zh">两位数乘数</span>
+          <input id="m-bot" type="number" min="10" max="99" value="26" inputmode="numeric"></label>
+        <button class="btn next" id="m-build" type="button"><span class="en">Show this problem</span><span class="zh">列出这道题</span></button>
+      </div>
+      <div class="examples" id="m-examples"></div>
+      <section class="lesson">
+        <h3><span class="en">Video lesson in Chinese</span><span class="zh">中文讲解视频</span></h3>
+        <video controls preload="metadata" playsinline style="width:100%;border-radius:16px;background:#1f2b3a" src="videos/乘法-乘以两位数-中文.mp4"></video>
+        <p style="margin:10px 0 0"><a class="btn next" href="mul-lesson.html"><span class="en">Open the spoken lesson page</span><span class="zh">打开网页讲解</span></a></p>
+      </section>
+      <section class="stage" aria-live="polite">
+        <div class="gridcalc" id="m-board"></div>
+        <p class="caption" id="m-caption"></p>
+        <p class="done-box" id="m-result" hidden></p>
+      </section>
+      <div class="controls">
+        <button class="btn next" id="m-play" type="button"><span class="en">Play</span><span class="zh">播放</span></button>
+        <button class="btn ghost" id="m-back" type="button"><span class="en">Back</span><span class="zh">上一步</span></button>
+        <button class="btn ghost" id="m-step" type="button"><span class="en">Next step</span><span class="zh">下一步</span></button>
+        <button class="btn ghost" id="m-reset" type="button"><span class="en">Start over</span><span class="zh">重来</span></button>
+      </div>
+    </section>
+
+    <!-- Division -->
+    <section class="panel" id="panel-div" role="tabpanel" hidden>
+      <div class="lesson">
+        <h3><span class="en">Short division: up to four digits ÷ one digit</span><span class="zh">短除法：最多四位数 ÷ 一位数</span></h3>
+        <p><span class="en">Year 5 uses short division. Start from the left. For each part, ask how many times the divisor fits.</span><span class="zh">Year 5 用短除法。从左边开始。每一部分都问：除数在这里面有几个。</span></p>
+        <p><span class="en">If something is left over, write it small in front of the next digit.</span><span class="zh">如果有剩余，把余数写成小字，放在下一位数字前面。</span></p>
+        <p class="rule"><span class="en">Trial quotient: choose the largest multiple of the divisor that does not go over the number you are dividing.</span><span class="zh">试商：在除数的倍数里，找不超过当前这个数的最大一个。</span></p>
+      </div>
+      <div class="demo-tools">
+        <label><span class="en">Dividend, up to 4 digits</span><span class="zh">被除数，最多四位</span>
+          <input id="d-top" type="number" min="0" max="9999" value="432" inputmode="numeric"></label>
+        <label><span class="en">One-digit divisor</span><span class="zh">一位数除数</span>
+          <input id="d-bot" type="number" min="1" max="9" value="5" inputmode="numeric"></label>
+        <button class="btn next" id="d-build" type="button"><span class="en">Show this problem</span><span class="zh">列出这道题</span></button>
+      </div>
+      <div class="examples" id="d-examples"></div>
+      <section class="stage" aria-live="polite">
+        <div class="gridcalc" id="d-board"></div>
+        <p class="caption" id="d-caption"></p>
+        <div class="why" id="d-why" hidden></div>
+        <div class="mults" id="d-mults" style="margin-top:12px"></div>
+        <p class="done-box" id="d-result" hidden></p>
+      </section>
+      <div class="controls">
+        <button class="btn next" id="d-play" type="button"><span class="en">Play</span><span class="zh">播放</span></button>
+        <button class="btn ghost" id="d-back" type="button"><span class="en">Back</span><span class="zh">上一步</span></button>
+        <button class="btn ghost" id="d-step" type="button"><span class="en">Next step</span><span class="zh">下一步</span></button>
+        <button class="btn ghost" id="d-reset" type="button"><span class="en">Start over</span><span class="zh">重来</span></button>
+      </div>
+    </section>
+
+    <!-- Trial quotient -->
+    <section class="panel" id="panel-try" role="tabpanel" hidden>
+      <div class="lesson">
+        <h3><span class="en">How to try a quotient digit</span><span class="zh">试商：这一位商怎么定</span></h3>
+        <ol>
+          <li><span class="en">Look at the part being divided now.</span><span class="zh">先看现在要除的那一部分。</span></li>
+          <li><span class="en">Try a digit. Multiply it by the divisor.</span><span class="zh">试一个数，用它乘除数。</span></li>
+          <li><span class="en">If the product is bigger than that part, the trial is too big. Try a smaller digit.</span><span class="zh">如果积比这一部分大，就是试大了，改小一点。</span></li>
+          <li><span class="en">If the remainder is as big as the divisor or bigger, the trial is too small. Try a bigger digit.</span><span class="zh">如果剩下的数大于或等于除数，就是试小了，改大一点。</span></li>
+          <li><span class="en">The right digit gives a product that does not go over, and a remainder smaller than the divisor.</span><span class="zh">合适的一位：积不超过这一部分，剩下的数比除数小。</span></li>
+        </ol>
+      </div>
+      <div class="demo-tools">
+        <label><span class="en">Number being divided</span><span class="zh">现在要除的数</span>
+          <input id="t-num" type="number" min="0" max="999" value="99" inputmode="numeric"></label>
+        <label><span class="en">Divisor</span><span class="zh">除数</span>
+          <input id="t-div" type="number" min="1" max="99" value="13" inputmode="numeric"></label>
+        <button class="btn next" id="t-build" type="button"><span class="en">Show multiples</span><span class="zh">列出倍数</span></button>
+      </div>
+      <div class="examples" id="t-examples"></div>
+      <section class="stage" aria-live="polite">
+        <p class="rule" id="t-question"></p>
+        <p class="caption" style="min-height:0"><span class="en">Tap a digit you would try.</span><span class="zh">点一个你想试的商。</span></p>
+        <div class="guesses" id="t-guesses"></div>
+        <p class="feedback" id="t-feedback"></p>
+        <div class="mults" id="t-mults"></div>
+      </section>
+      <p class="note"><span class="en">999 ÷ 13 starts with 99 ÷ 13. Dividing by a two-digit number is a Year 6 method in England. Practising the trial here prepares for it.</span><span class="zh">999 ÷ 13 的第一步是看 99 ÷ 13。除数是两位数的除法在英格兰属于 Year 6。这里先练试商，为以后做准备。</span></p>
+    </section>
+
+    <p class="note">
+      <a href="index.html"><span class="en">Back to map</span><span class="zh">回到地图</span></a>
+      · <a href="div-demo.html"><span class="en">Long division animation</span><span class="zh">除法竖式演示</span></a>
+    </p>
+  </main>
+</div>
+<script src="engine/core.js"></script>
+<script>
+(() => {
+  const say = (en, zh) => {
+    const l = document.body.dataset.lang || 'both';
+    if (l === 'en') return en;
+    if (l === 'zh') return zh;
+    return `<span class="en">${en}</span><span class="zh">${zh}</span>`;
+  };
+  const clampInt = (v, lo, hi, fallback) => {
+    let n = Math.trunc(+v);
+    if (!Number.isFinite(n)) n = fallback;
+    return Math.min(hi, Math.max(lo, n));
+  };
+
+  function player(prefix, build, render) {
+    let model = null, cursor = 0, timer = null, playing = false;
+    const playBtn = document.getElementById(prefix + '-play');
+    const stop = () => {
+      playing = false;
+      clearTimeout(timer);
+      playBtn.innerHTML = '<span class="en">Play</span><span class="zh">播放</span>';
+    };
+    const paint = () => render(model, cursor);
+    const load = (auto) => {
+      stop();
+      model = build();
+      cursor = 0;
+      paint();
+      if (auto) toggle();
+    };
+    const next = () => {
+      if (cursor < model.steps.length - 1) { cursor++; paint(); }
+      else stop();
+    };
+    const toggle = () => {
+      if (playing) { stop(); return; }
+      if (cursor >= model.steps.length - 1) { cursor = 0; paint(); }
+      playing = true;
+      playBtn.innerHTML = '<span class="en">Pause</span><span class="zh">暂停</span>';
+      const tick = () => {
+        if (!playing) return;
+        if (cursor >= model.steps.length - 1) { stop(); return; }
+        next();
+        timer = setTimeout(tick, reduce ? 250 : 1500);
+      };
+      timer = setTimeout(tick, reduce ? 250 : 1500);
+    };
+    document.getElementById(prefix + '-build').onclick = () => load(true);
+    document.getElementById(prefix + '-step').onclick = () => { stop(); next(); };
+    document.getElementById(prefix + '-back').onclick = () => { stop(); if (cursor > 0) { cursor--; paint(); } };
+    document.getElementById(prefix + '-reset').onclick = () => load(false);
+    playBtn.onclick = toggle;
+    return {
+      load,
+      stop,
+      repaint: () => { if (model) paint(); },
+      get model() { return model; }
+    };
+  }
+
+  /* ---------- long multiplication ---------- */
+  const M_EX = [[124, 26], [342, 17], [256, 34], [1234, 23], [408, 15]];
+
+  function mulColumnSteps(top, digit) {
+    const ds = String(top).split('').map(Number);
+    const out = Array(ds.length).fill('');
+    const carries = Array(ds.length).fill(0);
+    const frames = [];
+    let carry = 0;
+    for (let i = ds.length - 1; i >= 0; i--) {
+      const raw = ds[i] * digit + carry;
+      const write = raw % 10;
+      const nextCarry = Math.floor(raw / 10);
+      out[i] = String(write);
+      carries.fill(0);
+      if (i > 0) carries[i - 1] = nextCarry;
+      frames.push({
+        digits: out.slice(),
+        carries: carries.slice(),
+        lead: i === 0 && nextCarry ? String(nextCarry) : '',
+        col: i,
+        text: [
+          `${ds[i]} × ${digit}${carry ? ' + ' + carry : ''} = ${raw}. Write ${write}${nextCarry ? ', carry ' + nextCarry : ''}.`,
+          `${ds[i]} × ${digit}${carry ? ' + ' + carry : ''} = ${raw}。写 ${write}${nextCarry ? '，进 ' + nextCarry : ''}。`
+        ]
+      });
+      carry = nextCarry;
+    }
+    const value = top * digit;
+    return { frames, value, text: String(value) };
+  }
+
+  function buildMul() {
+    const top = clampInt(document.getElementById('m-top').value, 0, 9999, 124);
+    let bot = clampInt(document.getElementById('m-bot').value, 10, 99, 26);
+    document.getElementById('m-top').value = top;
+    document.getElementById('m-bot').value = bot;
+    const ones = bot % 10;
+    const tens = Math.floor(bot / 10);
+    const width = String(top * bot).length + 1;
+    const steps = [];
+    const p1 = mulColumnSteps(top, ones);
+    const p2 = mulColumnSteps(top, tens);
+    const total = top * bot;
+
+    const base = () => ({
+      top, bot, width,
+      p1: null, p2: null, sum: null,
+      p1lead: '', p2lead: '',
+      carries1: [], carries2: [], sumCarry: [],
+      hot: '',
+      caption: ['', '']
+    });
+
+    let s = base();
+    s.caption = [
+      `Set out ${top} × ${bot}. ${bot} = ${tens * 10} + ${ones}.`,
+      `列出 ${top} × ${bot}。${bot} = ${tens * 10} + ${ones}。`
+    ];
+    steps.push(structuredClone(s));
+
+    s.hot = 'ones';
+    p1.frames.forEach(f => {
+      s.p1 = f.digits;
+      s.p1lead = f.lead;
+      s.carries1 = f.carries;
+      s.caption = [
+        `Ones digit ${ones}: ${f.text[0]}`,
+        `先乘个位 ${ones}：${f.text[1]}`
+      ];
+      steps.push(structuredClone(s));
+    });
+    s.p1 = String(p1.value).split('');
+    s.p1lead = '';
+    s.carries1 = [];
+    s.caption = [
+      `${top} × ${ones} = ${p1.value}. This is the first row.`,
+      `${top} × ${ones} = ${p1.value}。这是第一行。`
+    ];
+    steps.push(structuredClone(s));
+
+    s.hot = 'tens';
+    s.p2 = [''];
+    s.shiftZero = true;
+    s.caption = [
+      `Tens digit ${tens} means ${tens * 10}. Write 0 in the ones place of the second row.`,
+      `十位 ${tens} 表示 ${tens * 10}。第二行的个位先写 0，占住个位。`
+    ];
+    steps.push(structuredClone(s));
+
+    p2.frames.forEach(f => {
+      s.p2 = f.digits;
+      s.p2lead = f.lead;
+      s.carries2 = f.carries;
+      s.caption = [
+        `Tens digit ${tens}: ${f.text[0]}`,
+        `再乘十位 ${tens}：${f.text[1]}`
+      ];
+      steps.push(structuredClone(s));
+    });
+    s.p2 = String(p2.value).split('');
+    s.p2lead = '';
+    s.carries2 = [];
+    s.caption = [
+      `${top} × ${tens} = ${p2.value}, and with the 0 this row is ${top} × ${tens * 10} = ${p2.value * 10}.`,
+      `${top} × ${tens} = ${p2.value}，个位补上 0，这一行就是 ${top} × ${tens * 10} = ${p2.value * 10}。`
+    ];
+    steps.push(structuredClone(s));
+
+    // addition
+    const a = String(p1.value).split('').map(Number);
+    const b = String(p2.value * 10).split('').map(Number);
+    const n = Math.max(a.length, b.length, String(total).length);
+    while (a.length < n) a.unshift(0);
+    while (b.length < n) b.unshift(0);
+    const sum = Array(n).fill('');
+    const sc = Array(n).fill(0);
+    let carry = 0;
+    s.hot = 'add';
+    for (let i = n - 1; i >= 0; i--) {
+      const raw = a[i] + b[i] + carry;
+      sum[i] = String(raw % 10);
+      const nc = Math.floor(raw / 10);
+      sc.fill(0);
+      if (i > 0) sc[i - 1] = nc;
+      s.sum = sum.slice();
+      s.sumCarry = sc.slice();
+      s.sumLead = i === 0 && nc ? String(nc) : '';
+      s.caption = [
+        `Add the rows: ${a[i]} + ${b[i]}${carry ? ' + ' + carry : ''} = ${raw}. Write ${raw % 10}${nc ? ', carry ' + nc : ''}.`,
+        `两行相加：${a[i]} + ${b[i]}${carry ? ' + ' + carry : ''} = ${raw}。写 ${raw % 10}${nc ? '，进 ' + nc : ''}。`
+      ];
+      steps.push(structuredClone(s));
+      carry = nc;
+    }
+    s.sum = String(total).split('');
+    s.sumCarry = [];
+    s.sumLead = '';
+    s.hot = '';
+    s.done = true;
+    s.caption = [
+      `Done: ${top} × ${bot} = ${total}.`,
+      `做完了：${top} × ${bot} = ${total}。`
+    ];
+    steps.push(structuredClone(s));
+
+    document.querySelectorAll('#m-examples button').forEach(btn => {
+      btn.setAttribute('aria-pressed', +btn.dataset.a === top && +btn.dataset.b === bot ? 'true' : 'false');
+    });
+    return { top, bot, total, steps, width };
+  }
+
+  function placeRight(chars, width, cls, carries, lead) {
+    const arr = Array.isArray(chars) ? chars.slice() : String(chars).split('');
+    const cells = Array(width).fill('');
+    const start = width - arr.length;
+    arr.forEach((ch, i) => { cells[start + i] = ch; });
+    let html = '';
+    for (let i = 0; i < width; i++) {
+      let content = cells[i];
+      let extra = '';
+      if (carries && carries.length) {
+        const ci = i - (width - carries.length);
+        if (ci >= 0 && carries[ci]) extra = `<span class="carry">${carries[ci]}</span>`;
+      }
+      if (i === start - 1 && lead) content = lead;
+      const fresh = content !== '' ? ' fresh' : '';
+      html += `<div class="c ${cls}${content !== '' ? fresh : ''}">${extra}${content}</div>`;
+    }
+    return html;
+  }
+
+  function renderMul(model, cursor) {
+    const s = model.steps[cursor];
+    const board = document.getElementById('m-board');
+    const width = model.width;
+    board.style.gridTemplateColumns = `repeat(${width + 1}, auto)`;
+    const op = `<div class="c op"></div>`;
+    let html = '';
+    // top number, mark carries from current partial? show carries above top
+    html += op + placeRight(String(s.top), width, s.hot === 'ones' || s.hot === 'tens' ? 'hot' : '', s.hot === 'ones' ? s.carries1 : s.hot === 'tens' ? s.carries2 : [], s.hot === 'ones' ? s.p1lead : s.hot === 'tens' ? s.p2lead : '');
+    html += `<div class="c op">×</div>` + placeRight(String(s.bot), width, '');
+    html += `<div class="c"></div>` + Array.from({ length: width }, () => '<div class="c line"></div>').join('');
+
+    if (s.p1) html += op + placeRight(s.p1, width, 'p1');
+    if (s.p2) {
+      const row = s.p2.slice();
+      if (s.shiftZero) row.push('0');
+      html += `<div class="c op">+</div>` + placeRight(row, width, 'p2' + (s.shiftZero ? '' : ''));
+      // color placeholder zero? fine
+    }
+    if (s.p1 || s.p2) {
+      html += `<div class="c"></div>` + Array.from({ length: width }, () => '<div class="c line"></div>').join('');
+    }
+    if (s.sum) html += op + placeRight(s.sum, width, 'sum', s.sumCarry, s.sumLead);
+
+    board.innerHTML = html;
+    document.getElementById('m-caption').innerHTML = `<strong>${cursor + 1}/${model.steps.length}</strong>　${say(s.caption[0], s.caption[1])}`;
+    const res = document.getElementById('m-result');
+    res.hidden = !s.done;
+    res.textContent = `${model.top} × ${model.bot} = ${model.total}`;
+  }
+
+  /* ---------- short division ---------- */
+  const D_EX = [[432, 5], [98, 7], [8568, 6], [7425, 3], [6000, 8], [1024, 4]];
+
+  function multiplesHtml(divisor, current, chosen) {
+    let html = '';
+    for (let k = 1; k <= 9; k++) {
+      const p = divisor * k;
+      let cls = 'mult';
+      let noteEn = '', noteZh = '';
+      if (p > current) { cls += ' over'; noteEn = 'too big'; noteZh = '超过了'; }
+      else { cls += ' fit'; noteEn = 'fits'; noteZh = '不超过'; }
+      if (k === chosen) { cls += ' best'; noteEn = 'largest that fits'; noteZh = '不超过的最大一个'; }
+      html += `<div class="${cls}">${divisor} × ${k} = ${p}<small>${say(noteEn, noteZh)}</small></div>`;
+    }
+    return html;
+  }
+
+  function trialText(current, divisor, q) {
+    const prod = q * divisor;
+    const next = (q + 1) * divisor;
+    const rem = current - prod;
+    if (q === 0) {
+      return [
+        `Trial: ${divisor} × 1 = ${divisor}, which is bigger than ${current}. So this quotient digit is 0.`,
+        `试商：${divisor} × 1 = ${divisor}，已经比 ${current} 大。所以这一位商是 0。`
+      ];
+    }
+    const nextPartEn = q < 9 ? ` ${divisor} × ${q + 1} = ${next}, which is bigger than ${current}.` : '';
+    const nextPartZh = q < 9 ? `${divisor} × ${q + 1} = ${next}，比 ${current} 大。` : '';
+    return [
+      `Trial quotient: ${divisor} × ${q} = ${prod}, and ${prod} ≤ ${current}.${nextPartEn} The remainder is ${rem}, smaller than ${divisor}. Write ${q}.`,
+      `试商：${divisor} × ${q} = ${prod}，${prod} 不超过 ${current}。${nextPartZh}剩下 ${rem}，比 ${divisor} 小。所以这一位商写 ${q}。`
+    ];
+  }
+
+  function buildDiv() {
+    const dividend = clampInt(document.getElementById('d-top').value, 0, 9999, 432);
+    const divisor = clampInt(document.getElementById('d-bot').value, 1, 9, 5);
+    document.getElementById('d-top').value = dividend;
+    document.getElementById('d-bot').value = divisor;
+    const digits = String(dividend).split('').map(Number);
+    const qDigits = Array(digits.length).fill(null);
+    const rems = Array(digits.length).fill(null); // remainder written before digit index
+    const steps = [];
+    let current = 0;
+    let started = false;
+
+    steps.push({
+      caption: [
+        `Write ${divisor} outside and ${dividend} inside. Use short division, starting from the left.`,
+        `除数 ${divisor} 写在外面，被除数 ${dividend} 写在里面。用短除法，从左边开始。`
+      ],
+      qDigits: qDigits.slice(), rems: rems.slice(), hot: -1
+    });
+
+    for (let i = 0; i < digits.length; i++) {
+      current = current * 10 + digits[i];
+      const hot = i;
+      if (!started && current < divisor && i < digits.length - 1) {
+        steps.push({
+          caption: [
+            `${current} is smaller than ${divisor}, so it cannot be divided yet. Look at the next digit too.`,
+            `${current} 比 ${divisor} 小，还不够除。把下一位也一起看。`
+          ],
+          qDigits: qDigits.slice(), rems: rems.slice(), hot,
+          why: [
+            `${divisor} × 1 = ${divisor} > ${current}, so there is no quotient digit above ${digits[i]} yet.`,
+            `${divisor} × 1 = ${divisor}，比 ${current} 大，所以 ${digits[i]} 上面先不写商。`
+          ]
+        });
+        continue;
+      }
+      started = true;
+      const q = Math.floor(current / divisor);
+      const rem = current - q * divisor;
+      const why = trialText(current, divisor, q);
+
+      steps.push({
+        caption: [
+          `Look at ${current}. How many ${divisor}s fit into ${current}?`,
+          `看 ${current}。${current} 里面有几个 ${divisor}？`
+        ],
+        qDigits: qDigits.slice(), rems: rems.slice(), hot,
+        why,
+        mult: { divisor, current, chosen: q }
+      });
+
+      qDigits[i] = q;
+      steps.push({
+        caption: [
+          `Write ${q} above this place.`,
+          `把 ${q} 写在这一位的上面。`
+        ],
+        qDigits: qDigits.slice(), rems: rems.slice(), hot, freshQ: i,
+        why,
+        mult: { divisor, current, chosen: q }
+      });
+
+      if (i < digits.length - 1) {
+        if (rem > 0) rems[i + 1] = rem;
+        steps.push({
+          caption: rem
+            ? [`${current} − ${q * divisor} = ${rem}. Write the remainder ${rem} small, in front of ${digits[i + 1]}. Next we divide ${rem}${digits[i + 1]}.`,
+               `${current} − ${q * divisor} = ${rem}。把余数 ${rem} 写成小字，放在 ${digits[i + 1]} 前面。接下来除 ${rem}${digits[i + 1]}。`]
+            : [`${current} − ${q * divisor} = 0. Nothing is left over. Next we divide ${digits[i + 1]}.`,
+               `${current} − ${q * divisor} = 0。没有剩余。接下来除 ${digits[i + 1]}。`],
+          qDigits: qDigits.slice(), rems: rems.slice(), hot: i + 1,
+          mult: { divisor, current, chosen: q }
+        });
+      }
+      current = rem;
+    }
+
+    const quotient = Math.floor(dividend / divisor);
+    const remainder = dividend % divisor;
+    steps.push({
+      caption: remainder
+        ? [`Done: ${dividend} ÷ ${divisor} = ${quotient} remainder ${remainder}.`,
+           `做完了：${dividend} ÷ ${divisor} = ${quotient} 余 ${remainder}。`]
+        : [`Done: ${dividend} ÷ ${divisor} = ${quotient}.`,
+           `做完了：${dividend} ÷ ${divisor} = ${quotient}。`],
+      qDigits: qDigits.slice(), rems: rems.slice(), hot: -1,
+      result: { quotient, remainder }
+    });
+
+    document.querySelectorAll('#d-examples button').forEach(btn => {
+      btn.setAttribute('aria-pressed', +btn.dataset.a === dividend && +btn.dataset.b === divisor ? 'true' : 'false');
+    });
+    return { dividend, divisor, digits, steps };
+  }
+
+  function renderDiv(model, cursor) {
+    const s = model.steps[cursor];
+    const board = document.getElementById('d-board');
+    const cols = 2 + model.digits.length;
+    board.style.gridTemplateColumns = `repeat(${cols}, auto)`;
+    let html = '';
+    html += '<div class="c"></div><div class="c"></div>';
+    s.qDigits.forEach((q, i) => {
+      html += `<div class="c q${s.freshQ === i ? ' fresh' : ''}">${q == null ? '' : q}</div>`;
+    });
+    html += `<div class="c op">${model.divisor}</div><div class="c hook"></div>`;
+    model.digits.forEach((d, i) => {
+      const rem = s.rems[i] != null ? `<span class="rem">${s.rems[i]}</span>` : '';
+      html += `<div class="c over${s.hot === i ? ' hot' : ''}">${rem}${d}</div>`;
+    });
+    board.innerHTML = html;
+    document.getElementById('d-caption').innerHTML = `<strong>${cursor + 1}/${model.steps.length}</strong>　${say(s.caption[0], s.caption[1])}`;
+    const why = document.getElementById('d-why');
+    why.hidden = !s.why;
+    if (s.why) why.innerHTML = say(s.why[0], s.why[1]);
+    document.getElementById('d-mults').innerHTML = s.mult ? multiplesHtml(s.mult.divisor, s.mult.current, s.mult.chosen) : '';
+    const res = document.getElementById('d-result');
+    res.hidden = !s.result;
+    if (s.result) {
+      res.textContent = s.result.remainder
+        ? `${model.dividend} ÷ ${model.divisor} = ${s.result.quotient} r ${s.result.remainder}`
+        : `${model.dividend} ÷ ${model.divisor} = ${s.result.quotient}`;
+    }
+  }
+
+  /* ---------- trial practice ---------- */
+  const T_EX = [[43, 5], [32, 5], [56, 8], [99, 13], [89, 13], [75, 12]];
+  let trial = { num: 99, div: 13 };
+
+  function renderTrial() {
+    const num = clampInt(document.getElementById('t-num').value, 0, 999, 99);
+    const div = clampInt(document.getElementById('t-div').value, 1, 99, 13);
+    document.getElementById('t-num').value = num;
+    document.getElementById('t-div').value = div;
+    trial = { num, div };
+    const q = Math.floor(num / div);
+    if (q > 9) {
+      document.getElementById('t-question').innerHTML = say(
+        `${num} ÷ ${div} = ${q}, which has more than one digit. In written division, try one quotient digit at a time. Use a smaller part, such as the first digits.`,
+        `${num} ÷ ${div} = ${q}，商不止一位。笔算时每次只试商的一位。请改看较小的一部分，例如开头的几位。`
+      );
+    } else {
+      document.getElementById('t-question').innerHTML = say(
+        `${num} ÷ ${div}: which digit from 0 to 9 is the quotient?`,
+        `${num} ÷ ${div}：商是 0 到 9 中的哪一个？`
+      );
+    }
+    document.getElementById('t-guesses').innerHTML = Array.from({ length: 10 }, (_, k) =>
+      `<button type="button" data-k="${k}">${k}</button>`).join('');
+    document.getElementById('t-feedback').innerHTML = say(
+      'Choose a digit, then check it by multiplying.',
+      '先选一个数，再用乘法检查。'
+    );
+    // show multiples without revealing best until guessed
+    let html = '';
+    for (let k = 0; k <= 9; k++) {
+      html += `<div class="mult" data-k="${k}">${div} × ${k} = ${div * k}</div>`;
+    }
+    document.getElementById('t-mults').innerHTML = html;
+    document.querySelectorAll('#t-examples button').forEach(btn => {
+      btn.setAttribute('aria-pressed', +btn.dataset.a === num && +btn.dataset.b === div ? 'true' : 'false');
+    });
+    trial.answer = q;
+  }
+
+  function judgeGuess(k) {
+    const { num, div, answer } = trial;
+    if (answer > 9) {
+      document.getElementById('t-feedback').innerHTML = say(
+        'This quotient has more than one digit. Choose a smaller part so the quotient digit is from 0 to 9.',
+        '这个商不止一位。请换成较小的一部分，让这一位商在 0 到 9 之间。'
+      );
+      return;
+    }
+    const prod = div * k;
+    const rem = num - prod;
+    document.querySelectorAll('#t-guesses button').forEach(b => {
+      b.classList.remove('good', 'bad');
+      if (+b.dataset.k === k) b.classList.add(k === answer ? 'good' : 'bad');
+    });
+    document.querySelectorAll('#t-mults .mult').forEach(el => {
+      const m = +el.dataset.k;
+      el.className = 'mult';
+      if (div * m > num) el.classList.add('over');
+      else el.classList.add('fit');
+      if (m === answer && k === answer) el.classList.add('best');
+    });
+    let en, zh;
+    if (k === answer) {
+      en = `${div} × ${k} = ${prod}. ${prod} ≤ ${num}, and the remainder ${rem} is smaller than ${div}. ${k} is right.`;
+      zh = `${div} × ${k} = ${prod}。${prod} 不超过 ${num}，剩下 ${rem}，比 ${div} 小。${k} 是对的。`;
+    } else if (prod > num) {
+      en = `${div} × ${k} = ${prod}, which is bigger than ${num}. ${k} is too big. Try a smaller digit.`;
+      zh = `${div} × ${k} = ${prod}，比 ${num} 大。${k} 试大了，改小一点。`;
+    } else if (rem >= div) {
+      en = `${div} × ${k} = ${prod}. ${num} − ${prod} = ${rem}, and ${rem} is at least ${div}. ${k} is too small, because another ${div} still fits. Try a bigger digit.`;
+      zh = `${div} × ${k} = ${prod}。${num} − ${prod} = ${rem}，${rem} 不小于 ${div}。${k} 试小了，里面还能再放一个 ${div}。改大一点。`;
+    } else {
+      en = `Try again.`;
+      zh = `再试一次。`;
+    }
+    document.getElementById('t-feedback').innerHTML = say(en, zh);
+  }
+
+  function fillExamples(id, list, symbol, onPick) {
+    const box = document.getElementById(id);
+    box.innerHTML = list.map(([a, b]) => `<button type="button" data-a="${a}" data-b="${b}">${a} ${symbol} ${b}</button>`).join('');
+    box.onclick = e => {
+      const btn = e.target.closest('button');
+      if (btn) onPick(+btn.dataset.a, +btn.dataset.b);
+    };
+  }
+
+  const mulPlayer = player('m', buildMul, renderMul);
+  const divPlayer = player('d', buildDiv, renderDiv);
+
+  fillExamples('m-examples', M_EX, '×', (a, b) => {
+    document.getElementById('m-top').value = a;
+    document.getElementById('m-bot').value = b;
+    mulPlayer.load(true);
+  });
+  fillExamples('d-examples', D_EX, '÷', (a, b) => {
+    document.getElementById('d-top').value = a;
+    document.getElementById('d-bot').value = b;
+    divPlayer.load(true);
+  });
+  fillExamples('t-examples', T_EX, '÷', (a, b) => {
+    document.getElementById('t-num').value = a;
+    document.getElementById('t-div').value = b;
+    renderTrial();
+  });
+
+  document.getElementById('t-build').onclick = renderTrial;
+  document.getElementById('t-guesses').onclick = e => {
+    const b = e.target.closest('button');
+    if (b) judgeGuess(+b.dataset.k);
+  };
+
+  document.querySelectorAll('.tabs button').forEach(btn => {
+    btn.onclick = () => {
+      mulPlayer.stop();
+      divPlayer.stop();
+      document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+      document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== 'panel-' + btn.dataset.tab; });
+    };
+  });
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('#top .seg button')) {
+      setTimeout(() => {
+        mulPlayer.repaint();
+        divPlayer.repaint();
+        const fb = document.getElementById('t-feedback');
+        // refresh trial labels
+        const pressed = document.querySelector('#t-guesses button.good, #t-guesses button.bad');
+        if (pressed) judgeGuess(+pressed.dataset.k);
+      }, 0);
+    }
+  });
+
+  renderHeader();
+  mulPlayer.load(false);
+  divPlayer.load(false);
+  renderTrial();
+
+  const hash = location.hash.replace('#', '');
+  if (['mul', 'div', 'try'].includes(hash)) document.getElementById('tab-' + hash).click();
+})();
+</script>
+</body>
+</html>

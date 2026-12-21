@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>除法竖式演示 · 袋鼠跃级</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="engine/style.css">
+<style>
+  .demo-lead { margin: 0; color: var(--muted); max-width: 52ch; }
+  .demo-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px;
+    align-items: end;
+  }
+  @media (max-width: 560px) { .demo-tools { grid-template-columns: 1fr 1fr; } }
+  .demo-tools label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .demo-tools input[type="number"] {
+    font: inherit; font-size: 22px; font-family: var(--font-display); font-weight: 700;
+    padding: 8px 10px; border: 2px solid var(--line); border-radius: 12px; width: 100%;
+    background: #fff;
+  }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; }
+  .examples button {
+    border: 2px solid var(--line); background: #fff; border-radius: 999px;
+    padding: 6px 12px; font-family: var(--font-display); font-weight: 700;
+  }
+  .examples button:hover, .examples button[aria-pressed="true"] { border-color: var(--roo); background: var(--roo-soft); }
+
+  .phases {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  }
+  .phase {
+    text-align: center; border: 2px solid var(--line); background: #fff;
+    border-radius: 14px; padding: 8px 4px;
+    font-family: var(--font-display); font-weight: 800; color: var(--muted);
+  }
+  .phase small { display: block; font-weight: 600; font-size: 12px; }
+  .phase.on { border-color: var(--roo); background: var(--roo-soft); color: var(--roo); }
+
+  .stage {
+    background:
+      repeating-linear-gradient(#fffef6, #fffef6 27px, #f3e6c8 28px);
+    border: 2px solid #e4d2b0;
+    border-radius: 22px;
+    padding: 18px 12px 16px;
+    box-shadow: 0 8px 0 #e0c89a;
+    overflow-x: auto;
+  }
+  .longdiv {
+    display: grid;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(28px, 7vw, 44px);
+    line-height: 1;
+    color: var(--ink);
+    min-width: max-content;
+    margin: 4px auto 0;
+  }
+  .ld-cell {
+    width: 1.12em; height: 1.22em;
+    display: grid; place-items: center;
+  }
+  .ld-cell.div { color: var(--roo); }
+  .ld-cell.hook {
+    border-right: 4px solid var(--ink);
+    border-top: 4px solid var(--ink);
+    width: .5em;
+    margin-top: .08em;
+  }
+  .ld-cell.over { border-top: 4px solid var(--ink); }
+  .ld-cell.q { color: #1f6f9a; }
+  .ld-cell.prod { color: #8a4d16; }
+  .ld-cell.diff { color: var(--gum); }
+  .ld-cell.bring { color: #1f6f9a; }
+  .ld-cell.hot { background: #ffe08a; border-radius: 8px; }
+  .ld-cell.line { border-top: 3px solid var(--ink); height: .28em; margin-top: .1em; }
+  .ld-cell.fresh { animation: writeIn .38s ease-out; }
+  .ld-cell.drop { animation: dropIn .5s cubic-bezier(.2,.8,.2,1); }
+  @keyframes writeIn {
+    from { transform: translateY(-10px) scale(.65); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes dropIn {
+    from { transform: translateY(-1.35em); opacity: .15; }
+    to { transform: none; opacity: 1; }
+  }
+  .caption { margin: 16px 0 0; min-height: 3.4em; font-size: 1.08rem; text-align: center; }
+  .caption strong { color: var(--roo); font-family: var(--font-display); }
+  .done-box {
+    margin: 6px 0 0; text-align: center;
+    font-family: var(--font-display); font-weight: 800; font-size: 1.45rem;
+  }
+  .check { margin: 0; text-align: center; color: var(--muted); font-size: 14px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+  .speed { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+  @media (prefers-reduced-motion: reduce) {
+    .ld-cell.fresh, .ld-cell.drop { animation: none; }
+  }
+</style>
+</head>
+<body data-root="">
+<div class="wrap">
+  <header class="top" id="top"></header>
+  <main class="wrap" id="app" style="width:100%">
+    <section class="hero">
+      <div>
+        <h2><span class="en">Watch long division, step by step</span><span class="zh">看着竖式，一步一步除</span></h2>
+        <p class="demo-lead"><span class="en">Type a problem. The board writes the quotient, multiplies, subtracts, and brings down — the same four moves as on paper.</span><span class="zh">输入一道题。黑板会像纸上一样：先除、再乘、再减、再落下。</span></p>
+      </div>
+      <svg class="roo-big" viewBox="0 0 64 64" aria-hidden="true"><use href="#roo"/></svg>
+    </section>
+
+    <div class="demo-tools">
+      <label><span class="en">Dividend</span><span class="zh">被除数</span>
+        <input id="dividend" type="number" min="0" max="9999" value="246" inputmode="numeric">
+      </label>
+      <label><span class="en">Divisor</span><span class="zh">除数</span>
+        <input id="divisor" type="number" min="1" max="99" value="3" inputmode="numeric">
+      </label>
+      <button class="btn next" id="build" type="button"><span class="en">Show this problem</span><span class="zh">列出这道题</span></button>
+    </div>
+
+    <div class="examples" id="examples"></div>
+
+    <div class="phases" id="phases" aria-hidden="true">
+      <div class="phase" data-p="除">除<small><span class="en">trial quotient</span><span class="zh">试商</span></small></div>
+      <div class="phase" data-p="乘">乘<small><span class="en">multiply</span><span class="zh">商×除数</span></small></div>
+      <div class="phase" data-p="减">减<small><span class="en">subtract</span><span class="zh">减出余数</span></small></div>
+      <div class="phase" data-p="落">落<small><span class="en">bring down</span><span class="zh">落下一位</span></small></div>
+    </div>
+
+    <section class="stage" aria-live="polite">
+      <div class="longdiv" id="board"></div>
+      <p class="caption" id="caption"></p>
+      <p class="done-box" id="result" hidden></p>
+      <p class="check" id="check" hidden></p>
+    </section>
+
+    <div class="controls">
+      <button class="btn next" id="play" type="button"><span class="en">Play</span><span class="zh">播放</span></button>
+      <button class="btn ghost" id="back" type="button"><span class="en">Back</span><span class="zh">上一步</span></button>
+      <button class="btn ghost" id="step" type="button"><span class="en">Next step</span><span class="zh">下一步</span></button>
+      <button class="btn ghost" id="reset" type="button"><span class="en">Start over</span><span class="zh">重来</span></button>
+      <label class="speed"><span class="en">Faster</span><span class="zh">更快</span>
+        <input id="speed" type="range" min="1" max="10" value="6">
+      </label>
+    </div>
+    <p class="note"><a href="index.html"><span class="en">Back to map</span><span class="zh">回到地图</span></a>
+      · <a href="series/div1c.html"><span class="en">Practice two-digit division</span><span class="zh">去练两位数除法</span></a>
+      · <a href="year5-calc.html"><span class="en">Year 5 multiplication, division and trial quotients</span><span class="zh">Year 5 乘法、除法与试商</span></a></p>
+  </main>
+</div>
+<script src="engine/core.js"></script>
+<script>
+(() => {
+  const EXAMPLES = [
+    [84, 6], [246, 3], [208, 2], [300, 4], [250, 6], [96, 12], [756, 7], [485, 6], [8568, 6], [999, 13]
+  ];
+
+  const board = document.getElementById('board');
+  const caption = document.getElementById('caption');
+  const resultEl = document.getElementById('result');
+  const checkEl = document.getElementById('check');
+  const playBtn = document.getElementById('play');
+  const phases = [...document.querySelectorAll('.phase')];
+
+  let model = null;
+  let cursor = 0;
+  let timer = null;
+  let playing = false;
+
+  const lang = () => document.body.dataset.lang || 'both';
+  const say = (en, zh) => {
+    const l = lang();
+    if (l === 'en') return en;
+    if (l === 'zh') return zh;
+    return en + ' · ' + zh;
+  };
+
+  function freeze(state) {
+    return {
+      qDigits: state.qDigits.slice(),
+      rows: state.rows.map(r => ({ kind: r.kind, cells: r.cells.slice(), from: r.from, to: r.to })),
+      hot: (state.hot || []).slice(),
+      freshQ: state.freshQ,
+      freshRow: state.freshRow,
+      dropCol: state.dropCol
+    };
+  }
+
+  function buildSteps(dividend, divisor) {
+    const digits = String(dividend).split('').map(Number);
+    const steps = [];
+    const qDigits = Array(digits.length).fill(null);
+    const rows = [];
+    const blank = () => Array(digits.length).fill('');
+    let current = 0;
+    let started = false;
+
+    const push = (kind, phase, caption, extra) => {
+      steps.push({
+        kind, phase, caption,
+        snap: freeze({ qDigits, rows, ...extra })
+      });
+    };
+
+    push('setup', '', [
+      `Write ${divisor} outside and ${dividend} under the bar.`,
+      `除数 ${divisor} 写在外面，被除数 ${dividend} 写在横线下面。`
+    ], { hot: [] });
+
+    for (let i = 0; i < digits.length; i++) {
+      current = current * 10 + digits[i];
+      if (!started && current < divisor && i < digits.length - 1) {
+        const hot = [];
+        for (let k = 0; k <= i; k++) hot.push(k);
+        push('gather', '除', [
+          `${current} is smaller than ${divisor}, so look at one more digit.`,
+          `${current} 比 ${divisor} 小，再往右看一位。`
+        ], { hot });
+        continue;
+      }
+
+      started = true;
+      const q = Math.floor(current / divisor);
+      const prod = q * divisor;
+      const rem = current - prod;
+      qDigits[i] = q;
+
+      const workLen = String(current).length;
+      const startCol = Math.max(0, i - workLen + 1);
+      const hot = [];
+      for (let k = startCol; k <= i; k++) hot.push(k);
+
+      const nextProd = (q + 1) * divisor;
+      const trialEn = q === 0
+        ? `Trial quotient: ${divisor} × 1 = ${divisor}, which is bigger than ${current}, so write 0.`
+        : `Trial quotient: ${divisor} × ${q} = ${prod} ≤ ${current}.${q < 9 ? ` ${divisor} × ${q + 1} = ${nextProd} is bigger than ${current}.` : ''} The remainder ${rem} is smaller than ${divisor}, so write ${q}.`;
+      const trialZh = q === 0
+        ? `试商：${divisor} × 1 = ${divisor}，比 ${current} 大，所以这一位写 0。`
+        : `试商：${divisor} × ${q} = ${prod}，不超过 ${current}。${q < 9 ? `${divisor} × ${q + 1} = ${nextProd}，比 ${current} 大。` : ''}剩下 ${rem}，比 ${divisor} 小，所以这一位写 ${q}。`;
+      push('quote', '除', [trialEn, trialZh], { hot, freshQ: i });
+
+      const prodCells = blank();
+      const prodStr = String(prod);
+      for (let k = 0; k < prodStr.length; k++) prodCells[i - prodStr.length + 1 + k] = prodStr[k];
+      rows.push({ kind: 'prod', cells: prodCells });
+      rows.push({ kind: 'line', cells: blank(), from: startCol, to: i });
+      push('multiply', '乘', [
+        `${q} × ${divisor} = ${prod}. Write ${prod} under ${current}.`,
+        `${q} × ${divisor} = ${prod}。把 ${prod} 写在 ${current} 下面。`
+      ], { hot, freshRow: rows.length - 2 });
+
+      const diffCells = blank();
+      const diffStr = String(rem);
+      for (let k = 0; k < diffStr.length; k++) diffCells[i - diffStr.length + 1 + k] = diffStr[k];
+      rows.push({ kind: 'diff', cells: diffCells });
+      const remHot = [];
+      for (let k = Math.max(0, i - diffStr.length + 1); k <= i; k++) remHot.push(k);
+      push('subtract', '减', [
+        `${current} − ${prod} = ${rem}.`,
+        `${current} − ${prod} = ${rem}。`
+      ], { hot: remHot, freshRow: rows.length - 1 });
+
+      current = rem;
+      if (i < digits.length - 1) {
+        const brought = digits[i + 1];
+        rows[rows.length - 1].cells[i + 1] = String(brought);
+        push('bring', '落', [
+          `Bring down ${brought}. Now work with ${rem * 10 + brought}.`,
+          `落下 ${brought}。现在要除的是 ${rem * 10 + brought}。`
+        ], { hot: [i + 1], dropCol: i + 1, freshRow: rows.length - 1 });
+      }
+    }
+
+    const quotient = Math.floor(dividend / divisor);
+    const remainder = dividend % divisor;
+    push('done', '', remainder
+      ? [`Done: ${dividend} ÷ ${divisor} = ${quotient} remainder ${remainder}.`,
+         `做完了：${dividend} ÷ ${divisor} = ${quotient} …… ${remainder}。`]
+      : [`Done: ${dividend} ÷ ${divisor} = ${quotient}.`,
+         `做完了：${dividend} ÷ ${divisor} = ${quotient}。`],
+      { hot: [] });
+    steps[steps.length - 1].result = { quotient, remainder };
+
+    return { dividend, divisor, digits, steps };
+  }
+
+  function cell(text, cls) {
+    return `<div class="ld-cell ${cls || ''}">${text}</div>`;
+  }
+
+  function paint(stepIndex) {
+    if (!model) return;
+    const step = model.steps[Math.min(stepIndex, model.steps.length - 1)];
+    const snap = step.snap;
+    const dDigits = String(model.divisor).split('');
+    const cols = dDigits.length + 1 + model.digits.length;
+    board.style.gridTemplateColumns = `repeat(${cols}, auto)`;
+
+    let html = '';
+    dDigits.forEach(() => { html += cell(''); });
+    html += cell('');
+    snap.qDigits.forEach((q, i) => {
+      html += cell(q == null ? '' : String(q), 'q' + (snap.freshQ === i ? ' fresh' : ''));
+    });
+
+    dDigits.forEach(d => { html += cell(d, 'div'); });
+    html += cell('', 'hook');
+    model.digits.forEach((dig, i) => {
+      html += cell(dig, 'over' + (snap.hot.includes(i) ? ' hot' : ''));
+    });
+
+    snap.rows.forEach((row, ri) => {
+      dDigits.forEach(() => { html += cell(''); });
+      html += cell('');
+      if (row.kind === 'line') {
+        row.cells.forEach((_, i) => {
+          html += cell('', i >= row.from && i <= row.to ? 'line' : '');
+        });
+      } else {
+        row.cells.forEach((v, i) => {
+          let cls = row.kind === 'prod' ? 'prod' : 'diff';
+          if (snap.freshRow === ri && v !== '') cls += ' fresh';
+          if (snap.dropCol === i && v !== '') cls += ' drop bring';
+          html += cell(v, cls);
+        });
+      }
+    });
+
+    board.innerHTML = html;
+    caption.innerHTML = `<strong>${stepIndex + 1}/${model.steps.length}</strong>　${say(step.caption[0], step.caption[1])}`;
+    phases.forEach(p => p.classList.toggle('on', p.dataset.p === step.phase));
+
+    if (step.result) {
+      resultEl.hidden = false;
+      checkEl.hidden = false;
+      resultEl.textContent = step.result.remainder
+        ? `${model.dividend} ÷ ${model.divisor} = ${step.result.quotient} …… ${step.result.remainder}`
+        : `${model.dividend} ÷ ${model.divisor} = ${step.result.quotient}`;
+      checkEl.textContent = step.result.remainder
+        ? `${step.result.quotient} × ${model.divisor} + ${step.result.remainder} = ${model.dividend}`
+        : `${step.result.quotient} × ${model.divisor} = ${model.dividend}`;
+    } else {
+      resultEl.hidden = true;
+      checkEl.hidden = true;
+    }
+  }
+
+  function waitMs() {
+    if (reduce) return 180;
+    return 1700 - (+document.getElementById('speed').value) * 140;
+  }
+
+  function stopPlay() {
+    playing = false;
+    clearTimeout(timer);
+    playBtn.innerHTML = `<span class="en">Play</span><span class="zh">播放</span>`;
+  }
+
+  function tickSound() {
+    if (typeof play === 'function' && typeof tone === 'function') {
+      play(t => tone(540, t, .07, 'triangle', .06));
+    }
+  }
+
+  function showProblem(andPlay) {
+    stopPlay();
+    let dividend = Math.trunc(+document.getElementById('dividend').value);
+    let divisor = Math.trunc(+document.getElementById('divisor').value);
+    if (!Number.isFinite(dividend) || dividend < 0) dividend = 0;
+    if (!Number.isFinite(divisor) || divisor < 1) divisor = 1;
+    dividend = Math.min(9999, dividend);
+    divisor = Math.min(99, divisor);
+    document.getElementById('dividend').value = dividend;
+    document.getElementById('divisor').value = divisor;
+    model = buildSteps(dividend, divisor);
+    cursor = 0;
+    paint(0);
+    document.querySelectorAll('#examples button').forEach(b => {
+      b.setAttribute('aria-pressed', +b.dataset.a === dividend && +b.dataset.b === divisor ? 'true' : 'false');
+    });
+    if (andPlay) togglePlay();
+  }
+
+  function nextStep() {
+    if (!model) showProblem(false);
+    if (cursor < model.steps.length - 1) {
+      cursor++;
+      paint(cursor);
+      tickSound();
+    } else stopPlay();
+  }
+
+  function prevStep() {
+    stopPlay();
+    if (cursor > 0) { cursor--; paint(cursor); }
+  }
+
+  function togglePlay() {
+    if (!model) showProblem(false);
+    if (playing) { stopPlay(); return; }
+    if (cursor >= model.steps.length - 1) { cursor = 0; paint(0); }
+    playing = true;
+    playBtn.innerHTML = `<span class="en">Pause</span><span class="zh">暂停</span>`;
+    const tick = () => {
+      if (!playing) return;
+      if (cursor >= model.steps.length - 1) { stopPlay(); return; }
+      nextStep();
+      timer = setTimeout(tick, waitMs());
+    };
+    timer = setTimeout(tick, waitMs());
+  }
+
+  document.getElementById('examples').innerHTML = EXAMPLES.map(([a, b]) =>
+    `<button type="button" data-a="${a}" data-b="${b}">${a} ÷ ${b}</button>`).join('');
+  document.getElementById('examples').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.getElementById('dividend').value = b.dataset.a;
+    document.getElementById('divisor').value = b.dataset.b;
+    showProblem(true);
+  };
+  document.getElementById('build').onclick = () => showProblem(true);
+  document.getElementById('step').onclick = () => { stopPlay(); nextStep(); };
+  document.getElementById('back').onclick = prevStep;
+  document.getElementById('reset').onclick = () => showProblem(false);
+  playBtn.onclick = togglePlay;
+  document.getElementById('dividend').addEventListener('keydown', e => { if (e.key === 'Enter') showProblem(true); });
+  document.getElementById('divisor').addEventListener('keydown', e => { if (e.key === 'Enter') showProblem(true); });
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input')) return;
+    if (e.key === 'ArrowRight') { stopPlay(); nextStep(); }
+    if (e.key === 'ArrowLeft') prevStep();
+    if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('#top .seg button')) setTimeout(() => paint(cursor), 0);
+  });
+
+  renderHeader();
+  showProblem(false);
+  if (!reduce) {
+    timer = setTimeout(() => togglePlay(), 700);
+  }
+})();
+</script>
+</body>
+</html>
