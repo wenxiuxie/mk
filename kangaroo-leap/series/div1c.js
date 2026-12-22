@@ -145,7 +145,7 @@ const Q_DIV1C = [
       explain: [`${84 / d}.`, `${84 / d}。`] });
   },
   () => {
-    const km = pick([48, 56, 64, 72]), speed = pick([6, 8]), hours = km / speed;
+    const km = pick([48, 56, 64, 72]), speed = pick([6, 8].filter(s => km % s === 0)), hours = km / speed;
     return cq({ pts: 4, input: true, answer: hours,
       q: [`A bike goes ${km} km at ${speed} km each hour. How many hours?`,
         `自行车每小时 ${speed} 千米，要骑 ${km} 千米。要几小时？`],
