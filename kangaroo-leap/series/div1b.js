@@ -94,13 +94,13 @@ const Q_DIV1B = [
     const d = pick([5, 6, 7, 8]);
     const choices = [
       T(`Remainder ${d}`, `余 ${d}`), T(`Remainder ${d - 1}`, `余 ${d - 1}`),
-      T('Remainder 0 only', '只能余 0'), T(`Remainder ${d + 2}`, `余 ${d + 2}`),
+      T('Remainder 0 only', '只能余 0'), T(`Remainder ${d - 2}`, `余 ${d - 2}`),
       T('Any remainder', '余数随便')
     ];
     return cq({ pts: 4, choices, answer: 0,
       q: [`Which remainder is NOT allowed when dividing by ${d}?`, `除以 ${d} 时，哪个余数不允许？`],
-      hints: [[`Remainder cannot equal the divisor.`, `余数不能等于除数。`]],
-      explain: [`Remainder ${d} is not allowed.`, `不能余 ${d}。`] });
+      hints: [[`The remainder must be smaller than the divisor.`, `余数必须比除数小。`]],
+      explain: [`Remainder ${d} is not allowed, because the remainder must be smaller than ${d}.`, `不能余 ${d}，因为余数必须比 ${d} 小。`] });
   },
   () => {
     const { d, q, r, n } = remTriple();
